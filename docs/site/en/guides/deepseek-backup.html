@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back Up DeepSeek Chats Locally · logone</title>
+  <meta name="description" content="Save DeepSeek web conversations to a local SQLite library with the logone browser extension. Sync over 127.0.0.1 only—full-text search and Markdown export.">
+  <link rel="canonical" href="https://logone.app/en/guides/deepseek-backup.html">
+  <link rel="alternate" hreflang="en" href="https://logone.app/en/guides/deepseek-backup.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://logone.app/guides/deepseek-backup.html">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <main class="doc-main">
+    <nav class="doc-nav">
+      <a href="../">← logone home</a>
+      <div class="doc-nav-right">
+        <a href="../support.html">Support</a>
+        <a href="chatgpt-export-local.html">ChatGPT export</a>
+        <a href="../../guides/deepseek-backup.html" lang="zh-Hans">中文</a>
+      </div>
+    </nav>
+    <h1>Back up DeepSeek chats on your Mac</h1>
+    <p class="doc-summary">logone captures loaded threads from <code>chat.deepseek.com</code> via a Chrome/Edge extension and syncs to a local SQLite database at <code>127.0.0.1:47821</code>.</p>
+    <h2>Steps</h2>
+    <ol>
+      <li>Start logone (<code>npm start</code> or the desktop app).</li>
+      <li>Load <code>dist/logone-extension</code>, save chats while browsing DeepSeek.</li>
+      <li>Click <strong>Connect &amp; sync to logone</strong> in the extension.</li>
+    </ol>
+    <p>Bulk-download of every sidebar thread without opening each chat is not supported—only content the extension has seen in the browser.</p>
+    <p><a href="../../privacy.html">Privacy policy</a></p>
+  </main>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/** kb-archive engineering name; user-facing brand is logone (see docs/BRAND.md). */
+export const APP_NAME = 'kb-archive';
+export const APP_DISPLAY_NAME = 'logone';
+export const APP_TAGLINE_ZH = '一库 · 本机 AI 会话';
+export const DEFAULT_PORT = Number(process.env.KB_ARCHIVE_PORT || 47821);
+export const DATA_DIR_ROOT = '.kb-archive';
+export const DB_FILE = 'library.sqlite';
+export const ENV_DATA_DIR = 'KB_ARCHIVE_DATA_DIR';
+/** Unpacked MV3 build output (npm run build:extension). */
+export const EXTENSION_DIST_DIR = 'dist/logone-extension';
+export const GITHUB_REPO_URL = 'https://github.com/Jobo16/logone';
+export const PRODUCT_SITE_URL = 'https://logone.app';

@@ -1,0 +1,24 @@
+# logone
+
+> Local-first AI conversation library for macOS. Archive ChatGPT, DeepSeek, Claude, and local agent logs (WorkBuddy, Cursor) into SQLite. Browser extension syncs only to 127.0.0.1:47821.
+
+## Product
+
+- [Home (zh)](https://logone.app/): Overview, install, platforms
+- [Home (en)](https://logone.app/en/): English overview
+
+## Guides
+
+- [DeepSeek backup (zh)](https://logone.app/guides/deepseek-backup.html)
+- [ChatGPT local export (zh)](https://logone.app/guides/chatgpt-export-local.html)
+- [DeepSeek backup (en)](https://logone.app/en/guides/deepseek-backup.html)
+- [ChatGPT export (en)](https://logone.app/en/guides/chatgpt-export-local.html)
+
+## Trust
+
+- [Privacy](https://logone.app/privacy.html): No cloud account, loopback-only sync
+- [Support](https://logone.app/support.html): Extension pairing, MCP, data directory
+
+## Optional
+
+- [Sitemap](https://logone.app/sitemap.xml)

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT 对话本机导出与归档 · logone</title>
+  <meta name="description" content="将 ChatGPT 网页对话保存到本机资料库：logone 浏览器扩展 + 本地 SQLite，支持搜索、Markdown 导出与多平台统一浏览。">
+  <link rel="canonical" href="https://logone.app/guides/chatgpt-export-local.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://logone.app/guides/chatgpt-export-local.html">
+  <link rel="alternate" hreflang="en" href="https://logone.app/en/guides/chatgpt-export-local.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="doc-main">
+    <nav class="doc-nav" aria-label="页面导航">
+      <a href="../">← logone 首页</a>
+      <div class="doc-nav-right">
+        <a href="deepseek-backup.html">DeepSeek 备份</a>
+        <a href="../support.html">技术支持</a>
+        <a href="../en/guides/chatgpt-export-local.html" lang="en">English</a>
+      </div>
+    </nav>
+
+    <h1>ChatGPT 对话如何导出到本机</h1>
+    <p class="doc-meta"><code>chatgpt.com</code> / <code>chat.openai.com</code> · logone</p>
+
+    <p class="doc-summary">官方导出适合单次备份；若你在多个 AI 站点都有对话，logone 把 ChatGPT 与 DeepSeek、Claude 等放进<strong>同一本机库</strong>，便于检索与脚本读取（<code>archive search</code> CLI）。</p>
+
+    <h2>推荐流程（扩展 + 本机库）</h2>
+    <ol>
+      <li>运行 logone 本地服务（端口 47821）。</li>
+      <li>安装并连接扩展（见 <a href="../support.html">技术支持</a>）。</li>
+      <li>在 ChatGPT 打开需要保留的线程，用扩展保存并同步。</li>
+      <li>在 logone 工作台搜索标题或正文，或用详情菜单导出 Markdown。</li>
+    </ol>
+
+    <h2>和「仅导出 JSON」的区别</h2>
+    <ul>
+      <li>logone 侧重<strong>日常检索与多源合并</strong>，不是替代 OpenAI 官方数据导出。</li>
+      <li>本机 Agent 可通过 CLI 查询库内会话，无需把聊天记录贴回云端。</li>
+    </ul>
+
+    <h2>隐私</h2>
+    <p>对话内容不上传到 logone 运营方（无云端账号）。同步仅在 <code>127.0.0.1</code> 完成。见 <a href="../privacy.html">隐私政策</a>。</p>
+  </main>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

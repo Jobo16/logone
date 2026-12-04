@@ -1,0 +1,9 @@
+node_modules/
+data/
+*.log
+dist/
+.DS_Store
+.env
+.env.*
+*.pem
+.cursor/

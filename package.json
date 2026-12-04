@@ -1,0 +1,53 @@
+{
+  "name": "logone",
+  "version": "0.5.0",
+  "description": "logone — local-first AI conversation library for macOS (browser extension + SQLite workbench).",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jobo16/logone.git"
+  },
+  "homepage": "https://logone.app",
+  "bugs": {
+    "url": "https://github.com/Jobo16/logone/issues"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "desktop": "electron src/desktop.cjs",
+    "archive": "node apps/cli/archive.mjs",
+    "test": "node --test",
+    "test:ui": "node scripts/ui-acceptance.mjs",
+    "test:ui-redesign": "node scripts/ui-redesign-acceptance.mjs",
+    "test:site": "node scripts/site-acceptance.mjs",
+    "test:visual": "node scripts/visual-acceptance.mjs",
+    "build:icons": "node scripts/render-logone-icons.mjs",
+    "build:extension": "node scripts/build-extension.mjs",
+    "build:cws": "node scripts/build-cws-assets.mjs",
+    "test:extension": "node --test test/browser-extension.test.js",
+    "build:dmg": "node scripts/build-dmg.mjs"
+  },
+  "bin": {
+    "archive": "apps/cli/archive.mjs"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.18",
+    "marked": "^18.2.1"
+  },
+  "keywords": [
+    "ai",
+    "chatgpt",
+    "deepseek",
+    "local-first",
+    "sqlite",
+    "mcp",
+    "macos"
+  ],
+  "license": "MIT"
+}

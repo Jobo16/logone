@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek 聊天记录本机备份与导出 · logone</title>
+  <meta name="description" content="在 chat.deepseek.com 用 logone 扩展保存对话，一键同步到本机 SQLite 资料库，全文检索与 Markdown 导出。数据仅 127.0.0.1，不上传云端。">
+  <link rel="canonical" href="https://logone.app/guides/deepseek-backup.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://logone.app/guides/deepseek-backup.html">
+  <link rel="alternate" hreflang="en" href="https://logone.app/en/guides/deepseek-backup.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="doc-main">
+    <nav class="doc-nav" aria-label="页面导航">
+      <a href="../">← logone 首页</a>
+      <div class="doc-nav-right">
+        <a href="../support.html">技术支持</a>
+        <a href="chatgpt-export-local.html">ChatGPT 导出</a>
+        <a href="../en/guides/deepseek-backup.html" lang="en">English</a>
+      </div>
+    </nav>
+
+    <h1>DeepSeek 聊天记录如何本机备份</h1>
+    <p class="doc-meta">适用站点 <code>chat.deepseek.com</code> · 产品 <strong>logone</strong>（本机 AI 会话资料库）</p>
+
+    <p class="doc-summary">DeepSeek 网页对话默认保存在浏览器与账号侧，难以跨设备统一检索。logone 通过 Chrome/Edge 扩展采集你已打开的会话页面，同步到运行在本机的 logone 服务（默认 <code>127.0.0.1:47821</code>），写入 SQLite，可在工作台用 ⌘K 搜索或导出 Markdown。</p>
+
+    <h2>三步完成备份</h2>
+    <ol>
+      <li>在本机启动 logone：<code>npm start</code> 或打开桌面版。</li>
+      <li>加载扩展 <code>dist/logone-extension</code>，打开 DeepSeek 对话页，保存到扩展本地库。</li>
+      <li>在扩展点击 <strong>一键连接 logone 并同步</strong>，在工作台「网页 AI」馆查看会话。</li>
+    </ol>
+
+    <h2>能做什么、不能做什么</h2>
+    <ul>
+      <li><strong>可以</strong>：备份当前页面已加载的对话文字、增量更新、本机全文检索、复制/导出 Markdown。</li>
+      <li><strong>不能</strong>：未打开过的历史侧边栏会话无法批量云端拉取（需逐个打开或由扩展在浏览时自动保存）。</li>
+    </ul>
+
+    <h2>数据存在哪</h2>
+    <p>同步后的资料在 <code>~/.kb-archive/</code> 下的 <code>library.sqlite</code>（可用环境变量 <code>KB_ARCHIVE_DATA_DIR</code> 修改）。扩展与桌面端之间的同步仅走本机回环地址，不经公网。详见 <a href="../privacy.html">隐私政策</a>。</p>
+
+    <h2>相关指南</h2>
+    <ul>
+      <li><a href="chatgpt-export-local.html">ChatGPT 对话本机导出与归档</a></li>
+      <li><a href="../support.html">扩展配对与故障排除</a></li>
+    </ul>
+  </main>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
