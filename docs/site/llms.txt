@@ -4,6 +4,8 @@
 
 ## Product
 
+- [Download (zh)](https://logone.win/download.html): Mac DMG + browser extension steps
+- [Download (en)](https://logone.win/en/download.html)
 - [Home (zh)](https://logone.win/): Overview, install, platforms
 - [Home (en)](https://logone.win/en/): English overview
 

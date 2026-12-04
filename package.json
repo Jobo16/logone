@@ -23,18 +23,25 @@
     "test:ui": "node scripts/ui-acceptance.mjs",
     "test:ui-redesign": "node scripts/ui-redesign-acceptance.mjs",
     "test:site": "node scripts/site-acceptance.mjs",
+    "test:local": "node scripts/local-scenario.mjs",
     "test:visual": "node scripts/visual-acceptance.mjs",
     "build:icons": "node scripts/render-logone-icons.mjs",
     "build:extension": "node scripts/build-extension.mjs",
     "build:cws": "node scripts/build-cws-assets.mjs",
     "test:extension": "node --test test/browser-extension.test.js",
-    "build:dmg": "node scripts/build-dmg.mjs"
+    "build:dmg": "node scripts/build-dmg.mjs",
+    "build:mas": "node scripts/build-mas.mjs",
+    "audit:debt": "node scripts/tech-debt-audit.mjs",
+    "test:adapters": "node --test test/adapter-contract.test.js test/cursor-adapter.test.js test/workbuddy-adapter.test.js",
+    "check:adapters": "tsc -p jsconfig.adapters.json --noEmit"
   },
   "bin": {
     "archive": "apps/cli/archive.mjs"
   },
   "devDependencies": {
-    "electron": "^40.0.0"
+    "@types/node": "^26.6.11",
+    "electron": "^40.0.0",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "dompurify": "^3.4.18",

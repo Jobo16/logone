@@ -37,6 +37,7 @@
         <a href="#features">Architecture</a>
         <a href="#mcp">MCP Interop</a>
         <a href="#guides">Guides</a>
+        <a href="download.html">Download</a>
         <a href="#install">Get Started</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy</a>
@@ -50,7 +51,7 @@
           </svg>
           <span class="theme-label">System</span>
         </button>
-        <a class="nav-cta" href="#install">Get Started</a>
+        <a class="nav-cta" href="download.html">Download for Mac</a>
       </div>
     </div>
   </header>
@@ -348,7 +349,7 @@ url = "http://127.0.0.1:47821/mcp/codex"</code></pre>
           </div>
           <div class="trust-card">
             <h3>Transparent Local Data Control</h3>
-            <p>Local web mode defaults to <code>~/.kb-archive/&lt;userId&gt;/library.sqlite</code> (configurable via <code>MEMO_DATA_DIR</code>); desktop stores data under Electron userData for clean backup or deletion.</p>
+            <p>Local web mode defaults to <code>~/.kb-archive/&lt;userId&gt;/library.sqlite</code> (configurable via <code>KB_ARCHIVE_DATA_DIR</code>); desktop stores data under Electron userData for clean backup or deletion.</p>
           </div>
         </div>
 
@@ -389,40 +390,31 @@ url = "http://127.0.0.1:47821/mcp/codex"</code></pre>
       <div class="shell">
         <div class="section-head">
           <span class="section-tag">Get Started</span>
-          <h2 id="install-title">Three Ways to Run logone</h2>
-          <p>Requires Node.js 24+ (for built-in <code>node:sqlite</code>). Run the macOS desktop app, the local web server, or the Chrome/Edge extension independently or together.</p>
+          <h2 id="install-title">Two-step install (recommended)</h2>
+          <p>No terminal required for most users: the <strong>Mac desktop app</strong> hosts the library on <code>127.0.0.1:47821</code>; the <strong>browser extension</strong> captures web AI chats. The extension needs the desktop app (or local <code>npm start</code>) running.</p>
         </div>
 
         <div class="install-grid">
           <article class="install-card">
-            <span class="install-step">Option 01 · macOS Desktop App</span>
-            <h3>Electron Desktop Workbench</h3>
-            <p>Includes native macOS menu bar, view shortcuts (<code>⌘1..5</code>), background tray service on port 47821, and DMG / MAS bundle scripts.</p>
-            <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
-cd logone
-npm install
-npm run desktop</code></pre>
-            <p>Run <code>npm run build:dmg</code> to produce a local macOS disk image.</p>
+            <span class="install-step">Step 1</span>
+            <h3>Download the macOS app</h3>
+            <p>Install the DMG from GitHub Releases. Menu bar tray keeps port 47821 ready.</p>
+            <p><a class="btn btn-primary" href="download.html" style="display:inline-flex;text-decoration:none;margin-top:8px">Go to download page</a></p>
           </article>
 
           <article class="install-card">
-            <span class="install-step">Option 02 · Local Web Mode</span>
-            <h3>Node.js Built-in HTTP Server</h3>
-            <p>The backend relies solely on Node.js built-in modules. Open <code>http://127.0.0.1:47821</code> for full archive, recall, and MCP endpoints.</p>
-            <pre class="install-cmd"><code>npm start
-# Custom data directory &amp; port
-MEMO_DATA_DIR=/path/to/data PORT=47821 npm start</code></pre>
-            <p>On macOS, you can also double-click <code>Start logone.command</code> after cloning.</p>
+            <span class="install-step">Step 2</span>
+            <h3>Install the browser extension</h3>
+            <p>Chrome / Edge store listings are in progress. After approval, install in one click, save chats, then <strong>Connect &amp; Sync</strong>.</p>
+            <p><a href="download.html#step-ext">Store status &amp; developer load →</a></p>
           </article>
 
           <article class="install-card">
-            <span class="install-step">Option 03 · Chrome / Edge Extension</span>
-            <h3>Load MV3 Extension</h3>
-            <p>Build the extension package and load the unpacked output under Developer Mode in <code>chrome://extensions</code>.</p>
-            <pre class="install-cmd"><code>npm run build:extension
-# Load unpacked folder:
-# dist/logone-extension</code></pre>
-            <p>Click "Connect &amp; Sync" inside the extension to automatically pair with port 47821.</p>
+            <span class="install-step">Developers</span>
+            <h3>From source</h3>
+            <p>Node.js 24+: <code>git clone</code> → <code>npm install</code> → <code>npm run desktop</code> or <code>npm start</code>.</p>
+            <pre class="install-cmd"><code>npm run test:local</code></pre>
+            <p>See <a href="support.html">Support</a> and the open-source repo <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">github.com/Jobo16/logone</a>.</p>
           </article>
         </div>
       </div>
@@ -434,8 +426,10 @@ MEMO_DATA_DIR=/path/to/data PORT=47821 npm start</code></pre>
       <span>logone v0.5.0 · Local AI Chat Archive &amp; Recall Workbench</span>
       <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
+        <a href="download.html">Download</a>
         <a href="support.html">Support</a>
         <a href="guides/deepseek-backup.html">Guides</a>
+        <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
         <a href="../" lang="zh-Hans">简体中文</a>
       </div>
     </div>

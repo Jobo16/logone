@@ -4,8 +4,8 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 
 export const BUNDLE_ID='com.jobo.kb-archive.desktop';
-const PRODUCT_NAME='logone';
-const EXEC_NAME='KBArchive';
+export const PRODUCT_NAME='logone';
+export const EXEC_NAME='KBArchive';
 
 export function run(command,args){
   execFileSync(command,args,{stdio:'inherit',env:{...process.env,COPYFILE_DISABLE:'1'}});

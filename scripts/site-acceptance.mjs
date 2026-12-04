@@ -5,11 +5,13 @@ import {join} from 'node:path';
 const root = join(import.meta.dirname, '../docs/site');
 const pages = [
   'index.html',
+  'download.html',
   'support.html',
   'privacy.html',
   'guides/deepseek-backup.html',
   'guides/chatgpt-export-local.html',
   'en/index.html',
+  'en/download.html',
   'en/support.html',
   'en/privacy.html',
   'en/guides/deepseek-backup.html',

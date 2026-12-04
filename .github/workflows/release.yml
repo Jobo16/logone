@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: logone-release
+  cancel-in-progress: false
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build DMG and extension zip
+        run: |
+          npm run build:dmg
+          npm run build:extension
+
+      - name: Summarize artifacts
+        run: |
+          shasum -a 256 dist/logone-*.dmg dist/logone-extension.zip | tee dist/SHA256SUMS.txt
+          ls -la dist/logone-*.dmg dist/logone-extension.zip
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: logone-macos-${{ github.ref_name || github.run_id }}
+          path: |
+            dist/logone-*.dmg
+            dist/logone-extension.zip
+            dist/SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/logone-*.dmg
+            dist/logone-extension.zip
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}

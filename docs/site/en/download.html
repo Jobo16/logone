@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download logone · macOS Desktop &amp; Browser Extension</title>
+  <meta name="description" content="Download the logone macOS app (DMG) and install the Chrome/Edge extension for local AI chat archive and sync.">
+  <link rel="canonical" href="https://logone.win/en/download.html">
+  <link rel="alternate" hreflang="en" href="https://logone.win/en/download.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/download.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="doc-main">
+    <nav class="doc-nav" aria-label="Page navigation">
+      <a href="./">← Back to logone Home</a>
+      <div class="doc-nav-right">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="../download.html" lang="zh-Hans">简体中文</a>
+        <button id="site-theme-toggle" type="button" class="theme-btn" aria-label="Switch theme">
+          <span class="theme-label">System</span>
+        </button>
+      </div>
+    </nav>
+
+    <h1>Download &amp; Install</h1>
+    <p class="doc-meta">Recommended: <strong>install the Mac desktop app first</strong> (local library + <code>127.0.0.1:47821</code>), then <strong>add the browser extension</strong> for web AI capture. The extension alone does not provide the full workbench.</p>
+
+    <section class="download-step-card" aria-labelledby="step-mac">
+      <span class="download-badge">Step 1 · Required</span>
+      <h2 id="step-mac">macOS desktop app</h2>
+      <p>Open the DMG, drag logone to Applications, and launch from the menu bar tray (default port <code>47821</code>).</p>
+      <div class="download-actions">
+        <a class="btn btn-primary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">Download latest Mac DMG on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases" rel="noopener noreferrer">All releases</a>
+      </div>
+      <p><small>Releases target Apple Silicon (arm64) first. CI-built DMGs are ad-hoc signed; if Gatekeeper blocks the app, right-click → Open once.</small></p>
+    </section>
+
+    <section class="download-step-card" aria-labelledby="step-ext">
+      <span class="download-badge">Step 2 · Web AI</span>
+      <h2 id="step-ext">Chrome / Edge extension</h2>
+      <p>Save conversations on supported sites, then click <strong>Connect &amp; Sync</strong> in the extension.</p>
+      <ul>
+        <li><strong>Chrome Web Store</strong>: listing in progress.</li>
+        <li><strong>Microsoft Edge Add-ons</strong>: listing in progress.</li>
+      </ul>
+      <p>Store links will appear here after approval. Developers: <code>npm run build:extension</code> and load <code>dist/logone-extension</code> under Developer Mode.</p>
+    </section>
+
+    <section class="download-step-card" aria-labelledby="step-next">
+      <span class="download-badge">Step 3</span>
+      <h2 id="step-next">Open the workbench</h2>
+      <p>Visit <a href="http://127.0.0.1:47821"><code>http://127.0.0.1:47821</code></a> or use the desktop window. See <a href="support.html">Support</a> for Data Pipeline folder access.</p>
+    </section>
+
+    <h2>From source</h2>
+    <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+cd logone
+npm install
+npm run desktop</code></pre>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>logone · Download</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="support.html">Support</a>
+        <a href="../download.html" lang="zh-Hans">简体中文</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>

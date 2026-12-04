@@ -27,11 +27,14 @@
     <h1>Support &amp; FAQ</h1>
     <p class="doc-meta">logone v0.5.0 · For bug reports or questions, please open an issue on <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> and include your macOS version and run mode (Desktop / Web / Extension).</p>
 
+    <p class="doc-meta">New users: start at <a href="download.html">Download &amp; Install</a> (Mac DMG + extension).</p>
+
     <h2>Quick Start</h2>
     <ol>
-      <li><strong>Authorize Local Folders</strong>: Open "Data Pipeline" in logone, expand Codex (<code>~/.codex</code>), Claude Code (<code>~/.claude/projects</code>), Grok Bot, or Antigravity, click "Choose Folder…" to grant read-only access, enable the toggle, and run "Sync Now".</li>
-      <li><strong>Pair Browser Extension</strong>: Load <code>dist/logone-extension</code> in Chrome/Edge, save a conversation via the floating button (or turn on Auto-save), and click "Connect &amp; Sync" under extension Connections.</li>
-      <li><strong>Configure MCP Clients</strong>: Under "Data Pipeline → Local MCP Endpoints", copy the configuration for Codex, Claude Code, or another local HTTP MCP client, choose allowed sources, and click "Test Handshake" to verify <code>127.0.0.1:47821</code>.</li>
+      <li><strong>Install the desktop app</strong>: Get the latest DMG from the <a href="download.html">download page</a> and confirm <code>http://127.0.0.1:47821</code> works.</li>
+      <li><strong>Pair the browser extension</strong>: Install from the Chrome/Edge store (coming soon) or load <code>dist/logone-extension</code> in Developer Mode; save a chat, then click "Connect &amp; Sync".</li>
+      <li><strong>Authorize local folders (optional)</strong>: Data Pipeline → choose read-only folders and run "Sync Now".</li>
+      <li><strong>Configure MCP (optional)</strong>: Copy client config under Local MCP Endpoints and run "Test Handshake".</li>
     </ol>
 
     <h2>Frequently Asked Questions</h2>
@@ -58,7 +61,7 @@
 
     <details class="faq-item">
       <summary>Where is my archive stored, and how do I back it up or erase it?</summary>
-      <p>Local web mode stores <code>library.sqlite</code> under <code>~/.kb-archive/&lt;userId&gt;/</code> (or <code>MEMO_DATA_DIR</code>); Desktop mode uses Electron's <code>userData/library/library.sqlite</code>. Check Settings → Local Data Directory for the active path. Quit logone cleanly before copying the directory to back it up, or delete the directory to remove all local data. Extension backups can be exported as JSON or cleared under Extension Settings.</p>
+      <p>Local web mode stores <code>library.sqlite</code> under <code>~/.kb-archive/&lt;userId&gt;/</code> (or <code>KB_ARCHIVE_DATA_DIR</code>); Desktop mode uses Electron's <code>userData/library/library.sqlite</code>. Check Settings → Local Data Directory for the active path. Quit logone cleanly before copying the directory to back it up, or delete the directory to remove all local data. Extension backups can be exported as JSON or cleared under Extension Settings.</p>
     </details>
 
     <h2>Privacy</h2>

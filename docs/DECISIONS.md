@@ -137,9 +137,22 @@
 
 ---
 
+## ADR-010：新来源默认不自动开启扫描
+
+**状态**：已采纳（2026-12-04）  
+
+**背景**：`ensureDefaultSources` 在升级时向已有 `sources` 合并新 id（如 Cursor）时，若带 `enabled: true`，会在用户未授权目录的情况下扫盘；单测与临时库也会被开发者本机数据污染。  
+
+**决策**：**仅首次空库**写入 `defaultSources()` 的默认开关；**合并新增 id** 时一律 `enabled: false`，由用户在数据管道手动开启并选目录。  
+
+**后果**：升级后需在 UI 打开新来源；测试应用 `test/helpers/isolate-store.mjs` 或依赖临时目录 + 本 ADR。
+
+---
+
 ## 待决 / 开放问题
 
 - 统一「单例」数据目录 UX（设置页展示与 CLI 默认路径提示）。
 - kb-etl `scan` 对 Cursor 的自动计划（当前偏 WorkBuddy + 手工 export）。
 - M1.5c **Inbox** 与 ledger 字段回写 UI。
 - React 壳替换 `public/app.js` 的时机。
+- 渐进 TypeScript 范围与构建链（见 [TECH-DEBT.md](./TECH-DEBT.md)）。

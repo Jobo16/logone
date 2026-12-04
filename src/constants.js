@@ -6,6 +6,9 @@ export const DEFAULT_PORT = Number(process.env.KB_ARCHIVE_PORT || 47821);
 export const DATA_DIR_ROOT = '.kb-archive';
 export const DB_FILE = 'library.sqlite';
 export const ENV_DATA_DIR = 'KB_ARCHIVE_DATA_DIR';
+/** @deprecated use KB_ARCHIVE_DATA_DIR */
+export const LEGACY_ENV_DATA_DIR = 'MEMO_DATA_DIR';
+export const LEGACY_ENV_PORT_VARS = ['MEMOCAT_PORT', 'PORT'];
 /** Unpacked MV3 build output (npm run build:extension). */
 export const EXTENSION_DIST_DIR = 'dist/logone-extension';
 export const GITHUB_REPO_URL = 'https://github.com/Jobo16/logone';

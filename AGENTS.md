@@ -32,12 +32,12 @@ Port: `KB_ARCHIVE_PORT` (default 47821)
 
 ## Adding an adapter
 
-1. `LOCAL_SOURCES` in `adapters.js`
-2. `discover()` + `sourceParser` branch
-3. `source-defaults.js` (+ `ensureDefaultSources` merge for existing users)
-4. `server.js` `/api/sources/<id>` regex
-5. `public/app.js` `names` / `canonicalOrder` if needed
-6. Test under `test/`
+Follow **[docs/ADAPTER-CONTRACT.md](docs/ADAPTER-CONTRACT.md)** (types in `src/adapters.typedef.js`, `// @ts-check` on `adapters.js`).
+
+```bash
+npm run test:adapters
+npm run check:adapters   # optional TypeScript checkJs
+```
 
 ## UI library scope
 

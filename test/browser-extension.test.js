@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import '../extension/lib/core.js';
 import {start} from '../src/server.js';
+import {isolateStoreSources} from './helpers/isolate-store.mjs';
 const core=globalThis.MemoCore;
 const message=(id,text,role='user')=>({id,text,role});
 const fixture=(messages,extra={})=>({id:'chatgpt:fixture',platform:'chatgpt',url:'https://chatgpt.com/c/fixture',title:'数据库选型',messages,...extra});
@@ -31,6 +32,7 @@ test('browser identities and settings reject foreign URLs, duplicate IDs and rem
 test('paired browser sync supports auto-pairing from extension, enforces origin/token, survives retries, indexes MCP and propagates deletion',async()=>{
  const root=await mkdtemp(join(tmpdir(),'memo-browser-'));const app=await start({port:0,dataDir:root});
  try{
+  isolateStoreSources(app.store);
   const extensionId='a'.repeat(32),origin='chrome-extension://'+extensionId,sourceInstanceId=randomUUID();
   assert.equal((await fetch(app.url+'/api/browser-pair',{method:'POST',headers:{'content-type':'application/json',origin:'https://evil.example','x-memo-extension':extensionId},body:JSON.stringify({protocol:1,sourceInstanceId})})).status,403);
   assert.equal((await fetch(app.url+'/api/browser-pair',{method:'POST',headers:{'content-type':'application/json',origin,'x-memo-extension':'b'.repeat(32)},body:JSON.stringify({protocol:1,sourceInstanceId})})).status,403);

@@ -6,7 +6,7 @@
 
 > 衍生自 [MemoCat](https://github.com/qiwihui/MemoCat)（MIT），见 [NOTICE.md](NOTICE.md)。
 
-**文档**：[docs/README.md](docs/README.md) · [品牌](docs/BRAND.md) · **营销站** [docs/site/](docs/site/) → https://logone.win
+**本机上手（优先）**：[docs/LOCAL.md](docs/LOCAL.md) · 文档索引 [docs/README.md](docs/README.md) · 营销站 https://logone.win
 
 ## 要求
 
@@ -34,16 +34,17 @@ npm run archive -- search "关键词" --json
 npm run archive -- show 1
 npm run archive -- export 1 -o /tmp/session.md
 npm run archive -- export-obsidian 1 --vault ~/Documents/Obsidian
-npm run test:ui
+npm run test:local        # 本机场景：扩展包 + 同步测试 + UI 冒烟
 npm run test:ui-redesign
-npm run test:site
+# npm run test:site       # 仅改营销站时需要
 # 可选：Playwright 目视验收（需先 npm start）
 KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
 ```
 
 改过后端或 API 时请 **重启** `npm start` / 桌面进程，再硬刷新浏览器（⌘⇧R）。
 
-安装、扩展与商店上架见 [docs/DEPLOY.md](docs/DEPLOY.md)。
+**下载（用户）**：[logone.win/download](https://logone.win/download.html) · GitHub [Releases](https://github.com/Jobo16/logone/releases)  
+本机开发与验收 [docs/LOCAL.md](docs/LOCAL.md)；发版 [docs/RELEASE.md](docs/RELEASE.md)；路线图 [docs/ROADMAP-USER.md](docs/ROADMAP-USER.md)。
 
 ## 浏览器扩展
 

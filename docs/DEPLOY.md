@@ -1,60 +1,61 @@
-# logone — 安装与上架一页纸
+# logone — 部署与分发
 
-本地优先：数据在 `~/.kb-archive/`（可用 `KB_ARCHIVE_DATA_DIR` 覆盖）。默认 HTTP **`127.0.0.1:47821`**（`KB_ARCHIVE_PORT` / `PORT`）。
+**当前优先级：本机场景。** 完整步骤见 **[LOCAL.md](./LOCAL.md)**（`npm run test:local`）。
 
-## 三种运行方式
+本地默认：`~/.kb-archive/`、`http://127.0.0.1:47821`（`KB_ARCHIVE_DATA_DIR` / `PORT` / `KB_ARCHIVE_PORT`）。
+
+---
+
+## 本机三种运行方式
 
 | 方式 | 命令 | 适用 |
 |------|------|------|
-| **Node 服务** | `npm start` | 开发、无壳浏览器访问 |
-| **Electron 桌面** | `npm run desktop` | 日常使用、托盘驻留、目录授权 |
-| **仅 CLI** | `npm run archive -- sync` | 脚本、Agent、无 UI |
+| **Node 服务** | `npm start` | 开发、浏览器访问工作台 |
+| **Electron 桌面** | `npm run desktop` | 日常、托盘驻留、目录授权 |
+| **仅 CLI** | `npm run archive -- sync` | 脚本、Agent |
 
-桌面与 CLI 共用同一 SQLite（见设置页「打开资料目录」或 `GET /api/preferences` 的 `dataDir`）。
+扩展：**`npm run build:extension`** → `chrome://extensions` 加载 **`dist/logone-extension`** → 先启服务再 **一键连接 logone 并同步**。详见 [LOCAL.md](./LOCAL.md)。
 
-### 数据目录说明
+---
 
-- 默认：`~/.kb-archive/<instance-id>/library.sqlite`（桌面可能使用 Electron `userData` 下的实例目录）。
-- 环境变量：`KB_ARCHIVE_DATA_DIR=/path/to/dir`（优先于旧名 `MEMO_DATA_DIR`）。
-- 扩展同步写入同一库的 `browser-*` 来源，不会上传公网。
+## 营销站（logone.win）
 
-## 浏览器扩展（开发与自载）
+GitHub Actions → 首尔静态站，见 **[DEPLOY-SITE.md](./DEPLOY-SITE.md)**。与本机 App 无关，可后置维护。
 
-```bash
-npm run build:extension
-```
+---
 
-在 `chrome://extensions` 开启开发者模式 → **加载已解压** → 选择 `dist/logone-extension`。
+## 浏览器扩展 · 商店上架（后置）
 
-配对：先启动本机服务，再在扩展点击 **一键连接 logone 并同步**。
+暂不阻塞本机使用。准备好后再做：
 
-## Chrome Web Store 上架（概要）
+1. `npm run build:cws` → `dist/chrome-web-store/`
+2. 文案 [STORE-LISTING.md](./STORE-LISTING.md)
+3. 隐私页 https://logone.win/privacy.html 须可访问
 
-1. **打包**：`npm run build:extension` → 上传 `dist/logone-extension.zip`（或 `npm run build:cws` 生成 `dist/chrome-web-store/` 含截图与 ZIP）。
-2. **权限说明**：`storage`、`sidePanel`、各 AI 站点 `host_permissions` —— 仅用于 DOM 抓取与本地存储；同步目标仅为 `127.0.0.1`。
-3. **隐私**：无账号、无远端遥测；详见 [`docs/site/privacy.html`](site/privacy.html)（已换 logone 文案）。
-4. **静态站**：`docs/site/` → GitHub Pages；见 [`docs/site/README.md`](site/README.md)，验收 `npm run test:site`。
-5. **商店文案**：[STORE-LISTING.md](./STORE-LISTING.md)。
-6. **用户仍需本机 App**：扩展不能单独完成资料库浏览；需安装桌面版或自启 `npm start`。
+---
 
-## macOS 桌面分发（可选）
+## macOS 安装包与 GitHub Release
 
-```bash
-npm run build:dmg   # 需已配置签名/notarize 脚本
-```
+**用户下载**：[logone.win/download.html](https://logone.win/download.html) → GitHub Releases 最新 DMG。
 
-## 验收（发布前）
+**维护者发版**：打 tag `v*` 触发 [.github/workflows/release.yml](../.github/workflows/release.yml)，详见 **[RELEASE.md](./RELEASE.md)**。
 
-```bash
-npm test
-npm run test:ui
-npm run test:ui-redesign
-npm run test:site
-# 服务已启动时：
-KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
-```
+本机构建：`npm run build:dmg`（CI 为 ad-hoc 签名；对外分发建议 Developer ID + 公证，见 RELEASE.md）。
+
+产品里程碑：**[ROADMAP-USER.md](./ROADMAP-USER.md)**（降低门槛：DMG → 扩展商店 → 公证 / MAS）。
+
+---
+
+## 验收命令
+
+| 场景 | 命令 |
+|------|------|
+| **本机（默认）** | `npm run test:local` |
+| UI / 壳层 | `npm run test:ui-redesign` |
+| 营销站 | `npm run test:site` |
+| 目视（需已 `npm start`） | `KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual` |
 
 ## 从 MemoCat 迁移
 
-- 端口 **3792 → 47821**：扩展需重新配对。
-- 扩展 IndexedDB 名仍为 `MemoCatBrowser`（兼容）；资料库格式与 MemoCat 浏览器备份 `memocat-browser` 仍可读。
+- 端口 **3792 → 47821**，扩展需重新配对。
+- IndexedDB 名 `MemoCatBrowser`、备份格式仍兼容。

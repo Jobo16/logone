@@ -1,6 +1,6 @@
 import {readFile,symlink} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
-import {prepareMacApp,run} from './mac-bundle.mjs';
+import {prepareMacApp,run,PRODUCT_NAME} from './mac-bundle.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
@@ -15,7 +15,7 @@ run('/usr/bin/codesign',['--force','--deep','--sign','-',app]);
 run('/usr/bin/codesign',['--verify','--deep','--strict',app]);
 run(process.execPath,[join(root,'scripts/verify-packaged.mjs'),app]);
 await symlink('/Applications',join(stage,'Applications'));
-const image=join(root,'dist',`MemoCat-${pkg.version}-macOS-${process.arch}.dmg`);
-run('/usr/bin/hdiutil',['create','-volname','MemoCat','-srcfolder',stage,'-ov','-format','UDZO',image]);
+const image=join(root,'dist',`logone-${pkg.version}-macOS-${process.arch}.dmg`);
+run('/usr/bin/hdiutil',['create','-volname',PRODUCT_NAME,'-srcfolder',stage,'-ov','-format','UDZO',image]);
 run('/usr/bin/hdiutil',['verify',image]);
 console.log(`Built ${image}`);

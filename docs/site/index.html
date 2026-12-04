@@ -51,6 +51,7 @@
         <a href="#features">核心机制</a>
         <a href="#mcp">MCP 互通</a>
         <a href="#guides">使用指南</a>
+        <a href="download.html">下载</a>
         <a href="#install">安装运行</a>
         <a href="support.html">技术支持</a>
         <a href="privacy.html">隐私政策</a>
@@ -64,7 +65,7 @@
           </svg>
           <span class="theme-label">系统</span>
         </button>
-        <a class="nav-cta" href="#install">开始使用</a>
+        <a class="nav-cta" href="download.html">下载 Mac 版</a>
       </div>
     </div>
   </header>
@@ -403,40 +404,31 @@ url = "http://127.0.0.1:47821/mcp/codex"</code></pre>
       <div class="shell">
         <div class="section-head">
           <span class="section-tag">快速开始</span>
-          <h2 id="install-title">三种方式运行 logone</h2>
-          <p>需要 Node.js 24+（内建 <code>node:sqlite</code>）。你可以以桌面应用、零运行时外部后端依赖的本机网页版，或 Chrome 扩展单独/联动使用。</p>
+          <h2 id="install-title">两步安装（推荐）</h2>
+          <p>普通用户无需终端：<strong>Mac 桌面版</strong> 提供资料库与本机服务，<strong>浏览器扩展</strong> 负责网页 AI 采集；扩展需与桌面版（或本机 <code>npm start</code>）配合使用。</p>
         </div>
 
         <div class="install-grid">
           <article class="install-card">
-            <span class="install-step">方式 01 · macOS 桌面应用</span>
-            <h3>Electron 桌面端</h3>
-            <p>支持 macOS 原生菜单栏、快捷键（<code>⌘1..5</code>）、系统托盘后台驻留（默认保持 47821 端口服务）及 DMG / MAS 打包。</p>
-            <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
-cd logone
-npm install
-npm run desktop</code></pre>
-            <p>构建本地安装包：执行 <code>npm run build:dmg</code> 输出 macOS 磁盘映像。</p>
+            <span class="install-step">步骤 1</span>
+            <h3>下载 macOS 桌面版</h3>
+            <p>从 GitHub Release 安装 DMG，菜单栏托盘保持 <code>127.0.0.1:47821</code>。支持目录授权、MCP 与馆架工作台。</p>
+            <p><a class="btn btn-primary" href="download.html" style="display:inline-flex;text-decoration:none;margin-top:8px">打开下载页</a></p>
           </article>
 
           <article class="install-card">
-            <span class="install-step">方式 02 · 本机网页服务</span>
-            <h3>Node.js 原生网页工作台</h3>
-            <p>服务端完全依赖 Node.js 24 内置模块，打开 <code>http://127.0.0.1:47821</code> 即可使用完整浏览、召回与 MCP 能力。</p>
-            <pre class="install-cmd"><code>npm start
-# 自定义数据目录与端口
-KB_ARCHIVE_DATA_DIR=/path/to/data PORT=47821 npm start</code></pre>
-            <p>macOS 用户也可在克隆目录后直接双击 <code>Start logone.command</code> 启动。</p>
+            <span class="install-step">步骤 2</span>
+            <h3>安装浏览器扩展</h3>
+            <p>Chrome / Edge 商店上架筹备中。上架后从商店一键安装；在网页点「保存此对话」→ 扩展内「一键连接 logone 并同步」。</p>
+            <p><a href="download.html#step-ext">商店状态与开发者加载方式 →</a></p>
           </article>
 
           <article class="install-card">
-            <span class="install-step">方式 03 · Chrome / Edge 扩展</span>
-            <h3>浏览器扩展加载</h3>
-            <p>构建 Manifest V3 扩展包后在浏览器扩展管理页开启「开发者模式」加载解压目录，即可单独归档或一键配对桌面端。</p>
-            <pre class="install-cmd"><code>npm run build:extension
-# 在 chrome://extensions 加载目录：
-# dist/logone-extension</code></pre>
-            <p>加载后点击「一键连接 logone 并同步」即可与运行中的 47821 服务自动完成配对。</p>
+            <span class="install-step">开发者</span>
+            <h3>从源码运行</h3>
+            <p>Node.js 24+：<code>git clone</code> → <code>npm install</code> → <code>npm run desktop</code> 或 <code>npm start</code>。</p>
+            <pre class="install-cmd"><code>npm run test:local</code></pre>
+            <p>详见 <a href="support.html">技术支持</a> 与开源仓库 <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">github.com/Jobo16/logone</a>（<code>docs/LOCAL.md</code>）。</p>
           </article>
         </div>
       </div>
@@ -449,7 +441,9 @@ KB_ARCHIVE_DATA_DIR=/path/to/data PORT=47821 npm start</code></pre>
       <div class="footer-links">
         <a href="privacy.html">隐私政策</a>
         <a href="support.html">技术支持</a>
+        <a href="download.html">下载</a>
         <a href="guides/deepseek-backup.html">使用指南</a>
+        <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
         <a href="en/" lang="en">English</a>
       </div>
     </div>

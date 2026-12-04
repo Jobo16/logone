@@ -1,3 +1,9 @@
+// @ts-check
+/** @typedef {import('./adapters.typedef.js').LocalSourceId} LocalSourceId */
+/** @typedef {import('./adapters.typedef.js').ParsedConversation} ParsedConversation */
+/** @typedef {import('./adapters.typedef.js').ReadSourceResult} ReadSourceResult */
+/** @typedef {import('./adapters.typedef.js').SourceIndex} SourceIndex */
+
 import {readdir, stat, realpath, readFile} from 'node:fs/promises';
 import {createReadStream, statSync} from 'node:fs';
 import {StringDecoder} from 'node:string_decoder';
@@ -6,6 +12,7 @@ import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {extractImages} from './media.js';
 import {visibleConversationText,sanitizeUserMessageText} from '../public/display-text.js';
+/** @type {readonly LocalSourceId[]} */
 export const LOCAL_SOURCES = ['workbuddy', 'cursor', 'codex', 'claude-code', 'grok-bot', 'antigravity'];
 
 function stripCursorPlainText(text) {
@@ -149,6 +156,11 @@ function sourceParser(source,path,title) {
   };
 }
 /** Cursor jsonl rows often lack timestamps; use file mtime for display and sync. */
+/**
+ * @param {ParsedConversation | null} conversation
+ * @param {string} path
+ * @returns {ParsedConversation | null}
+ */
 export function enrichCursorMeta(conversation,path){
   if(!conversation?.meta||conversation.meta.channelId!=='cursor')return conversation;
   let mtime='';
@@ -160,6 +172,14 @@ export function enrichCursorMeta(conversation,path){
   }
   return conversation;
 }
+/**
+ * Parse full file contents (tests, small fixtures). Production sync uses `readSourceStable`.
+ * @param {string} raw
+ * @param {LocalSourceId} source
+ * @param {string} path absolute path for meta.sourcePath
+ * @param {string} [title] optional title from index
+ * @returns {ParsedConversation | null}
+ */
 export function parseSource(raw,source,path,title){
   if(source==='grok-bot')return parseGrokBot(raw,path,title);
   const parser=sourceParser(source,path,title);
@@ -167,6 +187,12 @@ export function parseSource(raw,source,path,title){
   for(const value of raw.split('\n'))parser.accept(value,++line);
   return enrichCursorMeta(parser.finish(),path);
 }
+/**
+ * List importable files under an authorized directory.
+ * @param {string} root user-selected path
+ * @param {LocalSourceId} source
+ * @returns {Promise<string[]>} absolute paths, sorted
+ */
 export async function discover(root, source) {
   const result=[]; let count=0;
   if(source==='cursor'){
@@ -242,6 +268,14 @@ export async function discover(root, source) {
 // Read JSONL incrementally: retain visible conversation records, not the entire
 // raw file, split strings, or parsed tool payloads. A single long JSON line still
 // has to fit in memory, as do the visible conversation and its SQLite encoding.
+/**
+ * Stream-parse one file with TOCTOU guard and content hash.
+ * @param {string} path
+ * @param {LocalSourceId} source
+ * @param {string} [title]
+ * @param {{ signal?: AbortSignal }} [options]
+ * @returns {Promise<ReadSourceResult>}
+ */
 export async function readSourceStable(path,source,title,{signal}={}) {
   if(source==='grok-bot'){
     const before=await stat(path),buf=await readFile(path,{signal}),digest=createHash('sha256').update(buf).digest('hex'),after=await stat(path);
@@ -265,6 +299,11 @@ export async function readSourceStable(path,source,title,{signal}={}) {
     return {conversation:enrichCursorMeta(parser.finish(),path),stamp:`${after.size}:${after.mtimeMs}`,modified:after.mtimeMs,version:digest.digest('hex')};
   }finally{stream.destroy();}
 }
+/**
+ * @param {string} root
+ * @param {LocalSourceId} source
+ * @returns {Promise<SourceIndex>}
+ */
 export async function readSourceIndex(root,source){
   const titles=new Map(),skipped=new Set();
   if(source==='codex'){
@@ -314,6 +353,11 @@ export async function readSourceIndex(root,source){
 }
 
 /** Apply WorkBuddy SQLite session times when jsonl rows lack displayable dates. */
+/**
+ * @param {ParsedConversation | null} conversation
+ * @param {SourceIndex['sessionTimes']} sessionTimes
+ * @returns {ParsedConversation | null}
+ */
 export function enrichWorkbuddyMeta(conversation,sessionTimes){
   if(!conversation?.meta||conversation.meta.channelId!=='workbuddy'||!sessionTimes?.size)return conversation;
   const row=sessionTimes.get(conversation.meta.threadId);

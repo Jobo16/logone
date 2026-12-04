@@ -8,6 +8,7 @@ import {parseSource} from '../src/adapters.js';
 import {tokenize,recall} from '../src/recall.js';
 import {Store} from '../src/store.js';
 import {start} from '../src/server.js';
+import {isolateStoreSources} from './helpers/isolate-store.mjs';
 const fixture={meta:{channelId:'codex',threadId:'one',title:'数据库方案',createdAt:'2026-11-01T08:00:00Z',lastActiveAt:'2026-11-01T08:01:00Z',sourcePath:'/fixture'},records:[{id:'u',seq:0,role:'user',text:'数据库怎么选择？',ts:'2026-11-01T08:00:00Z',sourceRef:'/fixture:1'},{id:'a',seq:1,role:'assistant',text:'采用 PostgreSQL 数据库。',ts:'2026-11-01T08:01:00Z',sourceRef:'/fixture:2'}]};
 test('Codex filters tool events and avoids mirrored event messages',()=>{const raw=[{type:'session_meta',payload:{id:'x'}},{type:'event_msg',payload:{type:'user_message',message:'duplicate'}},{type:'response_item',payload:{type:'message',role:'user',content:[{type:'input_text',text:'hello'}]}},{type:'response_item',payload:{type:'function_call',arguments:'secret'}}].map(JSON.stringify).join('\n');const c=parseSource(raw,'codex','rollout-x.jsonl');assert.equal(c.records.length,1);assert.equal(c.records[0].text,'hello');assert.throws(()=>parseSource(raw+'\n{','codex','x'),/JSON/);});
 test('Claude combines only visible text and skips sidechains',()=>{const raw=[{type:'assistant',uuid:'a',message:{content:[{type:'thinking',thinking:'private'},{type:'text',text:'visible'}]}},{type:'user',isSidechain:true,message:{content:'subagent'}}].map(JSON.stringify).join('\n');assert.equal(parseSource(raw,'claude-code','x').records[0].text,'visible');});
@@ -32,6 +33,7 @@ test('end to end: import → browse → MCP → dedup → audit; cross origin de
 test('per-AI backup switches, isolated paths, scoped sync, idempotent daily statistics',async()=>{
  const root=await mkdtemp(join(tmpdir(),'memo-backup-')),app=await start({port:0,dataDir:join(root,'data')});
  try{
+  isolateStoreSources(app.store);
   const claude=join(root,'claude'),codex=join(root,'codex'),alternate=join(root,'alternate');await mkdir(claude);await mkdir(codex);await mkdir(alternate);
   await writeFile(join(claude,'thread.jsonl'),JSON.stringify({type:'user',sessionId:'claude-fixture',uuid:'u',timestamp:'2026-11-01T00:00:00Z',message:{content:'Claude message'}}));
   await writeFile(join(codex,'rollout-fixture.jsonl'),[{type:'session_meta',payload:{id:'codex-fixture'}},{type:'response_item',timestamp:'2026-11-01T00:00:00Z',payload:{type:'message',role:'user',content:[{type:'input_text',text:'Codex message'}]}}].map(JSON.stringify).join('\n'));

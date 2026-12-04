@@ -27,6 +27,8 @@
 
 ## 本机来源（`src/adapters.js`）
 
+新增来源步骤见 **[ADAPTER-CONTRACT.md](./ADAPTER-CONTRACT.md)**。
+
 在 **设置 → 数据管道** 中可开关路径、立即同步、定时同步。
 
 | id | 默认路径 | 默认开启 | 说明 |

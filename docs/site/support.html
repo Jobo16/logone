@@ -28,11 +28,14 @@
     <h1>技术支持</h1>
     <p class="doc-meta">logone v0.5.0 · 遇到问题或功能反馈，请在 <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> 提交，请注明系统版本与运行模式（桌面端 / 网页模式 / 扩展）。</p>
 
+    <p class="doc-meta">新用户请先看 <a href="download.html">下载与安装</a>（Mac DMG + 浏览器扩展两步）。</p>
+
     <h2>快速上手</h2>
     <ol>
-      <li><strong>授权本机来源</strong>：打开桌面端左侧「数据管道」，展开 Codex（<code>~/.codex</code>）、Claude Code（<code>~/.claude/projects</code>）、Grok Bot 或 Antigravity，点击「选择文件夹…」授予只读目录权限后开启开关并点击「立即同步」。</li>
-      <li><strong>连接浏览器扩展</strong>：在 Chrome / Edge 加载 <code>dist/logone-extension</code>，打开受支持的 AI 对话网站点击页面右下角「logone · 保存此对话」（或开启自动保存），然后在扩展「采集与桌面同步」点击「一键连接 logone 并同步」。</li>
-      <li><strong>配置跨 AI MCP 召回</strong>：在桌面端「数据管道 → 本机 MCP 服务端点」中复制 Codex、Claude Code 或通用客户端配置，勾选允许读取的来源白名单后，点击「测试握手」确认 <code>127.0.0.1:47821</code> 服务可用。</li>
+      <li><strong>安装桌面版</strong>：从 <a href="download.html">下载页</a> 获取最新 DMG 并打开 logone，确认 <code>http://127.0.0.1:47821</code> 可访问（或保持菜单栏托盘运行）。</li>
+      <li><strong>连接浏览器扩展</strong>：从商店安装 logone 扩展（筹备中），或开发者模式下加载 <code>dist/logone-extension</code>；在 AI 网页保存对话后，于扩展「采集与桌面同步」点击「一键连接 logone 并同步」。</li>
+      <li><strong>授权本机来源（可选）</strong>：「数据管道」中为 Codex、Claude Code、Grok Bot、Antigravity 等选择只读目录并「立即同步」。</li>
+      <li><strong>配置 MCP（可选）</strong>：「数据管道 → 本机 MCP 服务端点」复制客户端配置并「测试握手」。</li>
     </ol>
 
     <h2>常见问题</h2>
@@ -59,7 +62,7 @@
 
     <details class="faq-item">
       <summary>本地数据保存在哪里？如何备份或彻底清除？</summary>
-      <p>本机网页模式默认存储在 <code>~/.kb-archive/&lt;用户ID&gt;/library.sqlite</code>（可通过环境变量 <code>MEMO_DATA_DIR</code> 指定）；桌面版存储在应用 <code>userData</code> 目录下的 <code>library/library.sqlite</code>。可在「设置 → 本地资料目录」查看具体路径。备份前请先退出应用，再完整复制该数据目录；需要清除时直接退出后删除目录即可。浏览器扩展可在「存储与设置」导出全量 JSON 备份或点击「清空资料库」。</p>
+      <p>本机网页模式默认存储在 <code>~/.kb-archive/&lt;用户ID&gt;/library.sqlite</code>（可通过环境变量 <code>KB_ARCHIVE_DATA_DIR</code> 指定）；桌面版存储在应用 <code>userData</code> 目录下的 <code>library/library.sqlite</code>。可在「设置 → 本地资料目录」查看具体路径。备份前请先退出应用，再完整复制该数据目录；需要清除时直接退出后删除目录即可。浏览器扩展可在「存储与设置」导出全量 JSON 备份或点击「清空资料库」。</p>
     </details>
 
     <h2>安全与隐私</h2>

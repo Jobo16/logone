@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载 logone · Mac 桌面版与浏览器扩展</title>
+  <meta name="description" content="下载 logone macOS 桌面应用（DMG）并安装 Chrome/Edge 扩展，两步完成网页 AI 对话本机归档与同步。">
+  <link rel="canonical" href="https://logone.win/download.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/download.html">
+  <link rel="alternate" hreflang="en" href="https://logone.win/en/download.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <main class="doc-main">
+    <nav class="doc-nav" aria-label="页面导航">
+      <a href="./">← 返回 logone 首页</a>
+      <div class="doc-nav-right">
+        <a href="support.html">技术支持</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="en/download.html" lang="en">English</a>
+        <button id="site-theme-toggle" type="button" class="theme-btn" aria-label="切换页面主题">
+          <span class="theme-label">系统</span>
+        </button>
+      </div>
+    </nav>
+
+    <h1>下载与安装</h1>
+    <p class="doc-meta">推荐路径：<strong>先装 Mac 桌面版</strong>（本机资料库与 <code>127.0.0.1:47821</code> 服务），<strong>再装浏览器扩展</strong>（网页 AI 采集与同步）。仅安装扩展无法使用完整工作台。</p>
+
+    <section class="download-step-card" aria-labelledby="step-mac">
+      <span class="download-badge">步骤 1 · 必选</span>
+      <h2 id="step-mac">macOS 桌面应用</h2>
+      <p>打开 DMG，将 logone 拖入「应用程序」，从启动台或菜单栏打开。首次运行后托盘会保持本机服务（默认端口 <code>47821</code>）。</p>
+      <div class="download-actions">
+        <a class="btn btn-primary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">在 GitHub 下载最新 Mac 版（DMG）</a>
+        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases" rel="noopener noreferrer">所有版本</a>
+      </div>
+      <p><small>Apple Silicon（arm64）为主；若 Release 未提供适合你芯片的包，见下方「开发者安装」。CI 构建的 DMG 使用 ad-hoc 签名，首次打开若系统拦截，请右键应用选择「打开」。</small></p>
+    </section>
+
+    <section class="download-step-card" aria-labelledby="step-ext">
+      <span class="download-badge">步骤 2 · 网页 AI</span>
+      <h2 id="step-ext">Chrome / Edge 扩展</h2>
+      <p>在受支持的 AI 聊天页保存对话，并在扩展中点击「一键连接 logone 并同步」。</p>
+      <ul>
+        <li><strong>Chrome 网上应用店</strong>：上架筹备中。可先使用 Release 中的 <code>logone-extension.zip</code> 仅用于商店提审，<em>不建议</em>普通用户侧载。</li>
+        <li><strong>Microsoft Edge 加载项</strong>：上架筹备中。</li>
+      </ul>
+      <p>上架后本页会更新永久商店链接。开发者本地调试：<code>npm run build:extension</code> → 在 <code>chrome://extensions</code> 加载 <code>dist/logone-extension</code>（需开启开发者模式）。</p>
+    </section>
+
+    <section class="download-step-card" aria-labelledby="step-next">
+      <span class="download-badge">步骤 3</span>
+      <h2 id="step-next">打开工作台</h2>
+      <p>浏览器访问 <a href="http://127.0.0.1:47821"><code>http://127.0.0.1:47821</code></a>，或在桌面应用内打开资料库。本机 Agent 日志（Cursor、Codex 等）可在「数据管道」授权目录后同步，详见 <a href="support.html">技术支持</a>。</p>
+    </section>
+
+    <h2>开发者 / 从源码运行</h2>
+    <p>需要 Node.js 24+：</p>
+    <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+cd logone
+npm install
+npm run desktop   # 或 npm start</code></pre>
+    <p>验收：<code>npm run test:local</code> · 文档：<a href="https://github.com/Jobo16/logone/blob/main/docs/LOCAL.md">LOCAL.md</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>logone · 下载</span>
+      <div class="footer-links">
+        <a href="./">产品主页</a>
+        <a href="support.html">技术支持</a>
+        <a href="en/download.html" lang="en">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

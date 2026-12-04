@@ -24,7 +24,8 @@ export function ensureDefaultSources(store) {
   let changed = false;
   for (const d of defaults) {
     if (!known.has(d.id)) {
-      merged.push(d);
+      // Upgrades: register new source slots without auto-scanning user disks.
+      merged.push({id: d.id, path: d.path, enabled: false});
       changed = true;
     }
   }

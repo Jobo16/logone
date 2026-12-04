@@ -3,11 +3,13 @@
   <url><loc>https://logone.win/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://logone.win/guides/deepseek-backup.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://logone.win/guides/chatgpt-export-local.html</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://logone.win/download.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://logone.win/support.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://logone.win/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://logone.win/en/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://logone.win/en/guides/deepseek-backup.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://logone.win/en/guides/chatgpt-export-local.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://logone.win/en/download.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://logone.win/en/support.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://logone.win/en/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

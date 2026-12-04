@@ -894,7 +894,7 @@ test('App Store and Chrome Web Store build configs, manifests, and plists are va
   assert.match(inheritEntitlements,/com\.apple\.security\.inherit/);
 
   const macBundle=await readFile(new URL('../scripts/mac-bundle.mjs',import.meta.url),'utf8');
-  assert.match(macBundle,/com\.qiwihui\.memocat\.desktop/);
+  assert.match(macBundle,/com\.jobo\.kb-archive\.desktop/);
   assert.match(macBundle,/ITSAppUsesNonExemptEncryption/);
 
   const {execFileSync}=await import('node:child_process');

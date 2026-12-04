@@ -62,8 +62,8 @@ sign(app,{entitlements:effectiveMainEntitlements});
 run('/usr/bin/codesign',['--verify','--deep','--strict',app]);
 
 const pkgOut=installerCert&&identity!=='-'
-  ?join(root,'dist',`MemoCat-${pkg.version}-mas-${process.arch}.pkg`)
-  :join(root,'dist',`MemoCat-${pkg.version}-mas-${process.arch}-unsigned.pkg`);
+  ?join(root,'dist',`logone-${pkg.version}-mas-${process.arch}.pkg`)
+  :join(root,'dist',`logone-${pkg.version}-mas-${process.arch}-unsigned.pkg`);
 const productArgs=['--component',app,'/Applications'];
 if(installerCert&&identity!=='-')productArgs.push('--sign',installerCert);
 productArgs.push(pkgOut);

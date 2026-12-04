@@ -2,16 +2,22 @@
 
 | 文档 | 内容 |
 |------|------|
+| **[LOCAL.md](./LOCAL.md)** | **本机场景优先**：服务、扩展、同步、验收 |
 | [BRAND.md](./BRAND.md) | 品牌名、Logo、色彩、域名 |
 | [PRODUCT.md](./PRODUCT.md) | 产品定位、边界、用户心智、路线图 |
 | [DECISIONS.md](./DECISIONS.md) | 架构与产品决策记录（ADR） |
+| [TECH-DEBT.md](./TECH-DEBT.md) | 技术债分级与演进顺序 |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | 技术架构、数据模型、API、目录 |
 | [DATA-PIPELINE.md](./DATA-PIPELINE.md) | 数据管道：本机来源、扩展、升格 Obsidian |
+| [ADAPTER-CONTRACT.md](./ADAPTER-CONTRACT.md) | 本机 `adapters.js` 新增来源检查清单 |
 | [UI-REFERENCES.md](./UI-REFERENCES.md) | UI 参考、信息架构、验收清单 |
 | [UI-REDESIGN.md](./UI-REDESIGN.md) | logone 重设计（UI UX Pro Max + 分阶段清单） |
 | [HOMEPAGE.md](./HOMEPAGE.md) | 营销首页 vs 应用工作台（别混淆） |
-| [DEPLOY.md](./DEPLOY.md) | 安装、扩展、商店上架与验收 |
-| [STORE-LISTING.md](./STORE-LISTING.md) | Chrome Web Store 文案草稿 |
+| [ROADMAP-USER.md](./ROADMAP-USER.md) | **降门槛路线图**（DMG、扩展商店、公证） |
+| [RELEASE.md](./RELEASE.md) | GitHub Release / DMG 维护者指南 |
+| [DEPLOY.md](./DEPLOY.md) | 分发总览（本机 / 营销站 / 商店） |
+| [DEPLOY-SITE.md](./DEPLOY-SITE.md) | logone.win 静态站 |
+| [STORE-LISTING.md](./STORE-LISTING.md) | Chrome Web Store（后置） |
 
 相关仓库：
 
