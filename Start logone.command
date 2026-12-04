@@ -11,6 +11,6 @@ fi
 if [ -f node_modules/electron/path.txt ]; then
   exec npm run desktop
 else
-  echo '桌面运行时尚未安装，启动本机网页版本：http://127.0.0.1:3792'
+  echo '桌面运行时尚未安装，启动本机网页版本：http://127.0.0.1:47821'
   exec npm start
 fi
