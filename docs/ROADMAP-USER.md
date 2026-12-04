@@ -15,9 +15,9 @@
 
 | 阶段 | 内容 | 状态 | 负责人 / 依赖 |
 |------|------|------|----------------|
-| **A** | GitHub Release 提供 **DMG**（CI 构建，可先 ad-hoc 签名） | 进行中 | 打 tag `v*` 触发 [.github/workflows/release.yml](../.github/workflows/release.yml) |
-| **A** | 营销站 **下载页** + support 改为「下载优先」 | 进行中 | 随 `docs/site` 部署 |
-| **A** | 推送未合并的工程债（CI、LOCAL、适配器契约） | 待推送 | — |
+| **A** | GitHub Release 提供 **DMG**（CI 构建，可先 ad-hoc 签名） | **已首发** | [v0.5.0 Release](https://github.com/Jobo16/logone/releases/tag/v0.5.0) |
+| **A** | 营销站 **下载页** + support 改为「下载优先」 | **已上线** | https://logone.win/download.html |
+| **A** | CI、LOCAL、适配器契约合入 `main` | **已完成** | — |
 | **B** | **Chrome Web Store** 上架扩展 | 未开始 | 需你：开发者注册（约 $5）、`npm run build:cws` 素材 |
 | **B** | **Edge Add-ons** 上架（同源扩展，免费） | 未开始 | 可与 Chrome 并行 |
 | **B** | 下载页填入商店永久链接 | 未开始 | 审核通过后改 HTML |

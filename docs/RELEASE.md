@@ -11,7 +11,7 @@ git tag v0.5.0
 git push origin v0.5.0
 ```
 
-工作流 [.github/workflows/release.yml](../.github/workflows/release.yml) 在 **macos-14** 上：
+工作流 [.github/workflows/release.yml](../.github/workflows/release.yml) 在 **macos-latest**（arm64）上：
 
 - `npm run build:dmg` → `dist/logone-<version>-macOS-<arch>.dmg`
 - `npm run build:extension` → `dist/logone-extension.zip`

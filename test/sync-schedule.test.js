@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,utimes,rm} from 'node:fs/promises';
 import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {start} from '../src/server.js';
 import {SyncScheduler} from '../src/sync-schedule.js';
 const time='2026-11-17T01:00:00Z';
@@ -9,7 +10,7 @@ const meta=()=>({type:'session_meta',timestamp:time,payload:{id:'shared-thread'}
 const message=(text,n=0)=>({type:'response_item',timestamp:new Date(Date.parse(time)+n*1000).toISOString(),payload:{type:'message',role:n%2?'assistant':'user',content:[{type:'input_text',text}]}});
 const jsonl=rows=>rows.map(JSON.stringify).join('\n')+'\n';
 test('duplicate snapshots merge once, preserve fragments and intentional repeats, stay idempotent after restart and count only added content',async()=>{
- const root=await mkdtemp('/private/tmp/memo-snapshots-');let app=await start({port:0,dataDir:join(root,'data')});
+ const root=await mkdtemp(join(tmpdir(),'memo-snapshots-'));let app=await start({port:0,dataDir:join(root,'data')});
  try{const source=join(root,'source'),dir=join(source,'sessions');await mkdir(dir,{recursive:true});const a=join(dir,'rollout-a.jsonl'),b=join(dir,'rollout-b.jsonl');
  await writeFile(a,jsonl([meta(),message('one'),message('two',1),message('repeat',2),message('repeat',2)]));
  await writeFile(b,jsonl([meta(),{type:'tool-event'},message('one'),message('two',1),message('three',3)]));
@@ -38,7 +39,7 @@ test('scheduler rearms after completion, applies changes immediately, cancels di
  scheduler.configure({enabled:true,intervalMinutes:10});clock+=100;assert.equal(scheduler.status().nextRun,new Date(clock-100+600000).toISOString());scheduler.close();assert.equal(scheduler.status().nextRun,null);
 });
 test('schedule HTTP config survives a server restart; manual sync remains available when disabled',async()=>{
- const root=await mkdtemp('/private/tmp/memo-schedule-');let app=await start({port:0,dataDir:root});
+ const root=await mkdtemp(join(tmpdir(),'memo-schedule-'));let app=await start({port:0,dataDir:root});
  try{const post=data=>fetch(app.url+'/api/sync-schedule',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
  assert.equal((await post({enabled:true,intervalMinutes:0})).status,400);
  assert.equal((await post({enabled:false,intervalMinutes:17})).status,200);

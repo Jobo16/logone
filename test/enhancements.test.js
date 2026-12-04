@@ -897,12 +897,14 @@ test('App Store and Chrome Web Store build configs, manifests, and plists are va
   assert.match(macBundle,/com\.jobo\.kb-archive\.desktop/);
   assert.match(macBundle,/ITSAppUsesNonExemptEncryption/);
 
-  const {execFileSync}=await import('node:child_process');
-  const rootDir=nodePath.resolve(nodePath.dirname(new URL('../package.json',import.meta.url).pathname));
-  execFileSync('/usr/bin/plutil',[
-    '-lint',
-    join(rootDir,'build/PrivacyInfo.xcprivacy'),
-    join(rootDir,'build/entitlements.mas.plist'),
-    join(rootDir,'build/entitlements.mas.inherit.plist')
-  ]);
+  if(process.platform==='darwin'){
+    const {execFileSync}=await import('node:child_process');
+    const rootDir=nodePath.resolve(nodePath.dirname(new URL('../package.json',import.meta.url).pathname));
+    execFileSync('/usr/bin/plutil',[
+      '-lint',
+      join(rootDir,'build/PrivacyInfo.xcprivacy'),
+      join(rootDir,'build/entitlements.mas.plist'),
+      join(rootDir,'build/entitlements.mas.inherit.plist')
+    ]);
+  }
 });
