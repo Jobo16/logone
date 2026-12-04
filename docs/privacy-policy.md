@@ -1,8 +1,8 @@
 # logone 隐私政策 / Privacy Policy
 
 **在线版本（商店审核用）**  
-- 中文：https://logone.app/privacy.html  
-- English：https://logone.app/en/privacy.html  
+- 中文：https://logone.win/privacy.html  
+- English：https://logone.win/en/privacy.html  
 
 **源码与反馈**：https://github.com/Jobo16/logone/issues  
 

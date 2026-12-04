@@ -68,7 +68,7 @@
 
 **决策**：
 
-- 应用名：**logone**（对外；包标识可仍为 `com.jobo.kb-archive.desktop`，`logone.app` 显示名）。
+- 应用名：**logone**（对外；包标识可仍为 `com.jobo.kb-archive.desktop`，`logone.win` 显示名）。
 - 数据根：`~/.kb-archive/<uuid>/`，库文件 `library.sqlite`（自 `memo.sqlite` 迁移）。
 - 环境变量：`KB_ARCHIVE_DATA_DIR`（与 CLI/桌面一致）。
 

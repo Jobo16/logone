@@ -1,0 +1,60 @@
+name: Deploy marketing site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/site/**'
+      - 'scripts/site-acceptance.mjs'
+      - 'scripts/deploy-site.sh'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logone-site-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate static site
+        run: npm run test:site
+
+      - name: Configure SSH
+        env:
+          LOGONE_DEPLOY_KEY: ${{ secrets.LOGONE_DEPLOY_KEY }}
+        run: |
+          test -n "$LOGONE_DEPLOY_KEY"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$LOGONE_DEPLOY_KEY" > ~/.ssh/logone_deploy
+          chmod 600 ~/.ssh/logone_deploy
+          cp deploy/known_hosts ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Rsync to Seoul server
+        run: |
+          rsync -az --delete --chmod=D755,F644 \
+            --exclude='CNAME' \
+            --exclude='.nojekyll' \
+            --exclude='assets/memocat.svg' \
+            -e 'ssh -i ~/.ssh/logone_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' \
+            docs/site/ logone-deploy@119.28.238.248:/srv/sites/logone/
+
+      - name: Verify live site
+        run: |
+          expected="$(sha256sum docs/site/index.html | cut -d' ' -f1)"
+          actual="$(ssh -i ~/.ssh/logone_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            logone-deploy@119.28.238.248 sha256sum /srv/sites/logone/index.html | cut -d' ' -f1)"
+          test "$expected" = "$actual"
+          curl --fail --silent --show-error --retry 8 --retry-delay 3 \
+            https://logone.win/ | grep -q 'logone'

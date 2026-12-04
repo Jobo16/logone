@@ -12,7 +12,6 @@ const dryRun=process.argv.includes('--dry-run');
 
 const requiredFiles=[
   '.nojekyll',
-  'CNAME',
   'index.html',
   'privacy.html',
   'support.html',

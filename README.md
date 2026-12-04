@@ -1,12 +1,12 @@
 # logone
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [logone.app](https://logone.app) · [Releases & Issues](https://github.com/Jobo16/logone)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [logone.win](https://logone.win) · [Releases & Issues](https://github.com/Jobo16/logone)
 
 多源 AI 会话的 **本机资料库**（Electron / macOS 首期）：采集、馆架浏览、全文检索；外置 Agent 用 **`archive` CLI**。Obsidian 升格见姊妹项目 [**kb-etl**](../kb-etl)。
 
 > 衍生自 [MemoCat](https://github.com/qiwihui/MemoCat)（MIT），见 [NOTICE.md](NOTICE.md)。
 
-**文档**：[docs/README.md](docs/README.md) · [品牌](docs/BRAND.md) · **营销站** [docs/site/](docs/site/) → https://logone.app
+**文档**：[docs/README.md](docs/README.md) · [品牌](docs/BRAND.md) · **营销站** [docs/site/](docs/site/) → https://logone.win
 
 ## 要求
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://logone.app/sitemap.xml
+Sitemap: https://logone.win/sitemap.xml

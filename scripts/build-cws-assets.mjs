@@ -625,7 +625,7 @@ if(enShort.length>132||zhShort.length>132){
 
 const submissionGuide=`# Chrome Web Store 提交材料清单 · logone (${manifest.version})
 
-> 目录内所有交付件均通过 \`npm run build:cws\` 自动生成与校验。上传前确认隐私页可访问：\`https://logone.app/privacy.html\`。
+> 目录内所有交付件均通过 \`npm run build:cws\` 自动生成与校验。上传前确认隐私页可访问：\`https://logone.win/privacy.html\`。
 
 ---
 
@@ -685,9 +685,9 @@ Key Features:
 \`\`\`
 
 ### 3. Graphic Assets & Store Links
-- **Official URL / Homepage URL**：\`https://logone.app/\`
-- **Support URL**：\`https://logone.app/support.html\`
-- **Privacy Policy URL**：\`https://logone.app/privacy.html\`（英文：\`https://logone.app/en/privacy.html\`）
+- **Official URL / Homepage URL**：\`https://logone.win/\`
+- **Support URL**：\`https://logone.win/support.html\`
+- **Privacy Policy URL**：\`https://logone.win/privacy.html\`（英文：\`https://logone.win/en/privacy.html\`）
 
 ---
 

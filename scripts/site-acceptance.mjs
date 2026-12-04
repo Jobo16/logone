@@ -36,7 +36,7 @@ console.log('ok assets/logone.svg');
 
 for (const f of staticSeo) {
   const text = await readFile(join(root, f), 'utf8');
-  if (!text.includes('logone.app')) throw new Error(`${f}: missing logone.app`);
+  if (!text.includes('logone.win')) throw new Error(`${f}: missing logone.win`);
   console.log('ok', f);
 }
 
@@ -48,7 +48,7 @@ if (!index.includes('github.com/Jobo16/logone')) throw new Error('index: missing
 console.log('ok index JSON-LD + guides + repo');
 
 const llms = await readFile(join(root, 'llms.txt'), 'utf8');
-if (!llms.includes('https://logone.app/guides/')) throw new Error('llms.txt: missing guide URLs');
+if (!llms.includes('https://logone.win/guides/')) throw new Error('llms.txt: missing guide URLs');
 console.log('ok llms.txt');
 
 console.log('\nSite acceptance passed');

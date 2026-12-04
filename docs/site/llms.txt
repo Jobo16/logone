@@ -4,21 +4,21 @@
 
 ## Product
 
-- [Home (zh)](https://logone.app/): Overview, install, platforms
-- [Home (en)](https://logone.app/en/): English overview
+- [Home (zh)](https://logone.win/): Overview, install, platforms
+- [Home (en)](https://logone.win/en/): English overview
 
 ## Guides
 
-- [DeepSeek backup (zh)](https://logone.app/guides/deepseek-backup.html)
-- [ChatGPT local export (zh)](https://logone.app/guides/chatgpt-export-local.html)
-- [DeepSeek backup (en)](https://logone.app/en/guides/deepseek-backup.html)
-- [ChatGPT export (en)](https://logone.app/en/guides/chatgpt-export-local.html)
+- [DeepSeek backup (zh)](https://logone.win/guides/deepseek-backup.html)
+- [ChatGPT local export (zh)](https://logone.win/guides/chatgpt-export-local.html)
+- [DeepSeek backup (en)](https://logone.win/en/guides/deepseek-backup.html)
+- [ChatGPT export (en)](https://logone.win/en/guides/chatgpt-export-local.html)
 
 ## Trust
 
-- [Privacy](https://logone.app/privacy.html): No cloud account, loopback-only sync
-- [Support](https://logone.app/support.html): Extension pairing, MCP, data directory
+- [Privacy](https://logone.win/privacy.html): No cloud account, loopback-only sync
+- [Support](https://logone.win/support.html): Extension pairing, MCP, data directory
 
 ## Optional
 
-- [Sitemap](https://logone.app/sitemap.xml)
+- [Sitemap](https://logone.win/sitemap.xml)

@@ -15,11 +15,11 @@
 
 | 优先级 | 候选 | 用途 |
 |--------|------|------|
-| P0 | `logone.app` | 主站 / 下载页 |
+| P0 | `logone.win` | 主站 / 下载页 |
 | P1 | `logone.so` | 备用短域 |
 | P2 | `getlogone.com` | 商店跳转 |
 
-主站 **https://logone.app**（GitHub Pages）；源码 **https://github.com/Jobo16/logone**。
+主站 **https://logone.win**（GitHub Pages）；源码 **https://github.com/Jobo16/logone**。
 
 ## Logo
 

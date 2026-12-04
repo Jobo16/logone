@@ -9,4 +9,4 @@ export const ENV_DATA_DIR = 'KB_ARCHIVE_DATA_DIR';
 /** Unpacked MV3 build output (npm run build:extension). */
 export const EXTENSION_DIST_DIR = 'dist/logone-extension';
 export const GITHUB_REPO_URL = 'https://github.com/Jobo16/logone';
-export const PRODUCT_SITE_URL = 'https://logone.app';
+export const PRODUCT_SITE_URL = 'https://logone.win';

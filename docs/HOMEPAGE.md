@@ -4,7 +4,7 @@ logone 有 **两个「首页」**，不要混：
 
 | 入口 | URL / 路径 | 给谁 |
 |------|------------|------|
-| **产品首页（营销）** | `docs/site/index.html` → 发布为 **https://logone.app** | 访客、商店审核、SEO |
+| **产品首页（营销）** | `docs/site/index.html` → 发布为 **https://logone.win** | 访客、商店审核、SEO |
 | **应用工作台** | `npm start` → **http://127.0.0.1:47821/** → `public/index.html` | 本人日常使用 |
 
 仓库根 **README.md** 是给开发者看的，不是对外落地页。
@@ -22,7 +22,7 @@ npm run test:site
 node scripts/deploy-pages.mjs --dry-run
 ```
 
-`CNAME`：`logone.app`（见 `docs/site/CNAME`）。
+`CNAME`：`logone.win`（见 `docs/site/CNAME`）。
 
 ## SEO（已落地）
 
