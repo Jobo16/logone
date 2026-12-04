@@ -33,7 +33,9 @@
     "build:mas": "node scripts/build-mas.mjs",
     "audit:debt": "node scripts/tech-debt-audit.mjs",
     "test:adapters": "node --test test/adapter-contract.test.js test/cursor-adapter.test.js test/workbuddy-adapter.test.js",
-    "check:adapters": "tsc -p jsconfig.adapters.json --noEmit"
+    "check:adapters": "tsc -p jsconfig.adapters.json --noEmit",
+    "publish:releases-manifest": "node scripts/publish-releases-manifest.mjs",
+    "mirror:releases": "node scripts/mirror-release-assets.mjs"
   },
   "bin": {
     "archive": "apps/cli/archive.mjs"

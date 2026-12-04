@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "product": "logone",
+  "version": "0.5.0",
+  "tag": "v0.5.0",
+  "publishedAt": "2026-12-04T13:36:54.688Z",
+  "changelogUrl": "https://github.com/Jobo16/logone/releases/tag/v0.5.0",
+  "updateFeed": "https://logone.win/releases/latest.json",
+  "assets": {
+    "macos_arm64_dmg": {
+      "file": "logone-0.5.0-macOS-arm64.dmg",
+      "url": "https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg",
+      "sha256": "812ba31097a38bc5170cff1dc6e800f1d4d838b8b43e2c8acafc6a58110aee2b",
+      "contentType": "application/x-apple-diskimage"
+    },
+    "browser_extension_zip": {
+      "file": "logone-0.5.0-extension.zip",
+      "url": "https://logone.win/releases/logone-0.5.0-extension.zip",
+      "sha256": "66f215d05edec52f9851bb732eb3b733f75bd0029ba0f070010d123916a992be",
+      "contentType": "application/zip"
+    }
+  },
+  "mirror": {
+    "primary": "https://logone.win/releases",
+    "github_releases": "https://github.com/Jobo16/logone/releases/tag/v0.5.0",
+    "github_latest": "https://github.com/Jobo16/logone/releases/latest"
+  }
+}

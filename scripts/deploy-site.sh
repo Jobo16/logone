@@ -10,6 +10,10 @@ rsync -az --delete --chmod=D755,F644 \
   --exclude='CNAME' \
   --exclude='.nojekyll' \
   --exclude='assets/memocat.svg' \
+  --filter 'P releases/' \
+  --filter 'P releases/*.dmg' \
+  --filter 'P releases/*.zip' \
+  --filter 'P releases/SHA256SUMS.txt' \
   -e "$RSYNC_RSH" \
   docs/site/ "$DEST"
 echo "Deployed docs/site/ -> $DEST"

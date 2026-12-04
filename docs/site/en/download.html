@@ -32,11 +32,13 @@
       <span class="download-badge">Step 1 · Required</span>
       <h2 id="step-mac">macOS desktop app</h2>
       <p>Open the DMG, drag logone to Applications, and launch from the menu bar tray (default port <code>47821</code>).</p>
+      <p>Current release: <strong id="download-version">v0.5.0</strong> · Manifest <a href="/releases/latest.json"><code>latest.json</code></a> (SHA-256).</p>
       <div class="download-actions">
-        <a class="btn btn-primary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">Download latest Mac DMG on GitHub</a>
-        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases" rel="noopener noreferrer">All releases</a>
+        <a id="download-dmg-primary" class="btn btn-primary" href="https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg">Download Mac v0.5.0 (logone.win)</a>
+        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">GitHub mirror</a>
+        <a id="download-changelog" class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>
       </div>
-      <p><small>Releases target Apple Silicon (arm64) first. CI-built DMGs are ad-hoc signed; if Gatekeeper blocks the app, right-click → Open once.</small></p>
+      <p><small>Primary hosting on <strong>logone.win</strong> (no GitHub required). Ad-hoc signed DMG — right-click → Open if blocked. GitHub is the overseas fallback.</small></p>
     </section>
 
     <section class="download-step-card" aria-labelledby="step-ext">
@@ -75,5 +77,6 @@ npm run desktop</code></pre>
   </footer>
 
   <script src="../assets/site.js"></script>
+  <script src="../assets/download-bind.js" type="module"></script>
 </body>
 </html>

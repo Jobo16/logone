@@ -17,7 +17,9 @@
 2. `rsync` 到服务器
 3. `curl https://logone.win/` 校验
 
-仓库 Secret：**`LOGONE_DEPLOY_KEY`**（仅 `logone-deploy` 用户的 ed25519 私钥，勿提交进 Git）。
+仓库 Secret：**`LOGONE_DEPLOY_KEY`**（仅 `logone-deploy` 用户的 ed25519 私钥，勿提交进 Git）。**Release 镜像** `releases/*.dmg` 使用同一密钥（见 [UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md)）。
+
+站点 rsync 使用 `P releases/*` 保护规则：**勿删除**服务器上由 Release 工作流上传的安装包，仅更新 `releases/latest.json`。
 
 ## 本机发布
 

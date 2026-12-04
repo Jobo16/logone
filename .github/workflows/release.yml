@@ -31,10 +31,15 @@ jobs:
           npm run build:dmg
           npm run build:extension
 
-      - name: Summarize artifacts
+      - name: Summarize artifacts and update manifest
+        env:
+          LOGONE_TAG: ${{ github.ref_name }}
         run: |
-          shasum -a 256 dist/logone-*.dmg dist/logone-extension.zip | tee dist/SHA256SUMS.txt
-          ls -la dist/logone-*.dmg dist/logone-extension.zip
+          VERSION=$(node -p "require('./package.json').version")
+          cp dist/logone-extension.zip "dist/logone-${VERSION}-extension.zip"
+          shasum -a 256 dist/logone-*.dmg "dist/logone-${VERSION}-extension.zip" | tee dist/SHA256SUMS.txt
+          node scripts/publish-releases-manifest.mjs
+          ls -la dist/logone-*.dmg dist/logone-*-extension.zip docs/site/releases/latest.json
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -52,7 +57,31 @@ jobs:
           files: |
             dist/logone-*.dmg
             dist/logone-extension.zip
+            dist/logone-*-extension.zip
             dist/SHA256SUMS.txt
+            docs/site/releases/latest.json
           generate_release_notes: true
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+      - name: Mirror binaries to logone.win
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          LOGONE_DEPLOY_KEY: ${{ secrets.LOGONE_DEPLOY_KEY }}
+        run: |
+          test -n "$LOGONE_DEPLOY_KEY"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$LOGONE_DEPLOY_KEY" > ~/.ssh/logone_deploy
+          chmod 600 ~/.ssh/logone_deploy
+          cp deploy/known_hosts ~/.ssh/known_hosts
+          VERSION=$(node -p "require('./package.json').version")
+          KEY=~/.ssh/logone_deploy
+          RSH="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          DEST="logone-deploy@119.28.238.248:/srv/sites/logone/releases/"
+          rsync -az --chmod=D755,F644 -e "$RSH" \
+            docs/site/releases/latest.json \
+            dist/logone-*.dmg \
+            "dist/logone-${VERSION}-extension.zip" \
+            dist/SHA256SUMS.txt \
+            "$DEST"
+          curl --fail --silent --show-error https://logone.win/releases/latest.json | grep -q "\"version\":\"${VERSION}\""

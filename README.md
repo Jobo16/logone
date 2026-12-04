@@ -43,7 +43,7 @@ KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
 
 改过后端或 API 时请 **重启** `npm start` / 桌面进程，再硬刷新浏览器（⌘⇧R）。
 
-**下载（用户）**：[logone.win/download](https://logone.win/download.html) · GitHub [Releases](https://github.com/Jobo16/logone/releases)  
+**下载（用户）**：[logone.win/download](https://logone.win/download.html)（主源 `logone.win/releases`）· [GitHub 备用](https://github.com/Jobo16/logone/releases)  
 本机开发与验收 [docs/LOCAL.md](docs/LOCAL.md)；发版 [docs/RELEASE.md](docs/RELEASE.md)；路线图 [docs/ROADMAP-USER.md](docs/ROADMAP-USER.md)。
 
 ## 浏览器扩展

@@ -47,6 +47,10 @@ jobs:
             --exclude='CNAME' \
             --exclude='.nojekyll' \
             --exclude='assets/memocat.svg' \
+            --filter 'P releases/' \
+            --filter 'P releases/*.dmg' \
+            --filter 'P releases/*.zip' \
+            --filter 'P releases/SHA256SUMS.txt' \
             -e 'ssh -i ~/.ssh/logone_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' \
             docs/site/ logone-deploy@119.28.238.248:/srv/sites/logone/
 

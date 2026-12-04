@@ -51,6 +51,15 @@ console.log('ok index JSON-LD + guides + repo');
 
 const llms = await readFile(join(root, 'llms.txt'), 'utf8');
 if (!llms.includes('https://logone.win/guides/')) throw new Error('llms.txt: missing guide URLs');
+if (!llms.includes('releases/latest.json')) throw new Error('llms.txt: missing release manifest');
 console.log('ok llms.txt');
+
+const manifest = JSON.parse(await readFile(join(root, 'releases/latest.json'), 'utf8'));
+if (manifest.schema !== 1 || !manifest.assets?.macos_arm64_dmg?.url?.includes('logone.win/releases')) {
+  throw new Error('releases/latest.json: invalid mirror manifest');
+}
+const download = await readFile(join(root, 'download.html'), 'utf8');
+if (!download.includes('logone.win/releases')) throw new Error('download.html: missing primary mirror');
+console.log('ok releases/latest.json + download mirror');
 
 console.log('\nSite acceptance passed');

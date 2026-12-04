@@ -57,9 +57,12 @@
 | **M1** | 大部分完成 | `kb-shell` 书架气质、Folio 阅读区、⌘K、扩展配对 |
 | **M1.5** | 进行中 | 资料架（馆/源/项目）、面包屑、Minimap 提问轨、`export-obsidian`、Cursor 适配 |
 | **M1.5c** | 计划 | Inbox（待策展）、与 kb-etl 台账状态列 |
+| **M1.6 分发** | 进行中 | Mac DMG、[logone.win/releases](https://logone.win/releases/latest.json) 国内源、扩展商店；见 [ROADMAP-USER.md](./ROADMAP-USER.md) |
 | **M2** | 计划 | 可选内置 BYOK 助手（仍走 FTS）、标签/智能集、Obsidian 双向链接展示 |
+| **M2.1** | 计划 | 桌面自动更新（`latest.json` + sha256） |
 | **Windows** | 计划 | 核心复用；安装包与路径默认值另做 |
 
+用户分发阶段与更新源：[ROADMAP-USER.md](./ROADMAP-USER.md)、[UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md)。  
 细节决策见 [DECISIONS.md](./DECISIONS.md)；管道见 [DATA-PIPELINE.md](./DATA-PIPELINE.md)。
 
 ## 竞品与参考（产品层）

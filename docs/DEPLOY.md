@@ -34,15 +34,19 @@ GitHub Actions → 首尔静态站，见 **[DEPLOY-SITE.md](./DEPLOY-SITE.md)**�
 
 ---
 
-## macOS 安装包与 GitHub Release
+## macOS 安装包与更新源
 
-**用户下载**：[logone.win/download.html](https://logone.win/download.html) → GitHub Releases 最新 DMG。
+| 受众 | 下载 |
+|------|------|
+| **国内用户（主源）** | https://logone.win/download.html → `https://logone.win/releases/*.dmg` |
+| **版本清单** | https://logone.win/releases/latest.json |
+| **备用** | https://github.com/Jobo16/logone/releases |
 
-**维护者发版**：打 tag `v*` 触发 [.github/workflows/release.yml](../.github/workflows/release.yml)，详见 **[RELEASE.md](./RELEASE.md)**。
+**维护者**：打 tag `v*` → [release.yml](../.github/workflows/release.yml) 构建、发 GitHub Release、**同步首尔 `releases/`**（Secret `LOGONE_DEPLOY_KEY`）。详见 **[RELEASE.md](./RELEASE.md)**、**[UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md)**。
 
-本机构建：`npm run build:dmg`（CI 为 ad-hoc 签名；对外分发建议 Developer ID + 公证，见 RELEASE.md）。
+本机构建：`npm run build:dmg`；补救镜像：`npm run mirror:releases -- v0.5.0`。
 
-产品里程碑：**[ROADMAP-USER.md](./ROADMAP-USER.md)**（降低门槛：DMG → 扩展商店 → 公证 / MAS）。
+产品路线：**[ROADMAP-USER.md](./ROADMAP-USER.md)**。
 
 ---
 

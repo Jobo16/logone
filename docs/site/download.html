@@ -31,12 +31,13 @@
     <section class="download-step-card" aria-labelledby="step-mac">
       <span class="download-badge">步骤 1 · 必选</span>
       <h2 id="step-mac">macOS 桌面应用</h2>
-      <p>打开 DMG，将 logone 拖入「应用程序」，从启动台或菜单栏打开。首次运行后托盘会保持本机服务（默认端口 <code>47821</code>）。</p>
+      <p>打开 DMG，将 logone 拖入「应用程序」，从启动台或菜单栏打开。首次运行后托盘会保持本机服务（默认端口 <code>47821</code>）。当前版本：<strong id="download-version">v0.5.0</strong> · 校验信息见 <a href="/releases/latest.json"><code>releases/latest.json</code></a>。</p>
       <div class="download-actions">
-        <a class="btn btn-primary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">在 GitHub 下载最新 Mac 版（DMG）</a>
-        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases" rel="noopener noreferrer">所有版本</a>
+        <a id="download-dmg-primary" class="btn btn-primary" href="https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg">下载 Mac 版 v0.5.0（logone.win，国内推荐）</a>
+        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">GitHub 备用</a>
+        <a id="download-changelog" class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/tag/v0.5.0" rel="noopener noreferrer">更新说明</a>
       </div>
-      <p><small>Apple Silicon（arm64）为主；若 Release 未提供适合你芯片的包，见下方「开发者安装」。CI 构建的 DMG 使用 ad-hoc 签名，首次打开若系统拦截，请右键应用选择「打开」。</small></p>
+      <p><small>主下载源托管在 <strong>logone.win</strong>（首尔经 Cloudflare），无需访问 GitHub。Apple Silicon（arm64）；DMG 为 ad-hoc 签名，若系统拦截请右键「打开」。海外或开发者可用 GitHub Release 备用。</small></p>
     </section>
 
     <section class="download-step-card" aria-labelledby="step-ext">
@@ -44,7 +45,7 @@
       <h2 id="step-ext">Chrome / Edge 扩展</h2>
       <p>在受支持的 AI 聊天页保存对话，并在扩展中点击「一键连接 logone 并同步」。</p>
       <ul>
-        <li><strong>Chrome 网上应用店</strong>：上架筹备中。可先使用 Release 中的 <code>logone-extension.zip</code> 仅用于商店提审，<em>不建议</em>普通用户侧载。</li>
+        <li><strong>Chrome 网上应用店</strong>：上架筹备中。提审包镜像：<a id="download-ext-mirror" href="https://logone.win/releases/logone-0.5.0-extension.zip">logone.win 扩展 zip</a>（普通用户请等商店上架）。</li>
         <li><strong>Microsoft Edge 加载项</strong>：上架筹备中。</li>
       </ul>
       <p>上架后本页会更新永久商店链接。开发者本地调试：<code>npm run build:extension</code> → 在 <code>chrome://extensions</code> 加载 <code>dist/logone-extension</code>（需开启开发者模式）。</p>
@@ -77,5 +78,6 @@ npm run desktop   # 或 npm start</code></pre>
   </footer>
 
   <script src="assets/site.js"></script>
+  <script src="assets/download-bind.js" type="module"></script>
 </body>
 </html>

@@ -149,6 +149,18 @@
 
 ---
 
+## ADR-012：主下载与更新源放在 logone.win
+
+**状态**：已采纳（2026-12-04）  
+
+**背景**：目标用户含国内环境，GitHub Releases 不稳定或不可达；仍需海外开发者备用源。  
+
+**决策**：**主分发域** `https://logone.win/releases/`（首尔静态 + Cloudflare）；机器可读 **`latest.json`**（含 sha256）；GitHub Release 为 **mirror**；营销站 rsync **保护** 服务器上已有二进制不被 `--delete` 清掉。  
+
+**后果**：发版流水线需 `LOGONE_DEPLOY_KEY` 同步；文档见 [UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md)。桌面自动更新后续只信任 HTTPS + 清单校验。
+
+---
+
 ## 待决 / 开放问题
 
 - 统一「单例」数据目录 UX（设置页展示与 CLI 默认路径提示）。

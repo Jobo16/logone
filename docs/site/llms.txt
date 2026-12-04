@@ -16,6 +16,12 @@
 - [DeepSeek backup (en)](https://logone.win/en/guides/deepseek-backup.html)
 - [ChatGPT export (en)](https://logone.win/en/guides/chatgpt-export-local.html)
 
+## Downloads (primary mirror, China-friendly)
+
+- [Download page (zh)](https://logone.win/download.html)
+- [Download page (en)](https://logone.win/en/download.html)
+- [Release manifest](https://logone.win/releases/latest.json): version, DMG/ZIP URLs, sha256
+
 ## Trust
 
 - [Privacy](https://logone.win/privacy.html): No cloud account, loopback-only sync

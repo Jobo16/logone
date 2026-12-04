@@ -14,8 +14,18 @@ git push origin v0.5.0
 工作流 [.github/workflows/release.yml](../.github/workflows/release.yml) 在 **macos-latest**（arm64）上：
 
 - `npm run build:dmg` → `dist/logone-<version>-macOS-<arch>.dmg`
-- `npm run build:extension` → `dist/logone-extension.zip`
-- 创建 GitHub **Release**（附上述资产 + SHA256 摘要）
+- `npm run build:extension` → `dist/logone-extension.zip` 与 `logone-<version>-extension.zip`
+- 写入 **`docs/site/releases/latest.json`**（见 [UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md)）
+- 创建 GitHub **Release**
+- **rsync 至首尔** `/srv/sites/logone/releases/`（需 Secret **`LOGONE_DEPLOY_KEY`**，与营销站部署相同）
+
+## 仅同步镜像（已发 GitHub、国内未更新）
+
+```bash
+npm run mirror:releases -- v0.5.0
+```
+
+从 GitHub 拉取附件 → 更新 `latest.json` → rsync 到 logone.win。本机已有 `dist/` 时用 `--local`。
 
 ## 手工试运行（不打 Release）
 

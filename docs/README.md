@@ -13,8 +13,9 @@
 | [UI-REFERENCES.md](./UI-REFERENCES.md) | UI 参考、信息架构、验收清单 |
 | [UI-REDESIGN.md](./UI-REDESIGN.md) | logone 重设计（UI UX Pro Max + 分阶段清单） |
 | [HOMEPAGE.md](./HOMEPAGE.md) | 营销首页 vs 应用工作台（别混淆） |
-| [ROADMAP-USER.md](./ROADMAP-USER.md) | **降门槛路线图**（DMG、扩展商店、公证） |
-| [RELEASE.md](./RELEASE.md) | GitHub Release / DMG 维护者指南 |
+| [ROADMAP-USER.md](./ROADMAP-USER.md) | **降门槛路线图**（DMG、国内镜像、扩展商店） |
+| [UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md) | **logone.win/releases** 更新源与 `latest.json` |
+| [RELEASE.md](./RELEASE.md) | GitHub Release / DMG / 镜像同步 |
 | [DEPLOY.md](./DEPLOY.md) | 分发总览（本机 / 营销站 / 商店） |
 | [DEPLOY-SITE.md](./DEPLOY-SITE.md) | logone.win 静态站 |
 | [STORE-LISTING.md](./STORE-LISTING.md) | Chrome Web Store（后置） |
