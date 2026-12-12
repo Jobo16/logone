@@ -9,7 +9,7 @@ Human docs: [docs/README.md](docs/README.md) · [docs/DECISIONS.md](docs/DECISIO
 ## Run
 
 ```bash
-npm start          # http://127.0.0.1:47821 (same UI as desktop)
+npm start          # builds apps/workbench, then http://127.0.0.1:47821
 npm run desktop
 npm run archive -- sync
 npm run archive -- search "query" --json
@@ -27,7 +27,8 @@ Port: `KB_ARCHIVE_PORT` (default 47821)
 | `src/library-shelf.mjs` | Hall / `projectKey` / labels |
 | `src/store.js` | SQLite, FTS, `libraryTree()`, `shelf_project` |
 | `src/export-obsidian.mjs` | Vault staging + plans JSONL |
-| `src/server.js` | HTTP + `/api/library-tree` |
+| `src/server.js` | HTTP + `/api/library-tree`; serves `public/ui` |
+| `apps/workbench/` | React workbench (Tailwind 4 + shadcn/ui). Tokens: `docs/DESIGN.md` |
 | `apps/cli/archive.mjs` | Agent CLI |
 
 ## Adding an adapter

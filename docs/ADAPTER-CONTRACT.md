@@ -23,7 +23,7 @@ readSourceStable(path, sourceId, title) → { conversation, stamp, modified, ver
 | 6 | `src/source-defaults.js` | `defaultSources()` 默认路径 + **新用户**是否默认 `enabled` |
 | 7 | ADR / 行为 | 升级合并新 id 时 **默认 `enabled: false`**（见 ADR-010） |
 | 8 | `src/server.js` | `/api/sources/(…)` 正则加入 id |
-| 9 | `public/app.js` | `names`、`canonicalOrder`、颜色/缩写（若有 UI） |
+| 9 | `apps/workbench/src/lib/sources.ts` | `localNames`、`canonicalOrder`、缩写（工作台 UI） |
 | 10 | `public/assets/` | 来源图标（可选） |
 | 11 | `test/<id>-adapter.test.js` | `discover` + `parseSource` 最小 fixture |
 | 12 | `test/adapter-contract.test.js` | 跑一遍契约同步测试（会自动失败若漏改 defaults） |

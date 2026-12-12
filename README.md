@@ -21,8 +21,10 @@ cd logone
 npm install
 
 # 本机 HTTP + 工作台 UI（与 App 内嵌同一套）
+# npm start 会先构建 apps/workbench（React + Tailwind 4 + shadcn/ui）到 public/ui
 npm start
 # → http://127.0.0.1:47821
+# 只改界面时：npm run build:ui
 
 # Electron 壳（日常推荐）
 npm run desktop

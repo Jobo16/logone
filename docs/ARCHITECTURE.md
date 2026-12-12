@@ -22,7 +22,7 @@ src/
   export-obsidian.mjs  → vault staging
 apps/cli/archive.mjs   CLI
 extension/             Chromium MV3
-public/                工作台 UI（kb-shell.css）
+apps/workbench/        工作台 UI（React + Tailwind 4 + shadcn/ui，构建到 public/ui）
 packages/export-obsidian/  导出说明
 docs/                  产品与架构文档
 ```
@@ -84,7 +84,7 @@ docs/                  产品与架构文档
 
 - 全局导航：`header.app-header`（资料库 / 召回 / 管道 / 统计 / 设置）
 - 工作台：`library-grid` = **browse-pane**（资料架 + 列表）| **detail** | **outline-pane**
-- 样式：`style.css` + `desktop-theme.css` + `kb-shell.css`（`body.kb-archive-ui`）
+- 样式：`apps/workbench/src/index.css` 的中性色 token（`docs/DESIGN.md`）
 
 见 [UI-REFERENCES.md](./UI-REFERENCES.md)。
 

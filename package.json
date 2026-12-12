@@ -16,7 +16,10 @@
     "url": "https://github.com/Jobo16/logone/issues"
   },
   "scripts": {
+    "build:ui": "npm --prefix apps/workbench install && npm --prefix apps/workbench run build",
+    "prestart": "npm run build:ui",
     "start": "node src/server.js",
+    "predesktop": "npm run build:ui",
     "desktop": "electron src/desktop.cjs",
     "archive": "node apps/cli/archive.mjs",
     "test": "node --test",
