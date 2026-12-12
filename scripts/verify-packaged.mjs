@@ -10,7 +10,10 @@ import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';import {join} from 'node:path';import assert from 'node:assert/strict';
 const directory=await mkdtemp(join(tmpdir(),'memocat-package-'));let app;
 try{app=await start({port:0,dataDir:directory});
-for(const path of ['/','/app.js','/display-text.js','/marked.js','/purify.js','/api/state','/api/browser/config']){const response=await fetch(app.url+path);assert.equal(response.status,200,path);await response.arrayBuffer();}
+const home=await fetch(app.url+'/');assert.equal(home.status,200,'/');const html=await home.text();assert.match(html,/logone/);
+const script=html.match(/src="(\\/static\\/[^"]+\\.js)"/);assert.ok(script,'vite bundle');
+const bundle=await fetch(app.url+script[1]);assert.equal(bundle.status,200,script[1]);await bundle.arrayBuffer();
+for(const path of ['/api/state','/api/browser/config','/assets/app-icon-64.png']){const response=await fetch(app.url+path);assert.equal(response.status,200,path);await response.arrayBuffer();}
 console.log('Packaged Electron backend and UI assets verified');
 }finally{await app?.close();await rm(directory,{recursive:true,force:true});}`;
 execFileSync(bin,['--input-type=module','-e',code],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},stdio:'inherit',timeout:30000,cwd:'/private/tmp'});

@@ -1,21 +1,24 @@
 #!/usr/bin/env node
 /** M1 UI + API smoke test (starts ephemeral server). */
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {start} from '../src/server.js';
+import {ensureWorkbench} from './ensure-ui.mjs';
+
+ensureWorkbench(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 
 const app = await start({port: 0});
 const base = app.url;
 
 try {
   const html = await fetch(base + '/').then((r) => r.text());
+  const script = html.match(/src="(\/static\/[^"]+\.js)"/);
+  const style = html.match(/href="(\/static\/[^"]+\.css)"/);
   const checks = [
     [html.includes('logone'), 'index title/brand'],
-    [html.includes('kb-shell.css'), 'kb-shell stylesheet linked'],
-    [html.includes('logone-tokens.css'), 'logone-tokens.css linked'],
-    [html.includes('kb-archive-ui'), 'body shell class'],
-    [html.includes('资料库'), 'library copy'],
-    [html.includes('id="conversation-detail"'), 'conversation detail pane'],
-    [!html.includes('show-outline') || html.includes('kb-archive-ui'), 'folio shell (no legacy outline column)'],
-    [html.includes('id="library-shelf"'), 'library shelf tree'],
+    [Boolean(script), 'vite script bundle'],
+    [Boolean(style), 'vite stylesheet'],
+    [html.includes('<div id="root">'), 'react root'],
   ];
 
   const tree = await fetch(base + '/api/library-tree').then((r) => r.json());
@@ -26,6 +29,15 @@ try {
     console.log('ok', label);
   }
 
+  const css = await fetch(base + style[1]).then((r) => r.text());
+  if (!css.includes('oklch(0.205 0 0)') && !css.includes('oklch(20.5% 0 0)')) throw new Error('monochrome primary token missing');
+  if (!css.includes('flex-direction:column') && !css.includes('flex-direction: column')) throw new Error('reader column flex missing');
+  console.log('ok workbench css tokens');
+
+  const bundle = await fetch(base + script[1]);
+  if (!bundle.ok) throw new Error('script bundle not served');
+  console.log('ok script bundle');
+
   const state = await fetch(base + '/api/state').then((r) => r.json());
   const conv = state?.stats?.conversations ?? 0;
   console.log('ok api/state conversations=', conv);
@@ -34,14 +46,6 @@ try {
   const list = await fetch(base + '/api/conversations?limit=5').then((r) => r.json());
   if (!Array.isArray(list.items)) throw new Error('conversations list shape');
   console.log('ok api/conversations items=', list.items.length, 'total', list.total);
-
-  const css = await fetch(base + '/kb-shell.css').then((r) => r.text());
-  if (!css.includes('--read-max')) throw new Error('kb-shell.css content');
-  console.log('ok kb-shell.css served');
-
-  const minimapJs = await fetch(base + '/conversation-minimap.js');
-  if (!minimapJs.ok) throw new Error('conversation-minimap.js not served');
-  console.log('ok conversation-minimap.js served');
 
   if (list.items.length) {
     const detail = await fetch(base + '/api/conversations/' + list.items[0].id).then((r) => r.json());

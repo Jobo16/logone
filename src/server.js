@@ -4,9 +4,10 @@ import {pipeline} from 'node:stream/promises';
 import {userDataDirectory} from './data-directory.js';
 import {browserConfig,saveBrowserConfig,pairBrowserExtension,authorizeBrowser,applyBrowserChange,BROWSER_SOURCES} from './browser-bridge.js';
 import {createServer} from 'node:http';
+import {existsSync} from 'node:fs';
 import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {dirname,join,resolve} from 'node:path';
+import {dirname,extname,join,resolve,sep} from 'node:path';
 import {homedir} from 'node:os';
 import {randomUUID} from 'node:crypto';
 import {Store} from './store.js';
@@ -18,6 +19,74 @@ import {SyncScheduler} from './sync-schedule.js';
 import {APP_DISPLAY_NAME,DEFAULT_PORT,ENV_DATA_DIR} from './constants.js';
 import {defaultSources,ensureDefaultSources} from './source-defaults.js';
 const base=dirname(fileURLToPath(import.meta.url));
+const uiRoot=resolve(base,'../public/ui');
+const assetRoot=resolve(base,'../public/assets');
+// Radix/shadcn set style attributes and inject a small <style> for popovers.
+// Scripts, images, and connections stay same-origin.
+const contentSecurityPolicy=[
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "style-src-attr 'unsafe-inline'",
+  "font-src 'self'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+function staticType(file){
+  const ext=extname(file);
+  if(ext==='.html')return 'text/html; charset=utf-8';
+  if(ext==='.js'||ext==='.mjs')return 'text/javascript; charset=utf-8';
+  if(ext==='.css')return 'text/css; charset=utf-8';
+  if(ext==='.svg')return 'image/svg+xml';
+  if(ext==='.png')return 'image/png';
+  if(ext==='.woff2')return 'font/woff2';
+  return 'application/octet-stream';
+}
+function safePath(root,rel){
+  if(!rel||rel.includes('\0')||rel.split('/').includes('..'))return null;
+  const file=resolve(root,rel);
+  const prefix=root.endsWith(sep)?root:root+sep;
+  if(file!==root&&!file.startsWith(prefix))return null;
+  return file;
+}
+async function sendStatic(res,file,{immutable=false}={}){
+  const body=await readFile(file);
+  res.writeHead(200,{
+    'content-type':staticType(file),
+    'content-security-policy':contentSecurityPolicy,
+    'x-content-type-options':'nosniff',
+    'cache-control':immutable?'public, max-age=31536000, immutable':'no-store',
+  });
+  res.end(body);
+}
+async function serveStatic(res,urlPath){
+  if(urlPath==='/'||urlPath==='/index.html'){
+    const file=join(uiRoot,'index.html');
+    if(!existsSync(file)){
+      res.writeHead(503,{'content-type':'text/plain; charset=utf-8'});
+      res.end('工作台尚未构建。请运行 npm run build:ui');
+      return true;
+    }
+    await sendStatic(res,file);
+    return true;
+  }
+  if(urlPath.startsWith('/assets/')){
+    const file=safePath(assetRoot,urlPath.slice('/assets/'.length));
+    if(!file||!existsSync(file))return false;
+    await sendStatic(res,file);
+    return true;
+  }
+  if(urlPath.startsWith('/static/')){
+    const file=safePath(uiRoot,urlPath.slice(1));
+    if(!file||!existsSync(file))return false;
+    await sendStatic(res,file,{immutable:true});
+    return true;
+  }
+  return false;
+}
 const schema={type:'object',additionalProperties:false,properties:{query:{type:'string',minLength:1,maxLength:20000},alternatives:{type:'array',maxItems:8,items:{type:'string'}},from:{type:'string'},to:{type:'string'},sources:{type:'array',items:{type:'string',enum:[...LOCAL_SOURCES,'demo',...BROWSER_SOURCES]}},process_id:{type:'string'}},required:['query']};
 export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir=process.env[ENV_DATA_DIR],desktopActions=null}={}){
   dataDir ||= userDataDirectory({legacy:[join(base,'../data')]});
@@ -186,21 +255,8 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
         }return json(res,404,{error:'接口不存在'});
       }
       if(req.method!=='GET')return json(res,405,{error:'方法无效'});
-      const files={
-        '/':'index.html','/app.js':'app.js','/display-text.js':'display-text.js','/conversation-minimap.js':'conversation-minimap.js','/browser-bridge.js':'browser-bridge.js',
-        '/style.css':'style.css','/desktop-theme.css':'desktop-theme.css','/kb-shell.css':'kb-shell.css','/logone-tokens.css':'logone-tokens.css','/marked.js':'marked.js','/purify.js':'purify.js',
-        '/assets/logone.svg':'assets/logone.svg',
-        '/assets/app-icon-64.png':'assets/app-icon-64.png','/assets/app-icon-256.png':'assets/app-icon-256.png',
-        '/assets/codex.png':'assets/codex.png','/assets/claude-code.png':'assets/claude-code.png',
-        '/assets/grok-bot.png':'assets/grok-bot.png','/assets/antigravity.png':'assets/antigravity.png','/assets/workbuddy.png':'assets/workbuddy.png','/assets/cursor.png':'assets/cursor.png',
-        '/assets/platforms/chatgpt.png':'assets/platforms/chatgpt.png','/assets/platforms/claude.png':'assets/platforms/claude.png',
-        '/assets/platforms/gemini.png':'assets/platforms/gemini.png','/assets/platforms/deepseek.png':'assets/platforms/deepseek.png',
-        '/assets/platforms/yuanbao.png':'assets/platforms/yuanbao.png','/assets/platforms/doubao.png':'assets/platforms/doubao.png',
-        '/assets/platforms/kimi.png':'assets/platforms/kimi.png','/assets/platforms/qianwen.png':'assets/platforms/qianwen.png',
-        '/assets/platforms/grok.png':'assets/platforms/grok.png'
-      };
-      if(!files[path])return json(res,404,{error:'未找到'});
-      res.writeHead(200,{'content-type':path.endsWith('.png')?'image/png':path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html; charset=utf-8','content-security-policy':"default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'",'x-content-type-options':'nosniff'});res.end(await readFile(join(base,'../public',files[path])));
+      if(await serveStatic(res,path))return;
+      return json(res,404,{error:'未找到'});
     }catch(e){if(delivery)store.finish(delivery,'abandoned');if(!res.headersSent)json(res,400,{error:e.message});else res.destroy();}
   });
   await new Promise((ok,bad)=>{server.once('error',bad);server.listen(port,'127.0.0.1',ok);});

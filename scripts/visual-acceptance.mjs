@@ -25,8 +25,8 @@ async function pickMultiUserWorkbuddy() {
 }
 
 try {
-  const minimap = await fetch(`${base}/conversation-minimap.js`);
-  if (!minimap.ok) throw new Error('conversation-minimap.js not served (restart server after pull)');
+  const home = await fetch(`${base}/`);
+  if (!home.ok) throw new Error('workbench not served (run npm run build:ui)');
 
   const pick = await pickMultiUserWorkbuddy();
   console.log('ok sample conversation', pick.id, pick.title?.slice(0, 40), 'users=', pick.users);
@@ -43,8 +43,6 @@ try {
     );
 
     await page.evaluate(async (id) => {
-      const { default: marked } = await import('/marked.js');
-      void marked;
       const button = [...document.querySelectorAll('.conversation')].find((b) => b.dataset.id === String(id));
       button?.click();
     }, pick.id);
@@ -53,15 +51,17 @@ try {
     const stats = await page.evaluate(() => ({
       users: document.querySelectorAll('#conversation-detail .message.user').length,
       assistants: document.querySelectorAll('#conversation-detail .message.assistant').length,
-      minimap: Boolean(document.querySelector('#conversation-detail .kb-conversation-minimap')),
-      rails: document.querySelectorAll('#conversation-detail .kb-conversation-minimap-rail button').length,
+      outline: Boolean(document.querySelector('.question-outline')),
+      rails: document.querySelectorAll('.question-outline button').length,
       header: Boolean(document.querySelector('#conversation-detail .detail-header')),
+      column: getComputedStyle(document.querySelector('#conversation-detail')).flexDirection,
     }));
 
     if (stats.header) throw new Error('detail-header should not render');
-    if (stats.users < 1) throw new Error('no user bubbles');
-    if (pick.users >= 2 && !stats.minimap) throw new Error('minimap missing for multi-user thread');
-    if (pick.users >= 2 && stats.rails < 2) throw new Error('minimap rail buttons missing');
+    if (stats.column !== 'column') throw new Error('reader must stack vertically');
+    if (stats.users < 1) throw new Error('no user turns');
+    if (pick.users >= 2 && !stats.outline) throw new Error('question outline missing for multi-user thread');
+    if (pick.users >= 2 && stats.rails < 2) throw new Error('question outline buttons missing');
 
     const outDir = join(dirname(fileURLToPath(import.meta.url)), '../.acceptance-screenshots');
     await mkdir(outDir, {recursive: true});
@@ -69,7 +69,7 @@ try {
     const shot = join(outDir, 'workbuddy-detail.png');
     await page.screenshot({path: shot});
     console.log('ok screenshot', shot);
-    console.log('ok detail users=', stats.users, 'assistants=', stats.assistants, 'minimap=', stats.minimap);
+    console.log('ok detail users=', stats.users, 'assistants=', stats.assistants, 'outline=', stats.outline);
     await browser.close();
     playwright = true;
   } catch (error) {
