@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 /** M1 UI + API smoke test (starts ephemeral server). */
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {start} from '../src/server.js';
+import {ensureWorkbench} from './ensure-ui.mjs';
+
+ensureWorkbench(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 
 const app = await start({port: 0});
 const base = app.url;

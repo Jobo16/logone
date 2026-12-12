@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /** Validates the monochrome React workbench (docs/DESIGN.md). */
 import {readFile} from 'node:fs/promises';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {start} from '../src/server.js';
+import {ensureWorkbench} from './ensure-ui.mjs';
 
 const root = new URL('..', import.meta.url);
 const read = (rel) => readFile(new URL(rel, root), 'utf8');
+ensureWorkbench(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 
 const app = await start({port: 0});
 const base = app.url;
