@@ -14,7 +14,14 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      # The product runs from source on macOS and Windows. A Linux-only job
+      # cannot see path-separator, drive-letter or line-ending regressions.
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,4 +33,7 @@ jobs:
       - run: npm run check:adapters
       - run: npm test
       - run: npm run build:ui
-      - run: npm run test:local
+      # The end-to-end smoke drives a headless browser. Keep it on one OS so a
+      # browser-download flake elsewhere cannot mask a real failure.
+      - if: runner.os == 'Linux'
+        run: npm run test:local
