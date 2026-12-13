@@ -258,12 +258,12 @@ footer（4 列 + 版本与更新日期）
 ## 9. 分批落地
 
 **第一批（P0，1 周内，先把地基补回来）**
-1. ~~首页重写：定义段 + 来源矩阵 + 对比表 + 10 条 FAQ（1800 字）~~ ✅ 2026-12-13，实测 2,340 字，双语同步
-2. 重写 `deepseek-backup` / `chatgpt-export-local` 两篇到 900+ 字，加 FAQ + 截图
-3. 全站 JSON-LD：首页（zh/en）已补 WebSite/Organization/SoftwareApplication/FAQPage；**指南页的 TechArticle/BreadcrumbList 仍缺**
-4. hreflang 补齐 + sitemap `lastmod`
-5. `site-acceptance.mjs` 七条断言
-6. 截图换新版
+1. ~~首页重写：定义段 + 来源矩阵 + 对比表 + 10 条 FAQ（1800 字）~~ ✅ 2026-12-13，实测 2,340 汉字 / 英文 1,860 词，双语同构
+2. ❌ **未做**：两篇指南仍是 69 / 71 词。按 ADR-015（自用形态）判定为低价值 —— 没有陌生流量时，长尾指南只增加维护面，不带来用户。留作重启条件
+3. ⚠️ **部分**：首页（zh/en）四类结构化数据齐全且与正文逐字一致；指南页**仍无** `TechArticle` / `BreadcrumbList`，download/support/privacy 无 JSON-LD
+4. ✅ hreflang 三向齐（zh-Hans / en / x-default，x-default 统一指向中文页）且每个 URL 都解析到真实文件；sitemap 12 条全部补 `lastmod`
+5. ✅ `site-acceptance.mjs` 已从「页面存在 + 有品牌」升级为七类断言：title/description 长度与唯一性、hreflang 对称性与可解析、首页正文 ≥2500 字符 + 表格 + FAQ 数、JSON-LD 可解析且 FAQ 与可见文本逐字一致、sitemap 覆盖与 lastmod
+6. ✅ 截图问题根治：首页改为 HTML 复刻工作台，6 个旧 PNG（2.9MB）已删，mtime 型维护成本归零
 
 **第二批（P1，2–3 周，铺长尾）**
 7. 新增 4 篇指南：Cursor / Claude Code / WorkBuddy / 全文检索（中英各一）
