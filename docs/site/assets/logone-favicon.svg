@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="logone">
+  <title>logone</title>
+  <!-- 16px 专用简化版：白页放大、两行字、保留右下切角。
+       全尺寸图标是 logone.svg（三行）；标签栏按 16px 渲染，三行会糊成一条灰带。 -->
+  <rect width="32" height="32" rx="7.6" fill="#1d1d1f"/>
+  <path d="M10 5.2H22A4.8 4.8 0 0 1 26.8 10V19L19 26.8H10A4.8 4.8 0 0 1 5.2 22V10A4.8 4.8 0 0 1 10 5.2Z" fill="#ffffff"/>
+  <g fill="#1d1d1f">
+    <rect x="9.4" y="10.6" width="13" height="3.2" rx="1.6"/>
+    <rect x="9.4" y="16.8" width="8.8" height="3.2" rx="1.6"/>
+  </g>
+</svg>

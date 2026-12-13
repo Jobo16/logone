@@ -28,10 +28,19 @@ const targets = [
   ['public/assets/app-icon.png', 512],
   ['public/assets/app-icon-256.png', 256],
   ['public/assets/app-icon-64.png', 64],
-  ['public/assets/favicon.png', 32],
   ...[16, 32, 48, 64, 128, 256].map((n) => [`extension/icons/icon${n}.png`, n]),
 ];
 for (const [rel, size] of targets) png(join(root, rel), size);
+
+// Favicons come from the simplified 16px geometry, not the three-line app icon.
+const faviconSvg = join(root, 'public/assets/logone-favicon.svg');
+execFileSync('qlmanage', ['-t', '-s', '512', '-o', cache, faviconSvg], {stdio: 'inherit'});
+const faviconMaster = join(cache, 'logone-favicon-master.png');
+copyFileSync(join(cache, 'logone-favicon.svg.png'), faviconMaster);
+rmSync(join(cache, 'logone-favicon.svg.png'), {force: true});
+for (const [rel, size] of [['public/assets/favicon.png', 32], ['public/assets/favicon-16.png', 16]]) {
+  execFileSync('sips', ['-z', String(size), String(size), faviconMaster, '--out', join(root, rel)], {stdio: 'ignore'});
+}
 
 // macOS .app icon: build/scripts/mac-bundle.mjs copies this into Contents/Resources/App.icns
 rmSync(iconset, {recursive: true, force: true});

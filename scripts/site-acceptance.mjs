@@ -219,11 +219,14 @@ for (const page of ['index.html', 'en/index.html']) {
     throw new Error(`${page}: og:image 应指向 assets/og.png / og-en.png`);
   }
 }
-const [siteSvg, sourceSvg] = await Promise.all([
+const [siteSvg, sourceSvg, siteFavicon, sourceFavicon] = await Promise.all([
   readFile(join(root, 'assets/logone.svg'), 'utf8'),
   readFile(join(import.meta.dirname, '../public/assets/logone.svg'), 'utf8'),
+  readFile(join(root, 'assets/logone-favicon.svg'), 'utf8'),
+  readFile(join(import.meta.dirname, '../public/assets/logone-favicon.svg'), 'utf8'),
 ]);
 if (siteSvg !== sourceSvg) throw new Error('assets/logone.svg 与 public/assets/logone.svg 不一致，先同步再发布');
+if (siteFavicon !== sourceFavicon) throw new Error('assets/logone-favicon.svg 与 public/assets 里的源文件不一致');
 console.log('ok brand marks (inline SVG, svg favicon, 1200×630 og, icon synced)');
 
 console.log('\nSite acceptance passed');

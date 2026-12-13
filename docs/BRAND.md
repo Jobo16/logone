@@ -38,13 +38,14 @@
 | `public/assets/logone.icns` | macOS `.app` 图标（`Contents/Resources/App.icns`） | `build:icons` |
 | `public/assets/trayTemplate.png` / `@2x.png` | macOS 菜单栏托盘（模板图，系统自动反白） | `build:icons` |
 | `public/assets/app-icon.png` / `-256` / `-64` | Dock、Electron 窗口、README、OG | `build:icons` |
-| `public/assets/favicon.png`（32） | 浏览器标签栏 PNG 回退 | `build:icons` |
+| `public/assets/logone-favicon.svg` | **16px 简化版**：白页放大、两行字、保留切角。浏览器标签栏用它，因为三行在 16px 下会糊成一条灰带 | 手写（几何源） |
+| `public/assets/favicon.png`（32）/ `favicon-16.png` | 标签栏 PNG 回退 | `build:icons`（由 `logone-favicon.svg` 导出） |
 | `extension/icons/icon16–256.png` | 扩展工具栏 / 商店 | `build:icons` |
 | `docs/site/assets/logone.svg` + `favicon.png` + `icon.png` + `og.png` + `og-en.png` | 营销站（Pages 部署白名单内） | 从 `public/assets` 拷贝 |
 
 站点与工作台的**内联**标志不引用这些文件，而是同一份几何 + `currentColor` / `var(--surface)`：主题翻转时自动反向（浅色＝墨块白页，深色＝白块墨页），不用维护两套图。
 
-尺寸：16px 是这套几何的下限（三行在 16px 下会糊到勉强可读）；需要更小就得单独做简化版。托盘同理，用满格放大的 `logone-tray.svg`。
+尺寸：16px 是完整图形的下限（三行会糊），所以标签栏走 `logone-favicon.svg` 的简化版；再小就得另画。托盘同理，用满格放大的 `logone-tray.svg`。
 
 ## 色彩（UI token）
 
