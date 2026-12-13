@@ -1,5 +1,7 @@
 # Design System Master File
 
+> **已作废。** 工作台请看 `docs/DESIGN.md`。本文件是旧的青绿 / Plus Jakarta 方案，不要实现。
+
 > **LOGIC:** When building a specific page, first check `design-system/pages/[page-name].md`.
 > If that file exists, its rules **override** this Master file.
 > If not, strictly follow the rules below.

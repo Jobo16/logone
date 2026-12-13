@@ -1,5 +1,7 @@
 # Page override: 资料库工作台 (`#workspace`)
 
+> **已作废。** 当前布局见 `docs/DESIGN.md` 与 `docs/UI-REFERENCES.md`。不要按 Minimap 或墨绿强调色实现。
+
 > 覆盖 `MASTER.md` 的落地页/marketing 模式；本页是 **应用内三栏**，非营销站。
 
 ## 布局模式
