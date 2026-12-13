@@ -748,7 +748,7 @@ test('desktop close/quit sequences do not query closed database on window-all-cl
       BrowserWindow:MockBrowserWindow,
       Tray:MockTray,
       Menu:{buildFromTemplate:t=>t,setApplicationMenu:m=>{installedMenus.push(m);}},
-      nativeImage:{createFromPath:()=>({resize:()=>({})})},
+      nativeImage:{createFromPath:()=>({resize:()=>({}),isEmpty:()=>false,setTemplateImage:()=>{}})},
       dialog:{showErrorBox:(_t,m)=>{throw new Error(m);},showOpenDialog:async()=>({canceled:true})},
       shell:{openPath:async()=>''},
       screen:{getPrimaryDisplay:()=>({workAreaSize:{width:1440}})}

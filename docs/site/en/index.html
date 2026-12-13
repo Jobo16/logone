@@ -9,7 +9,9 @@
   <link rel="alternate" hreflang="en" href="https://logone.win/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/">
   <link rel="alternate" hreflang="x-default" href="https://logone.win/">
+  <link rel="icon" type="image/svg+xml" href="../assets/logone.svg">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logone.win/en/">
@@ -17,7 +19,10 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Local-first AI chat archive | logone">
   <meta property="og:description" content="Fifteen sources, one local SQLite library. 127.0.0.1, no account.">
-  <meta property="og:image" content="https://logone.win/assets/icon.png">
+  <meta property="og:image" content="https://logone.win/assets/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://logone.win/assets/og-en.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -35,7 +40,7 @@
         "@id": "https://logone.win/#org",
         "name": "logone",
         "url": "https://logone.win/",
-        "logo": "https://logone.win/assets/icon.png",
+        "logo": "https://logone.win/assets/logone.svg",
         "sameAs": ["https://github.com/Jobo16/logone"]
       },
       {
@@ -112,7 +117,7 @@
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="./"><span class="mark">1</span> logone</a>
+      <a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7.6" fill="currentColor"/><path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="var(--surface)"/><g fill="currentColor"><rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2"/><rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2"/><rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2"/></g></svg> logone</a>
       <nav class="navlinks" aria-label="Primary">
         <a href="#sources">Sources</a>
         <a href="#features">Features</a>
@@ -159,7 +164,7 @@
           </div>
           <div class="window-body">
             <aside class="rail" aria-hidden="true">
-              <div class="rail-brand"><span class="mark">1</span> logone</div>
+              <div class="rail-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7.6" fill="currentColor"/><path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="var(--surface)"/><g fill="currentColor"><rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2"/><rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2"/><rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2"/></g></svg> logone</div>
               <div class="rail-item active">Shelf</div>
               <div class="rail-item">Data pipeline <em>15</em></div>
               <div class="rail-item">Recall sandbox</div>
@@ -535,7 +540,7 @@ npm run archive -- backup   # the library is one file; snapshot it</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="./"><span class="mark">1</span> logone</a>
+        <a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7.6" fill="currentColor"/><path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="var(--surface)"/><g fill="currentColor"><rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2"/><rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2"/><rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2"/></g></svg> logone</a>
         <p>A local-first archive for AI conversations. The data sits on your disk; search never leaves the machine.</p>
       </div>
       <div class="footer-col">

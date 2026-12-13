@@ -9,7 +9,9 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/">
   <link rel="alternate" hreflang="x-default" href="https://logone.win/">
   <link rel="alternate" hreflang="en" href="https://logone.win/en/">
+  <link rel="icon" type="image/svg+xml" href="assets/logone.svg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/site.css">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logone.win/">
@@ -17,7 +19,10 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="本机 AI 对话资料库 | logone">
   <meta property="og:description" content="十五个来源进一个本机 SQLite。127.0.0.1，无账号。">
-  <meta property="og:image" content="https://logone.win/assets/icon.png">
+  <meta property="og:image" content="https://logone.win/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://logone.win/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -36,7 +41,7 @@
         "@id": "https://logone.win/#org",
         "name": "logone",
         "url": "https://logone.win/",
-        "logo": "https://logone.win/assets/icon.png",
+        "logo": "https://logone.win/assets/logone.svg",
         "sameAs": ["https://github.com/Jobo16/logone"]
       },
       {
@@ -114,7 +119,7 @@
 <body>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="./"><span class="mark">1</span> logone</a>
+      <a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7.6" fill="currentColor"/><path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="var(--surface)"/><g fill="currentColor"><rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2"/><rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2"/><rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2"/></g></svg> logone</a>
       <nav class="navlinks" aria-label="主导航">
         <a href="#sources">来源</a>
         <a href="#features">功能</a>
@@ -161,7 +166,7 @@
           </div>
           <div class="window-body">
             <aside class="rail" aria-hidden="true">
-              <div class="rail-brand"><span class="mark">1</span> logone</div>
+              <div class="rail-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7.6" fill="currentColor"/><path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="var(--surface)"/><g fill="currentColor"><rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2"/><rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2"/><rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2"/></g></svg> logone</div>
               <div class="rail-item active">资料架</div>
               <div class="rail-item">数据管道 <em>15</em></div>
               <div class="rail-item">记忆召回沙盒</div>
@@ -537,7 +542,7 @@ npm run archive -- backup   # 库是单文件，先存一份快照</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="./"><span class="mark">1</span> logone</a>
+        <a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7.6" fill="currentColor"/><path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="var(--surface)"/><g fill="currentColor"><rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2"/><rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2"/><rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2"/></g></svg> logone</a>
         <p>本机优先的 AI 对话资料库。数据落在你自己的磁盘上，检索不经过任何服务器。</p>
       </div>
       <div class="footer-col">

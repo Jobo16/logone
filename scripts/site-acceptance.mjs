@@ -35,8 +35,9 @@ if (css.includes('#157a68')) throw new Error('site.css: old green accent');
 console.log('ok site.css monochrome');
 
 const svg = await readFile(join(root, 'assets/logone.svg'), 'utf8');
-if (!svg.includes('157a68')) throw new Error('logone.svg missing brand color');
-console.log('ok assets/logone.svg');
+if (!svg.includes('viewBox="0 0 32 32"')) throw new Error('logone.svg: unexpected canvas');
+if (svg.includes('157a68')) throw new Error('logone.svg: old green accent');
+console.log('ok assets/logone.svg monochrome');
 
 for (const f of staticSeo) {
   const text = await readFile(join(root, f), 'utf8');
@@ -197,5 +198,32 @@ for (const entry of entries) {
   if (!exists.has(resolve(loc))) throw new Error(`sitemap.xml: ${loc} has no page`);
 }
 console.log(`ok sitemap.xml (${entries.length} urls, all with lastmod)`);
+
+// 6 · 标志与图标：字标必须是 SVG（文字方块「1」已经下过线），标签栏图标必须是矢量优先，
+//    社交卡片必须是 1200×630，站点用的 logone.svg 必须与 public/assets 里的源文件一致。
+for (const page of pages) {
+  const html = await readPage(page);
+  const marks = [...html.matchAll(/<(span|svg)[^>]*class="mark"/g)].map((m) => m[1]);
+  if (marks.includes('span')) throw new Error(`${page}: 字标还是文字方块，应换成内联 SVG`);
+  if (!html.includes('<link rel="icon" type="image/svg+xml"')) throw new Error(`${page}: 缺少 SVG favicon`);
+  if (!html.includes('rel="apple-touch-icon"')) throw new Error(`${page}: 缺少 apple-touch-icon`);
+}
+const pngSize = (buffer) => ({width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20)});
+for (const f of ['assets/og.png', 'assets/og-en.png']) {
+  const {width, height} = pngSize(await readFile(join(root, f)));
+  if (width !== 1200 || height !== 630) throw new Error(`${f}: ${width}×${height}, want 1200×630`);
+}
+for (const page of ['index.html', 'en/index.html']) {
+  const html = await readPage(page);
+  if (!/og:image" content="https:\/\/logone\.win\/assets\/og(-en)?\.png"/.test(html)) {
+    throw new Error(`${page}: og:image 应指向 assets/og.png / og-en.png`);
+  }
+}
+const [siteSvg, sourceSvg] = await Promise.all([
+  readFile(join(root, 'assets/logone.svg'), 'utf8'),
+  readFile(join(import.meta.dirname, '../public/assets/logone.svg'), 'utf8'),
+]);
+if (siteSvg !== sourceSvg) throw new Error('assets/logone.svg 与 public/assets/logone.svg 不一致，先同步再发布');
+console.log('ok brand marks (inline SVG, svg favicon, 1200×630 og, icon synced)');
 
 console.log('\nSite acceptance passed');

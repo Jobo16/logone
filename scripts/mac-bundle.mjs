@@ -36,7 +36,7 @@ export async function prepareMacApp({root,stage,pkg,sourceApp}){
   await mkdir(destination,{recursive:true});
   for(const name of ['src','public','extension/lib'])await cp(join(root,name),join(destination,name),{recursive:true});
   await writeFile(join(destination,'package.json'),JSON.stringify({name:'kb-archive',productName:PRODUCT_NAME,version:pkg.version,type:'module',main:'src/desktop.cjs'},null,2));
-  await cp(join(root,'public/assets/MemoCat.icns'),join(resources,'App.icns'));
+  await cp(join(root,'public/assets/logone.icns'),join(resources,'App.icns'));
   await rm(join(resources,'electron.icns'),{force:true});
   await cp(join(root,'build/PrivacyInfo.xcprivacy'),join(resources,'PrivacyInfo.xcprivacy'));
   await rename(join(app,'Contents/MacOS/Electron'),join(app,'Contents/MacOS',EXEC_NAME));

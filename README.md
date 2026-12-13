@@ -1,6 +1,17 @@
-# logone
+<p align="center">
+  <img src="public/assets/app-icon-256.png" width="104" height="104" alt="logone">
+</p>
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [logone.win](https://logone.win) · [Releases & Issues](https://github.com/Jobo16/logone)
+<h1 align="center">logone</h1>
+
+<p align="center"><sub>多源 AI 会话的本机资料库 · 采集 · 馆架 · 全文检索 · <code>archive</code> CLI</sub></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1d1d1f.svg" alt="MIT License"></a>
+  <a href="https://logone.win"><img src="https://img.shields.io/badge/site-logone.win-1d1d1f.svg" alt="logone.win"></a>
+  <a href="https://github.com/Jobo16/logone/releases"><img src="https://img.shields.io/github/v/release/Jobo16/logone?color=1d1d1f&label=release" alt="latest release"></a>
+  <a href="https://github.com/Jobo16/logone"><img src="https://img.shields.io/github/stars/Jobo16/logone?color=1d1d1f" alt="stars"></a>
+</p>
 
 多源 AI 会话的 **本机资料库**：采集、馆架浏览、全文检索；外置 Agent 用 **`archive` CLI**。服务端在 **macOS 与 Windows** 上都能跑（macOS 另有 Electron 桌面壳）。Obsidian 升格见姊妹项目 [**kb-etl**](../kb-etl)。
 

@@ -136,7 +136,12 @@ function setBackground(enabled){
 function createTray(){
   try{
     if(tray&&!tray.isDestroyed?.()){updateTray();return;}
-    const icon=nativeImage.createFromPath(path.join(__dirname,'../public/assets/app-icon-64.png')).resize({width:18,height:18});
+    // macOS 菜单栏用模板图（只取 alpha，随系统外观自动反白）；其他平台用彩色图标。
+    const template=path.join(__dirname,'../public/assets/trayTemplate.png');
+    let icon=nativeImage.createFromPath(template);
+    if(typeof icon.isEmpty==='function'&&icon.isEmpty())icon=nativeImage.createFromPath(path.join(__dirname,'../public/assets/app-icon-64.png'));
+    if(process.platform==='darwin'&&typeof icon.setTemplateImage==='function')icon.setTemplateImage(true);
+    else icon=icon.resize({width:18,height:18});
     tray=new Tray(icon);
     tray.on('double-click',()=>{void showWindow();});
     updateTray();

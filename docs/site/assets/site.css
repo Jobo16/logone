@@ -104,16 +104,13 @@ mark { background: var(--mark); color: inherit; padding: 0 0.1em; border-radius:
   text-decoration: none;
   font-size: 15px;
 }
+/* 标志：logone.svg 的内联版（方块 currentColor + 白页 var(--surface)），主题翻转时自动反向 */
 .mark {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--bg);
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 600;
+  flex: none;
+  color: var(--ink);
+  display: block;
 }
 .navlinks { display: flex; gap: 20px; margin-left: auto; font-size: 14px; color: var(--muted); }
 .navlinks a { text-decoration: none; transition: color 0.15s ease; }
@@ -251,7 +248,7 @@ mark { background: var(--mark); color: inherit; padding: 0 0.1em; border-radius:
 .window-body { display: grid; grid-template-columns: 190px 252px minmax(0, 1fr); height: 430px; }
 .rail { border-right: 1px solid var(--line-soft); background: var(--bg-soft); padding: 12px 10px; font-size: 12px; }
 .rail-brand { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
-.rail-brand .mark { width: 17px; height: 17px; border-radius: 4px; font-size: 10px; }
+.rail-brand .mark { width: 17px; height: 17px; }
 .rail-item {
   display: flex;
   align-items: center;

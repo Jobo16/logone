@@ -1,5 +1,6 @@
 import { ChartColumnIcon, LibraryIcon, RefreshCwIcon, SearchIcon, SettingsIcon, WaypointsIcon } from 'lucide-react'
 import { AppProvider, useApp } from './app-context'
+import { BrandMark } from './components/brand-mark'
 import { Button } from './components/ui/button'
 import {
   Sidebar,
@@ -49,7 +50,7 @@ function Shell() {
       <Sidebar collapsible="offcanvas" className="border-sidebar-border">
         <SidebarHeader className="app-sidebar px-3 py-3">
           <button type="button" className="flex items-center gap-2 text-left" onClick={() => go('workspace')} aria-label="logone 资料库">
-            <span className="grid size-7 place-items-center rounded-md bg-foreground text-sm text-background">1</span>
+            <BrandMark className="size-7 shrink-0 text-foreground" />
             <span>
               <strong className="block text-sm font-medium">logone</strong>
               <small className="text-xs text-muted-foreground">一库 · 本机 AI 会话</small>
