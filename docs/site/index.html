@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>本机 AI 对话资料库 · logone</title>
-  <meta name="description" content="logone 把 DeepSeek、ChatGPT 与 Cursor、WorkBuddy 的会话收进本机 SQLite。本机启动，全文检索，无云端账号。">
+  <title>本机 AI 对话资料库 · ChatGPT/DeepSeek 导出归档 | logone</title>
+  <meta name="description" content="logone 把 ChatGPT、DeepSeek、Claude 与 WorkBuddy、Cursor、Claude Code 的会话收进本机 SQLite。127.0.0.1:47821 全文检索，导出 Markdown，不需要账号。">
   <link rel="canonical" href="https://logone.win/">
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/">
   <link rel="alternate" hreflang="en" href="https://logone.win/en/">
@@ -13,19 +13,101 @@
   <link rel="stylesheet" href="assets/site.css">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logone.win/">
+  <meta property="og:site_name" content="logone">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="本机 AI 对话资料库 | logone">
-  <meta property="og:description" content="多源会话进一个本机库。127.0.0.1，无账号。">
-  <meta property="og:image" content="https://logone.win/assets/workbench-light.png">
+  <meta property="og:description" content="十五个来源进一个本机 SQLite。127.0.0.1，无账号。">
+  <meta property="og:image" content="https://logone.win/assets/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "logone",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "macOS",
-    "description": "本机 AI 会话资料库。",
-    "url": "https://logone.win/",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://logone.win/#website",
+        "name": "logone",
+        "url": "https://logone.win/",
+        "inLanguage": "zh-Hans",
+        "description": "本机优先的 AI 对话资料库。"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://logone.win/#org",
+        "name": "logone",
+        "url": "https://logone.win/",
+        "logo": "https://logone.win/assets/icon.png",
+        "sameAs": ["https://github.com/Jobo16/logone"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "logone",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Productivity",
+        "operatingSystem": "macOS",
+        "description": "本机 AI 会话资料库：把网页 AI 与本机 Agent 的对话收进一个 SQLite 文件，支持全文检索、按项目归档与 Markdown 导出。",
+        "url": "https://logone.win/",
+        "softwareVersion": "0.5.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://logone.win/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "logone 是什么？",
+            "acceptedAnswer": { "@type": "Answer", "text": "logone 是一个本机优先的 AI 对话资料库。它把网页 AI 和本机 Agent 的会话收进你自己电脑上的一个 SQLite 文件，提供全文检索、按项目归档和 Markdown 导出。它不是聊天客户端，也没有云端账号。" }
+          },
+          {
+            "@type": "Question",
+            "name": "需要注册账号或联网吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不需要。logone 装在本机，只监听 127.0.0.1，启动和使用都不需要登录，全程不联网也能检索和导出已有会话。只有采集网页对话时才需要浏览器能打开对应站点。" }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些 AI 来源？",
+            "acceptedAnswer": { "@type": "Answer", "text": "目前支持 15 个来源。本机 Agent 包括 WorkBuddy、Cursor、Codex、Claude Code、Grok Bot 和 Antigravity；网页 AI 包括 ChatGPT、Claude、Gemini、DeepSeek、元宝、豆包、Kimi、千问和 Grok。" }
+          },
+          {
+            "@type": "Question",
+            "name": "数据存在哪里？",
+            "acceptedAnswer": { "@type": "Answer", "text": "存在 ~/.kb-archive/<uuid>/library.sqlite。这个路径下还有 attachments 目录，用来存图片等附件。整个目录可以直接拷贝备份，换机器时带走即可。" }
+          },
+          {
+            "@type": "Question",
+            "name": "会不会上传我的对话？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不会。服务只绑定回环地址 127.0.0.1:47821，没有云端接口，也没有遥测上报。网页对话由浏览器扩展在本机页面里读取，再提交给本机服务，不经过任何第三方服务器。" }
+          },
+          {
+            "@type": "Question",
+            "name": "网页 AI 的对话怎么进库？",
+            "acceptedAnswer": { "@type": "Answer", "text": "用浏览器扩展在本机采集。扩展是 MV3 结构，从磁盘以开发者模式加载；在对话页保存后，回工作台的数据管道同步。扩展不能单独使用，它只是采集端。" }
+          },
+          {
+            "@type": "Question",
+            "name": "能全文检索中文吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "能。索引用的是 SQLite FTS5 的 trigram 分词，中文不需要额外分词器。代价是索引体积偏大，大约是正文的十倍量级，会话量很大时可以用 archive compact 整理。" }
+          },
+          {
+            "@type": "Question",
+            "name": "能用命令行或 MCP 访问吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "能。archive 命令行支持同步、搜索、导出、备份、统计和压缩，搜索可以用 --json 输出给脚本；MCP 端点按客户端独立，形如 http://127.0.0.1:47821/mcp/codex，在数据管道里单独开关，目前只读。" }
+          },
+          {
+            "@type": "Question",
+            "name": "收费吗？开源吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "免费，MIT 许可，源码在 GitHub。没有订阅、没有用量限制，也没有需要付费才解锁的功能。" }
+          },
+          {
+            "@type": "Question",
+            "name": "需要什么系统？Windows 和 Linux 能用吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "目前只提供 macOS 桌面壳。服务端代码本身是 Node.js，理论上可以在其他系统运行，但没有官方打包和测试。运行需要 Node.js 24 或更新版本。" }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -34,14 +116,17 @@
     <div class="shell topbar-inner">
       <a class="brand" href="./"><span class="mark">1</span> logone</a>
       <nav class="navlinks" aria-label="主导航">
-        <a href="#start">本机启动</a>
+        <a href="#sources">来源</a>
+        <a href="#features">功能</a>
         <a href="#guides">指南</a>
+        <a href="#faq">问答</a>
         <a href="support.html">支持</a>
         <a href="en/" lang="en">English</a>
       </nav>
       <div class="nav-actions">
+        <a class="star-chip" href="https://github.com/Jobo16/logone" rel="noopener noreferrer" hidden>★ <span data-gh-stars>—</span></a>
         <button id="site-theme-toggle" type="button" class="theme-btn" aria-label="切换页面主题"><span class="theme-label">系统</span></button>
-        <a class="nav-cta" href="#start">本机启动</a>
+        <a class="nav-cta" href="download.html">下载</a>
       </div>
     </div>
   </header>
@@ -49,89 +134,442 @@
   <main>
     <section class="hero">
       <div class="shell">
-        <h1>把 AI 对话<br>收进本机一库。</h1>
-        <p class="hero-lead">logone 是本机资料库，不是聊天应用。网页对话和本机 Agent 日志进同一个 SQLite，在 <code>127.0.0.1:47821</code> 阅读和检索。没有账号，也不上传。</p>
+        <p class="eyebrow">
+          <span>macOS</span><span class="sep"></span>
+          <span>免费 · MIT</span><span class="sep"></span>
+          <span>数据不出本机</span>
+        </p>
+        <h1>把 AI 对话，<br><span class="dim">收进本机一库。</span></h1>
+        <p class="hero-lead">logone 是一个<strong>本机优先的 AI 对话资料库</strong>。ChatGPT、DeepSeek、Claude 与 WorkBuddy、Cursor、Claude Code 的会话进同一个 SQLite 文件，在 <code>127.0.0.1:47821</code> 里检索、阅读、导出。没有账号，也不上传。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#start">在本机跑起来</a>
-          <a class="btn btn-secondary" href="download.html">已有安装包</a>
+          <a class="btn btn-primary btn-lg" href="#start">在本机跑起来</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/Jobo16/logone" rel="noopener noreferrer">查看源码</a>
+          <a class="btn btn-ghost" href="download.html">下载 DMG（需手动放行）</a>
         </div>
-        <div class="steps">
-          <article class="card">
-            <span class="step-no">01</span>
-            <h2>启动</h2>
-            <p>Node.js 24+，<code>npm start</code> 或 <code>npm run desktop</code>。服务只听本机。</p>
-          </article>
-          <article class="card">
-            <span class="step-no">02</span>
-            <h2>收进来</h2>
-            <p>数据管道里打开 Cursor、WorkBuddy 等目录。网页 AI 用扩展在本地加载后同步。</p>
-          </article>
-          <article class="card">
-            <span class="step-no">03</span>
-            <h2>翻阅</h2>
-            <p>资料架、会话列表和阅读区。⌘K 搜索，也可以用 <code>archive</code> 命令行。</p>
-          </article>
+        <div class="hero-meta">
+          <span><i></i>15 个来源</span>
+          <span><i></i>SQLite 单文件</span>
+          <span><i></i>Node.js 24+</span>
+          <span><i></i>v0.5.0</span>
         </div>
+
+        <figure class="window" aria-label="logone 工作台界面示意">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-url">127.0.0.1:47821</span>
+            <span class="window-tools">⌘K</span>
+          </div>
+          <div class="window-body">
+            <aside class="rail" aria-hidden="true">
+              <div class="rail-brand"><span class="mark">1</span> logone</div>
+              <div class="rail-item active">资料架</div>
+              <div class="rail-item">数据管道 <em>15</em></div>
+              <div class="rail-item">记忆召回沙盒</div>
+              <div class="rail-item">统计</div>
+              <div class="rail-label">项目</div>
+              <div class="rail-item sub">projects/personal/kb-archive <em>13</em></div>
+              <div class="rail-item sub">projects/others/ieltsbuddy <em>11</em></div>
+              <div class="rail-item sub">projects/xintong <em>2</em></div>
+              <div class="rail-label">来源</div>
+              <div class="rail-item sub">WorkBuddy <em>88</em></div>
+              <div class="rail-item sub">Codex <em>32</em></div>
+            </aside>
+            <div class="list" aria-hidden="true">
+              <div class="list-search">搜索标题、正文或代码…</div>
+              <div class="list-chips"><span>全部来源</span><span>Codex</span><span>Claude Code</span></div>
+              <div class="row active">
+                <b>SQLite WAL 与 FTS5 trigram 混合召回架构设计</b>
+                <span>Codex · 4 条记录 · 12-03</span>
+              </div>
+              <div class="row">
+                <b>本机 127.0.0.1 回环端口与 Origin 校验</b>
+                <span>WorkBuddy · 6 条记录 · 12-02</span>
+              </div>
+              <div class="row">
+                <b>DeepSeek 长对话的局部窗口合并</b>
+                <span>DeepSeek · 3 条记录 · 11-28</span>
+              </div>
+              <div class="row">
+                <b>Cursor 的 transcript 存在哪个目录</b>
+                <span>Cursor · 2 条记录 · 11-26</span>
+              </div>
+            </div>
+            <div class="reader" aria-hidden="true">
+              <h3>SQLite WAL 与 FTS5 trigram 混合召回架构设计</h3>
+              <p class="reader-meta">Codex · ~/.codex/sessions/2026/12/03/rollout-f5ts-recall.jsonl</p>
+              <div class="turn q">
+                <span class="turn-tag">提问</span>
+                <p>要在纯本机离线条件下索引十万级历史对话，支持中英文混合关键词检索，应该怎么设计存储和召回管线？</p>
+              </div>
+              <div class="turn a">
+                <span class="turn-tag">AI 回复</span>
+                <p>建议用 SQLite WAL + FTS5 trigram 作为底层索引，再叠加一层按对话切分的混合召回。</p>
+                <pre><code>CREATE VIRTUAL TABLE search USING fts5(
+  title, text, content='conversations',
+  content_rowid='id', tokenize='trigram'
+);</code></pre>
+              </div>
+              <div class="reader-actions"><span>导出 Markdown</span><span>复制原文</span><span>查看快照</span></div>
+            </div>
+          </div>
+        </figure>
+        <p class="window-caption">工作台：左侧资料架按项目分组，中间会话列表，右侧原文、代码块与「导出 Markdown」。</p>
       </div>
     </section>
 
     <section class="section" id="sources">
       <div class="shell">
-        <h2>来源</h2>
-        <p class="section-lead">本机日志只读扫描。网页对话由扩展采集后交给本机服务。扩展不单独代替工作台。</p>
-        <div class="source-row" aria-label="本机来源">
-          <span>WorkBuddy</span><span>Cursor</span><span>Codex</span><span>Claude Code</span><span>Grok Bot</span><span>Antigravity</span>
+        <p class="kicker">来源</p>
+        <h2>十五个来源，一个库。</h2>
+        <p class="section-lead">本机 Agent 的日志只读扫描，网页 AI 由浏览器扩展在本机采集。两边写进同一张表，检索才可能跨源命中——这是官方导出做不到的那部分。</p>
+        <div class="logo-groups" aria-label="网页 AI / 本机 Agent">
+          <div class="logo-group">
+            <span class="logo-label">网页 AI</span>
+            <div class="logo-wall">
+  <span class="item"><img src="assets/platforms/chatgpt.png" alt="" width="20" height="20" loading="lazy">ChatGPT</span>
+  <span class="item"><img src="assets/platforms/claude.png" alt="" width="20" height="20" loading="lazy">Claude</span>
+  <span class="item"><img src="assets/platforms/gemini.png" alt="" width="20" height="20" loading="lazy">Gemini</span>
+  <span class="item"><img src="assets/platforms/deepseek.png" alt="" width="20" height="20" loading="lazy">DeepSeek</span>
+  <span class="item"><img src="assets/platforms/doubao.png" alt="" width="20" height="20" loading="lazy">豆包</span>
+  <span class="item"><img src="assets/platforms/yuanbao.png" alt="" width="20" height="20" loading="lazy">元宝</span>
+  <span class="item"><img src="assets/platforms/kimi.png" alt="" width="20" height="20" loading="lazy">Kimi</span>
+  <span class="item"><img src="assets/platforms/qianwen.png" alt="" width="20" height="20" loading="lazy">千问</span>
+  <span class="item"><img src="assets/platforms/grok.png" alt="" width="20" height="20" loading="lazy">Grok</span>
+            </div>
+          </div>
+          <div class="logo-group">
+            <span class="logo-label">本机 Agent</span>
+            <div class="logo-wall">
+  <span class="item">WorkBuddy</span>
+  <span class="item">Cursor</span>
+  <span class="item"><img src="assets/platforms/codex.png" alt="" width="20" height="20" loading="lazy">Codex</span>
+  <span class="item"><img src="assets/platforms/claude-code.png" alt="" width="20" height="20" loading="lazy">Claude Code</span>
+  <span class="item"><img src="assets/platforms/antigravity.png" alt="" width="20" height="20" loading="lazy">Antigravity</span>
+  <span class="item"><img src="assets/platforms/grok-bot.png" alt="" width="20" height="20" loading="lazy">Grok Bot</span>
+            </div>
+          </div>
         </div>
-        <div class="source-row" style="margin-top:8px" aria-label="网页来源">
-          <span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>DeepSeek</span><span>元宝</span><span>豆包</span><span>Kimi</span><span>千问</span><span>Grok</span>
+        <p class="logo-note">WorkBuddy 与 Cursor 按本机目录归档，没有标志图：<code>~/.workbuddy/projects</code>、<code>~/.cursor/projects</code>。</p>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="shell">
+        <p class="kicker">是什么</p>
+        <h2>logone 是什么</h2>
+        <div class="define">
+          <p>logone 是一个本机优先的 AI 对话资料库：把网页 AI（ChatGPT、Claude、Gemini、DeepSeek 等）和本机 Agent（WorkBuddy、Cursor、Codex、Claude Code 等）的会话，收进你自己电脑上的一个 SQLite 文件，提供全文检索、按项目归档和 Markdown 导出。它不是聊天客户端，不需要云端账号。</p>
+          <p>它存在的原因是对话散得太开。同一次技术决策，提问可能发生在网页里，实现发生在 Cursor 里，复盘发生在终端里的 Agent 里。三个月后要找回当时那段推理，你得挨个翻：官方的「导出数据」是一个静态压缩包，不能跨平台搜；各家的会话文件格式不同，路径也不写在文档里。</p>
+          <p>logone 把这些放平：一张 <code>conversations</code> 表、一个 <code>search</code> 虚拟表、一个只在回环地址上监听的阅读界面。要判断自己是否该用它，看下面这条更直接——如果你只用一个 AI、也从不回看历史，那不需要它；需要多人共享同一批对话的也不合适，这里没有账号体系，也没有协作权限。</p>
         </div>
+        <dl class="metrics">
+          <div class="metric">
+            <dt>数据位置</dt>
+            <dd>~/.kb-archive/&lt;uuid&gt;/library.sqlite<small>单文件，可直接拷贝备份</small></dd>
+          </div>
+          <div class="metric">
+            <dt>访问地址</dt>
+            <dd>127.0.0.1:47821<small>只绑回环，不暴露局域网</small></dd>
+          </div>
+          <div class="metric">
+            <dt>检索</dt>
+            <dd>SQLite FTS5 trigram<small>中文不用额外分词器</small></dd>
+          </div>
+          <div class="metric">
+            <dt>许可 / 平台</dt>
+            <dd>MIT · 免费<small>macOS 桌面壳，Node.js 24+</small></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <p class="kicker">功能</p>
+        <h2>采集、检索、加工。</h2>
+        <p class="section-lead">三件事，一个闭环。没有一件需要把数据交给别人的服务器。</p>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>日志、扩展、目录，三条路进一个库</h3>
+            <p>本机 Agent 的会话大多是 jsonl 或 transcript，logone 只读扫描目录，不改原文件。网页 AI 用 MV3 扩展在页面里读取，交给本机服务配对后入库。重复导入按内容去重，同一个会话不会长出两份。</p>
+            <ul class="feature-list">
+              <li>在数据管道里选根目录，内部结构自动识别</li>
+              <li>增量同步：只处理新增或变化的文件</li>
+              <li>原始文件路径与快照都保留，可回查当时交付的原文</li>
+            </ul>
+          </div>
+          <div class="panel" aria-hidden="true">
+            <div class="panel-head"><span>数据管道</span><span>立即同步</span></div>
+            <div class="pipe-row"><span class="pipe-fmt">jsonl</span><b>WorkBuddy</b><em>projects/*/*.jsonl</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">jsonl</span><b>Codex</b><em>sessions/*/rollout-*.jsonl</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">jsonl</span><b>Claude Code</b><em>projects/*/*.jsonl</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">ext</span><b>ChatGPT</b><em>扩展已配对</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">ext</span><b>DeepSeek</b><em>9 个网页会话</em></div>
+            <div class="pipe-out"><span>library.sqlite</span><span>125 会话 · 3,347 条消息</span></div>
+          </div>
+        </article>
+
+        <article class="feature flip">
+          <div class="feature-copy">
+            <h3>一个搜索框，跨平台跨来源</h3>
+            <p>标题、正文、代码块都进同一个索引。trigram 分词对中文友好，输三个字以上的片段就能命中，不需要先分词再猜关键词。⌘K 打开搜索，也可以走命令行拿 JSON 给脚本用。</p>
+            <ul class="feature-list">
+              <li>命中片段带上下文与来源标识</li>
+              <li>按来源、项目、日期过滤，结果是可导出的集合</li>
+              <li>索引代价是真实的：trigram 体积约正文十倍量级</li>
+            </ul>
+          </div>
+          <div class="panel" aria-hidden="true">
+            <div class="panel-head"><span>检索</span><span>⌘K</span></div>
+            <div class="search-box"><span>trigram</span><kbd>↵</kbd></div>
+            <div class="hit">
+              <b>SQLite WAL 与 FTS5 <mark>trigram</mark> 混合召回架构设计</b>
+              <span>…用 <mark>trigram</mark> 作为底层索引，中文抽连续 2–<mark>3</mark>gram…<em>Codex</em></span>
+            </div>
+            <div class="hit">
+              <b>长对话向量检索的局部窗口合并</b>
+              <span>…<mark>trigram</mark> 索引在十万级会话下的 p95 延迟…<em>WorkBuddy</em></span>
+            </div>
+            <div class="hit">
+              <b>archive search 的 JSON 输出结构</b>
+              <span>…搜索参数与 <mark>trigram</mark> 命中片段一起返回…<em>Claude Code</em></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>会话可以变成文件、笔记和 MCP 端点</h3>
+            <p>单条会话导出 Markdown，提问、回答、代码块的结构都保留。命令行负责批量与脚本，MCP 让 Claude、ChatGPT 这类客户端直接检索你的历史，端点按客户端独立，可以在数据管道里单独关掉。</p>
+            <ul class="feature-list">
+              <li><code>archive</code> 支持 sync / search / export-obsidian / stats / compact</li>
+              <li>MCP 端点形如 <code>/mcp/codex</code>，目前只读</li>
+              <li>Obsidian 侧由 kb-etl 接管，不在本仓重复实现</li>
+            </ul>
+          </div>
+          <div class="term" aria-hidden="true">
+            <div class="term-bar"><span>~/.kb-archive</span><span>zsh</span></div>
+            <pre><code><b>$</b> npm run archive -- search "trigram" --json
+{"query":"trigram","hits":[
+  {"id":"f5ts-recall","source":"codex",
+   "title":"SQLite WAL 与 FTS5 trigram 混合召回"}]}
+
+<b>$</b> npm run archive -- export-obsidian f5ts-recall \
+    --vault ~/Documents/Obsidian
+staged 1 conversation → 会话/2026-12-03/f5ts-recall.md
+
+<b>$</b> curl -s http://127.0.0.1:47821/mcp/codex
+{"tools":["recall","list_sources","read_conversation"]}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="matrix">
+      <div class="shell">
+        <p class="kicker">支持矩阵</p>
+        <h2>每个来源怎么进库</h2>
+        <p class="section-lead tight">采集方式不同，落库结果相同：一条会话、若干条消息、原始路径与时间。</p>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th>来源</th><th>采集方式</th><th>需要扩展</th><th>归档粒度</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>WorkBuddy</td><td class="soft">扫描 <code>~/.workbuddy/projects/*/*.jsonl</code></td><td class="no">否</td><td class="soft">按项目 + 会话</td></tr>
+              <tr><td>Cursor</td><td class="soft">扫描 <code>agent-transcripts</code> 下的 transcript</td><td class="no">否</td><td class="soft">按项目 + 会话</td></tr>
+              <tr><td>Codex</td><td class="soft">扫描 <code>sessions/</code> <code>archived_sessions/</code> 的 rollout</td><td class="no">否</td><td class="soft">按 cwd</td></tr>
+              <tr><td>Claude Code</td><td class="soft">扫描 <code>~/.claude/projects</code> 的 jsonl</td><td class="no">否</td><td class="soft">按项目 + 会话</td></tr>
+              <tr><td>Antigravity / Grok Bot</td><td class="soft">扫描本地 brain 日志与 transcript blob</td><td class="no">否</td><td class="soft">按会话</td></tr>
+              <tr><td>ChatGPT / Claude / Gemini</td><td class="soft">扩展在对话页读取，提交给本机服务</td><td class="yes">是</td><td class="soft">按会话</td></tr>
+              <tr><td>DeepSeek / 豆包 / 元宝 / Kimi / 千问 / Grok</td><td class="soft">同上，国内站点单独适配</td><td class="yes">是</td><td class="soft">按会话</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">新增来源按 <code>docs/ADAPTER-CONTRACT.md</code> 写一个 adapter，不用改存储层。</p>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="shell">
+        <p class="kicker">对比</p>
+        <h2>官方导出 vs 本机归档</h2>
+        <p class="section-lead tight">官方导出解决「备份一次」，logone 解决「一直能查」。两者不冲突，很多人是先用官方导出保底，再用 logone 日常检索。</p>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th>维度</th><th>官方导出</th><th>本机归档</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>产物</td><td class="soft">zip 里的 HTML / JSON，单次全量</td><td class="soft">SQLite 库 + 按需导出 Markdown</td></tr>
+              <tr><td>跨来源</td><td class="no">各平台各一份，格式不通用</td><td class="yes">同一张表，来源只是字段</td></tr>
+              <tr><td>检索</td><td class="soft">文件内 Ctrl+F，逐文件翻</td><td class="yes">FTS5 全文，跨来源一次命中</td></tr>
+              <tr><td>增量</td><td class="no">每次重新导出全量</td><td class="yes">只处理新增或变化的文件</td></tr>
+              <tr><td>本机 Agent 日志</td><td class="no">不含</td><td class="yes">Cursor / Codex / Claude Code 等</td></tr>
+              <tr><td>二次加工</td><td class="no">自己写脚本解析</td><td class="yes">CLI + MCP，JSON 输出</td></tr>
+              <tr><td>离线可用</td><td class="yes">是</td><td class="yes">是</td></tr>
+              <tr><td>需要账号</td><td class="soft">导出时要登录</td><td class="no">不需要</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">反差也要说清楚：logone 不做云端同步，换机要自己搬目录；也不做多端实时协作。这两件事官方产品做得更好。</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="shell">
+        <p class="kicker">问答</p>
+        <h2>常见问题</h2>
+        <p class="section-lead tight">答案第一句就是结论，不绕。</p>
+        <div class="faq">
+          <details open>
+            <summary>logone 是什么？</summary>
+            <p>logone 是一个本机优先的 AI 对话资料库。它把网页 AI 和本机 Agent 的会话收进你自己电脑上的一个 SQLite 文件，提供全文检索、按项目归档和 Markdown 导出。它不是聊天客户端，也没有云端账号。</p>
+          </details>
+          <details>
+            <summary>需要注册账号或联网吗？</summary>
+            <p>不需要。logone 装在本机，只监听 127.0.0.1，启动和使用都不需要登录，全程不联网也能检索和导出已有会话。只有采集网页对话时才需要浏览器能打开对应站点。</p>
+          </details>
+          <details>
+            <summary>支持哪些 AI 来源？</summary>
+            <p>目前支持 15 个来源。本机 Agent 包括 WorkBuddy、Cursor、Codex、Claude Code、Grok Bot 和 Antigravity；网页 AI 包括 ChatGPT、Claude、Gemini、DeepSeek、元宝、豆包、Kimi、千问和 Grok。</p>
+          </details>
+          <details>
+            <summary>数据存在哪里？</summary>
+            <p>存在 ~/.kb-archive/&lt;uuid&gt;/library.sqlite。这个路径下还有 attachments 目录，用来存图片等附件。整个目录可以直接拷贝备份，换机器时带走即可。</p>
+          </details>
+          <details>
+            <summary>会不会上传我的对话？</summary>
+            <p>不会。服务只绑定回环地址 127.0.0.1:47821，没有云端接口，也没有遥测上报。网页对话由浏览器扩展在本机页面里读取，再提交给本机服务，不经过任何第三方服务器。</p>
+          </details>
+          <details>
+            <summary>网页 AI 的对话怎么进库？</summary>
+            <p>用浏览器扩展在本机采集。扩展是 MV3 结构，从磁盘以开发者模式加载；在对话页保存后，回工作台的数据管道同步。扩展不能单独使用，它只是采集端。</p>
+          </details>
+          <details>
+            <summary>能全文检索中文吗？</summary>
+            <p>能。索引用的是 SQLite FTS5 的 trigram 分词，中文不需要额外分词器。代价是索引体积偏大，大约是正文的十倍量级，会话量很大时可以用 archive compact 整理。</p>
+          </details>
+          <details>
+            <summary>能用命令行或 MCP 访问吗？</summary>
+            <p>能。archive 命令行支持同步、搜索、导出、备份、统计和压缩，搜索可以用 --json 输出给脚本；MCP 端点按客户端独立，形如 http://127.0.0.1:47821/mcp/codex，在数据管道里单独开关，目前只读。</p>
+          </details>
+          <details>
+            <summary>收费吗？开源吗？</summary>
+            <p>免费，MIT 许可，源码在 GitHub。没有订阅、没有用量限制，也没有需要付费才解锁的功能。</p>
+          </details>
+          <details>
+            <summary>需要什么系统？Windows 和 Linux 能用吗？</summary>
+            <p>目前只提供 macOS 桌面壳。服务端代码本身是 Node.js，理论上可以在其他系统运行，但没有官方打包和测试。运行需要 Node.js 24 或更新版本。</p>
+          </details>
+        </div>
+        <p class="table-note">没答到的去 <a href="support.html">技术支持</a>，或直接在 <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> 提问。</p>
       </div>
     </section>
 
     <section class="section" id="guides">
       <div class="shell">
-        <h2 id="guides-title">指南</h2>
-        <p class="section-lead">数据只在本机。详见 <a href="privacy.html">隐私政策</a>。</p>
+        <p class="kicker">指南</p>
+        <h2>按场景走一遍</h2>
+        <p class="section-lead tight">每篇只解决一件事，带真实路径与命令。</p>
         <div class="guide-grid">
           <article class="install-card">
-            <h3><a href="guides/deepseek-backup.html">DeepSeek 本机备份</a></h3>
-            <p>打开对话页，用扩展保存，再同步到工作台。</p>
+            <span class="tag">备份</span>
+            <h3><a href="guides/deepseek-backup.html">DeepSeek 聊天记录本机备份</a></h3>
+            <p>在对话页用扩展保存，回工作台同步，确认文件真的落在本机。</p>
           </article>
           <article class="install-card">
-            <h3><a href="guides/chatgpt-export-local.html">ChatGPT 本机导出</a></h3>
-            <p>和别的网页 AI、本机日志放进同一个库。</p>
+            <span class="tag">导出</span>
+            <h3><a href="guides/chatgpt-export-local.html">ChatGPT 对话导出到本机</a></h3>
+            <p>不走官方整包导出，把单条会话保存成可检索、可导出的记录。</p>
           </article>
         </div>
+        <p class="table-note">Cursor、Claude Code、WorkBuddy 与全文检索的指南在写。数据只在本机，详见 <a href="privacy.html">隐私政策</a>。</p>
       </div>
     </section>
 
     <section class="section" id="start">
       <div class="shell">
-        <h2 id="install-title">本机启动</h2>
-        <p class="section-lead">不走应用商店。克隆仓库后在本机运行。可选的 DMG 在 <a href="download.html">下载页</a>，扩展用开发者模式加载。</p>
-        <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+        <p class="kicker">开始</p>
+        <h2>在本机跑起来</h2>
+        <p class="section-lead tight">不经过应用商店。克隆仓库后自己启动，服务只听 <code>127.0.0.1</code>。习惯安装包的走<a href="download.html">下载页</a>（未签名，首次打开需手动放行）。</p>
+        <div class="install-band">
+          <ol class="install-steps">
+            <li>装 Node.js 24 或更新版本，确认 <code>node -v</code> 通过。</li>
+            <li>克隆仓库并安装依赖，启动服务或桌面窗口。</li>
+            <li>打开 <code>127.0.0.1:47821</code>，在数据管道里添加来源目录。</li>
+            <li>网页 AI 另需构建扩展，在 <code>chrome://extensions</code> 以开发者模式加载 <code>dist/logone-extension</code>。</li>
+            <li>长期用就装常驻服务并做一次备份，库是单文件，没有备份等于没有退路。</li>
+          </ol>
+          <div class="term">
+            <div class="term-bar">
+              <span>bash</span>
+              <button class="copy-btn" type="button" data-copy-target="install-code" data-copied="已复制">复制</button>
+            </div>
+            <pre id="install-code"><code>git clone https://github.com/Jobo16/logone.git
 cd logone
 npm install
 npm start
-# 或 npm run desktop
+# 桌面窗口：npm run desktop
 
 npm run build:extension
-# chrome://extensions 加载 dist/logone-extension</code></pre>
-        <p class="section-lead">仓库 <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">github.com/Jobo16/logone</a> · 步骤说明 <a href="support.html">技术支持</a></p>
+# chrome://extensions 加载 dist/logone-extension
+
+npm run service:install     # 长期用：登录自启 + 崩溃拉起
+npm run archive -- backup   # 库是单文件，先存一份快照</code></pre>
+          </div>
+        </div>
+        <div class="cta-band">
+          <div>
+            <h2>先跑起来，再决定要不要长期用。</h2>
+            <p>免费、MIT、无账号。你的对话始终在你自己磁盘上。</p>
+          </div>
+          <div class="hero-actions" style="margin:0">
+            <a class="btn btn-primary btn-lg" href="download.html">下载 DMG（需手动放行）</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="footer">
     <div class="footer-inner">
-      <span>logone · 本机 AI 会话</span>
-      <div class="footer-links">
-        <a href="privacy.html">隐私</a>
-        <a href="support.html">支持</a>
-        <a href="download.html">下载</a>
-        <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
-        <a href="en/" lang="en">English</a>
+      <div class="footer-brand">
+        <a class="brand" href="./"><span class="mark">1</span> logone</a>
+        <p>本机优先的 AI 对话资料库。数据落在你自己的磁盘上，检索不经过任何服务器。</p>
       </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <div class="footer-links">
+          <a href="download.html">下载</a>
+          <a href="#start">从源码启动</a>
+          <a href="#sources">支持的来源</a>
+          <a href="privacy.html">隐私政策</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>文档</h4>
+        <div class="footer-links">
+          <a href="guides/deepseek-backup.html">DeepSeek 备份</a>
+          <a href="guides/chatgpt-export-local.html">ChatGPT 导出</a>
+          <a href="support.html">技术支持</a>
+          <a href="en/" lang="en">English</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>项目</h4>
+        <div class="footer-links">
+          <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Jobo16/logone/releases" rel="noopener noreferrer">发版记录</a>
+          <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">问题反馈</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 logone · MIT</span>
+      <span>v0.5.0 · 更新于 2026-12-13</span>
     </div>
   </footer>
   <script src="assets/site.js"></script>

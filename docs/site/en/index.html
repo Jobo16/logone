@@ -3,18 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local AI conversation library · logone</title>
-  <meta name="description" content="logone keeps DeepSeek, ChatGPT, Cursor, and WorkBuddy chats in a local SQLite library. Run it on your machine. No account.">
+  <title>Local-first AI chat archive for macOS · logone</title>
+  <meta name="description" content="logone keeps ChatGPT, DeepSeek, Claude and your local agent logs (WorkBuddy, Cursor, Claude Code) in one SQLite file on your Mac. Full-text search at 127.0.0.1:47821, export to Markdown. No account.">
   <link rel="canonical" href="https://logone.win/en/">
   <link rel="alternate" hreflang="en" href="https://logone.win/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/">
   <link rel="alternate" hreflang="x-default" href="https://logone.win/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../assets/site.css">
-  <meta property="og:title" content="Local AI conversation library | logone">
-  <meta property="og:description" content="One local library for AI chats. 127.0.0.1, no account.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://logone.win/en/">
+  <meta property="og:site_name" content="logone">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Local-first AI chat archive | logone">
+  <meta property="og:description" content="Fifteen sources, one local SQLite library. 127.0.0.1, no account.">
+  <meta property="og:image" content="https://logone.win/assets/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"logone","operatingSystem":"macOS","url":"https://logone.win/en/"}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://logone.win/en/#website",
+        "name": "logone",
+        "url": "https://logone.win/en/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://logone.win/#org",
+        "name": "logone",
+        "url": "https://logone.win/",
+        "logo": "https://logone.win/assets/icon.png",
+        "sameAs": ["https://github.com/Jobo16/logone"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "logone",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS",
+        "description": "Local-first AI conversation archive: web chats and local agent logs in one SQLite file, with full-text search and Markdown export.",
+        "url": "https://logone.win/en/",
+        "softwareVersion": "0.5.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://logone.win/en/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is logone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "logone is a local-first archive for AI conversations. It collects chats from web assistants and local coding agents into a single SQLite file on your Mac, with full-text search, project grouping, and Markdown export. It is not a chat client, and there is no cloud account." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account or an internet connection?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. logone runs on your machine, listens on 127.0.0.1 only, and needs no sign-in. Search and export work fully offline. You only need a browser open to the site when you capture a web conversation." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sources are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Fifteen today. Local agents are WorkBuddy, Cursor, Codex, Claude Code, Grok Bot, and Antigravity. Web assistants are ChatGPT, Claude, Gemini, DeepSeek, Yuanbao, Doubao, Kimi, Qwen, and Grok." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my data stored?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In ~/.kb-archive/<uuid>/library.sqlite, with an attachments folder next to it for images and other files. Copy that folder to back up or to move to another machine." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my conversations uploaded anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The server binds to 127.0.0.1:47821 only, with no cloud endpoints and no telemetry. Web conversations are read inside your own page by the browser extension and posted to the local server, never to a third party." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do web conversations get into the library?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Through the browser extension, loaded from disk in developer mode. Save a thread on the page, then sync from Data Pipeline in the workbench. The extension cannot be used on its own; it is only a capture client." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does full-text search work for Chinese?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The index uses SQLite FTS5 with the trigram tokenizer, so Chinese needs no extra word segmentation. The trade-off is size: the index runs about ten times the text it covers, and archive compact condenses it after large imports." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it from the command line or an MCP client?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The archive CLI handles sync, search, export, backup, stats, and compaction, and search can emit JSON for scripts. MCP endpoints are per client, shaped like http://127.0.0.1:47821/mcp/codex, and can be switched off individually in Data Pipeline. They are read-only today." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free and open source?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Free, MIT licensed, source on GitHub. No subscription, no usage caps, no paid tier hiding features." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "macOS, with a desktop shell. The server is plain Node.js and should run elsewhere, but only macOS is packaged and tested. Node.js 24 or newer is required." }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -22,69 +114,460 @@
     <div class="shell topbar-inner">
       <a class="brand" href="./"><span class="mark">1</span> logone</a>
       <nav class="navlinks" aria-label="Primary">
-        <a href="#start">Run locally</a>
+        <a href="#sources">Sources</a>
+        <a href="#features">Features</a>
         <a href="#guides">Guides</a>
+        <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
         <a href="../" lang="zh-Hans">简体中文</a>
       </nav>
       <div class="nav-actions">
+        <a class="star-chip" href="https://github.com/Jobo16/logone" rel="noopener noreferrer" hidden>★ <span data-gh-stars>—</span></a>
         <button id="site-theme-toggle" type="button" class="theme-btn" aria-label="Switch theme"><span class="theme-label">System</span></button>
-        <a class="nav-cta" href="#start">Run locally</a>
+        <a class="nav-cta" href="download.html">Download</a>
       </div>
     </div>
   </header>
+
   <main>
     <section class="hero">
       <div class="shell">
-        <h1>Your AI chats,<br>one local library.</h1>
-        <p class="hero-lead">logone is a library, not a chat app. Web threads and local agent logs land in one SQLite file. Read and search them at <code>127.0.0.1:47821</code>. No account, nothing uploaded.</p>
+        <p class="eyebrow">
+          <span>macOS</span><span class="sep"></span>
+          <span>Free · MIT</span><span class="sep"></span>
+          <span>Nothing leaves the machine</span>
+        </p>
+        <h1>Every AI chat,<br><span class="dim">one local library.</span></h1>
+        <p class="hero-lead">logone is a <strong>local-first archive for AI conversations</strong>. ChatGPT, DeepSeek, Claude and your WorkBuddy, Cursor, Claude Code sessions land in one SQLite file, searchable and exportable at <code>127.0.0.1:47821</code>. No account, nothing uploaded.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#start">Run it locally</a>
-          <a class="btn btn-secondary" href="download.html">Installer</a>
+          <a class="btn btn-primary btn-lg" href="#start">Run it locally</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/Jobo16/logone" rel="noopener noreferrer">View source</a>
+          <a class="btn btn-ghost" href="download.html">Download DMG (needs manual approval)</a>
         </div>
-        <div class="steps">
-          <article class="card"><span class="step-no">01</span><h2>Start</h2><p>Node.js 24+. <code>npm start</code> or <code>npm run desktop</code>. The server listens only on localhost.</p></article>
-          <article class="card"><span class="step-no">02</span><h2>Collect</h2><p>Turn on Cursor, WorkBuddy, and other folders in Data Pipeline. Load the extension locally for web chats.</p></article>
-          <article class="card"><span class="step-no">03</span><h2>Read</h2><p>Shelf, list, and reader. Search with ⌘K or the <code>archive</code> CLI.</p></article>
+        <div class="hero-meta">
+          <span><i></i>15 sources</span>
+          <span><i></i>One SQLite file</span>
+          <span><i></i>Node.js 24+</span>
+          <span><i></i>v0.5.0</span>
         </div>
+
+        <figure class="window" aria-label="logone workbench interface">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-url">127.0.0.1:47821</span>
+            <span class="window-tools">⌘K</span>
+          </div>
+          <div class="window-body">
+            <aside class="rail" aria-hidden="true">
+              <div class="rail-brand"><span class="mark">1</span> logone</div>
+              <div class="rail-item active">Shelf</div>
+              <div class="rail-item">Data pipeline <em>15</em></div>
+              <div class="rail-item">Recall sandbox</div>
+              <div class="rail-item">Stats</div>
+              <div class="rail-label">Projects</div>
+              <div class="rail-item sub">projects/personal/kb-archive <em>13</em></div>
+              <div class="rail-item sub">projects/others/ieltsbuddy <em>11</em></div>
+              <div class="rail-item sub">projects/xintong <em>2</em></div>
+              <div class="rail-label">Sources</div>
+              <div class="rail-item sub">WorkBuddy <em>88</em></div>
+              <div class="rail-item sub">Codex <em>32</em></div>
+            </aside>
+            <div class="list" aria-hidden="true">
+              <div class="list-search">Search titles, text or code…</div>
+              <div class="list-chips"><span>All sources</span><span>Codex</span><span>Claude Code</span></div>
+              <div class="row active">
+                <b>SQLite WAL and FTS5 trigram hybrid recall design</b>
+                <span>Codex · 4 records · Dec 3</span>
+              </div>
+              <div class="row">
+                <b>Loopback binding and Origin checks on 127.0.0.1</b>
+                <span>WorkBuddy · 6 records · Dec 2</span>
+              </div>
+              <div class="row">
+                <b>Merging long DeepSeek threads into windows</b>
+                <span>DeepSeek · 3 records · Nov 28</span>
+              </div>
+              <div class="row">
+                <b>Where Cursor keeps its agent transcripts</b>
+                <span>Cursor · 2 records · Nov 26</span>
+              </div>
+            </div>
+            <div class="reader" aria-hidden="true">
+              <h3>SQLite WAL and FTS5 trigram hybrid recall design</h3>
+              <p class="reader-meta">Codex · ~/.codex/sessions/2026/12/03/rollout-f5ts-recall.jsonl</p>
+              <div class="turn q">
+                <span class="turn-tag">Question</span>
+                <p>How should I store and recall 100k historical conversations fully offline, with mixed Chinese and English keyword search?</p>
+              </div>
+              <div class="turn a">
+                <span class="turn-tag">Answer</span>
+                <p>Use SQLite WAL plus an FTS5 trigram index as the base, then layer per-conversation chunked recall on top.</p>
+                <pre><code>CREATE VIRTUAL TABLE search USING fts5(
+  title, text, content='conversations',
+  content_rowid='id', tokenize='trigram'
+);</code></pre>
+              </div>
+              <div class="reader-actions"><span>Export Markdown</span><span>Copy source</span><span>View snapshot</span></div>
+            </div>
+          </div>
+        </figure>
+        <p class="window-caption">The workbench: shelf grouped by project on the left, conversations in the middle, source text, code blocks and “Export Markdown” on the right.</p>
       </div>
     </section>
+
+    <section class="section" id="sources">
+      <div class="shell">
+        <p class="kicker">Sources</p>
+        <h2>Fifteen sources, one library.</h2>
+        <p class="section-lead">Local agent logs are scanned read-only. Web conversations are captured in-page by the browser extension. Both write into the same table, which is the only way a single query can cross them — the part a per-vendor export cannot do.</p>
+        <div class="logo-groups" aria-label="Web assistants / Local agents">
+          <div class="logo-group">
+            <span class="logo-label">Web assistants</span>
+            <div class="logo-wall">
+  <span class="item"><img src="../assets/platforms/chatgpt.png" alt="" width="22" height="22" loading="lazy">ChatGPT</span>
+  <span class="item"><img src="../assets/platforms/claude.png" alt="" width="22" height="22" loading="lazy">Claude</span>
+  <span class="item"><img src="../assets/platforms/gemini.png" alt="" width="22" height="22" loading="lazy">Gemini</span>
+  <span class="item"><img src="../assets/platforms/deepseek.png" alt="" width="22" height="22" loading="lazy">DeepSeek</span>
+  <span class="item"><img src="../assets/platforms/doubao.png" alt="" width="22" height="22" loading="lazy">Doubao</span>
+  <span class="item"><img src="../assets/platforms/yuanbao.png" alt="" width="22" height="22" loading="lazy">Yuanbao</span>
+  <span class="item"><img src="../assets/platforms/kimi.png" alt="" width="22" height="22" loading="lazy">Kimi</span>
+  <span class="item"><img src="../assets/platforms/qianwen.png" alt="" width="22" height="22" loading="lazy">Qwen</span>
+  <span class="item"><img src="../assets/platforms/grok.png" alt="" width="22" height="22" loading="lazy">Grok</span>
+            </div>
+          </div>
+          <div class="logo-group">
+            <span class="logo-label">Local agents</span>
+            <div class="logo-wall">
+  <span class="item">WorkBuddy</span>
+  <span class="item">Cursor</span>
+  <span class="item"><img src="../assets/platforms/codex.png" alt="" width="22" height="22" loading="lazy">Codex</span>
+  <span class="item"><img src="../assets/platforms/claude-code.png" alt="" width="22" height="22" loading="lazy">Claude Code</span>
+  <span class="item"><img src="../assets/platforms/antigravity.png" alt="" width="22" height="22" loading="lazy">Antigravity</span>
+  <span class="item"><img src="../assets/platforms/grok-bot.png" alt="" width="22" height="22" loading="lazy">Grok Bot</span>
+            </div>
+          </div>
+        </div>
+        <p class="logo-note">WorkBuddy and Cursor are archived from local folders and have no public mark: <code>~/.workbuddy/projects</code>, <code>~/.cursor/projects</code>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="shell">
+        <p class="kicker">Definition</p>
+        <h2>What is logone?</h2>
+        <div class="define">
+          <p>logone is a local-first archive for AI conversations: it collects chats from web assistants (ChatGPT, Claude, Gemini, DeepSeek and others) and from local coding agents (WorkBuddy, Cursor, Codex, Claude Code and others) into a single SQLite file on your own machine, with full-text search, project grouping and Markdown export. It is not a chat client, and it needs no cloud account.</p>
+          <p>It exists because conversations scatter. The same technical decision can start in a browser, get implemented in Cursor, and be reviewed in a terminal agent. Three months later, finding that reasoning means opening each one in turn: the official export is a static archive you cannot search across tools, and every vendor stores sessions in a different format at an undocumented path.</p>
+          <p>logone flattens that: one <code>conversations</code> table, one <code>search</code> virtual table, one reader bound to loopback. The honest test is simple — if you use a single assistant and never revisit old threads, you do not need it. If you need several people sharing one archive, this is not it either: there are no accounts and no sharing permissions.</p>
+        </div>
+        <dl class="metrics">
+          <div class="metric">
+            <dt>Data location</dt>
+            <dd>~/.kb-archive/&lt;uuid&gt;/library.sqlite<small>One file, copy it to back up</small></dd>
+          </div>
+          <div class="metric">
+            <dt>Endpoint</dt>
+            <dd>127.0.0.1:47821<small>Loopback only, not on your LAN</small></dd>
+          </div>
+          <div class="metric">
+            <dt>Search</dt>
+            <dd>SQLite FTS5 trigram<small>No extra tokenizer for Chinese</small></dd>
+          </div>
+          <div class="metric">
+            <dt>License / platform</dt>
+            <dd>MIT · free<small>macOS shell, Node.js 24+</small></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <p class="kicker">Features</p>
+        <h2>Capture, search, reuse.</h2>
+        <p class="section-lead">Three steps, one loop. None of them sends your data to someone else's server.</p>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Logs, extension, folders — three ways in</h3>
+            <p>Local agent sessions are usually jsonl or transcripts. logone scans those folders read-only and never rewrites the originals. Web chats come from the MV3 extension, which reads the page and hands the thread to the local server. Re-imports dedupe by content, so a thread never appears twice.</p>
+            <ul class="feature-list">
+              <li>Pick a root folder in Data Pipeline; structure is detected</li>
+              <li>Incremental sync: only new or changed files are parsed</li>
+              <li>Original paths and snapshots stay, so you can audit what was delivered</li>
+            </ul>
+          </div>
+          <div class="panel" aria-hidden="true">
+            <div class="panel-head"><span>Data pipeline</span><span>Sync now</span></div>
+            <div class="pipe-row"><span class="pipe-fmt">jsonl</span><b>WorkBuddy</b><em>projects/*/*.jsonl</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">jsonl</span><b>Codex</b><em>sessions/*/rollout-*.jsonl</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">jsonl</span><b>Claude Code</b><em>projects/*/*.jsonl</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">ext</span><b>ChatGPT</b><em>extension paired</em></div>
+            <div class="pipe-row"><span class="pipe-fmt">ext</span><b>DeepSeek</b><em>9 web threads</em></div>
+            <div class="pipe-out"><span>library.sqlite</span><span>125 conversations · 3,347 messages</span></div>
+          </div>
+        </article>
+
+        <article class="feature flip">
+          <div class="feature-copy">
+            <h3>One search box across tools and sources</h3>
+            <p>Titles, message text and code all go into the same index. The trigram tokenizer handles Chinese without a segmentation step — three characters are enough to hit. Open it with ⌘K, or call the CLI and take JSON.</p>
+            <ul class="feature-list">
+              <li>Hits come with surrounding context and a source label</li>
+              <li>Filter by source, project or date; export the result set</li>
+              <li>The index cost is real: trigram runs around ten times the text</li>
+            </ul>
+          </div>
+          <div class="panel" aria-hidden="true">
+            <div class="panel-head"><span>Search</span><span>⌘K</span></div>
+            <div class="search-box"><span>trigram</span><kbd>↵</kbd></div>
+            <div class="hit">
+              <b>SQLite WAL and FTS5 <mark>trigram</mark> hybrid recall design</b>
+              <span>…using <mark>trigram</mark> as the base index, with 2–3 gram overlap for Chinese…<em>Codex</em></span>
+            </div>
+            <div class="hit">
+              <b>Window merging for long-thread recall</b>
+              <span>…<mark>trigram</mark> p95 latency at 100k conversations…<em>WorkBuddy</em></span>
+            </div>
+            <div class="hit">
+              <b>archive search JSON output shape</b>
+              <span>…query params and <mark>trigram</mark> snippets returned together…<em>Claude Code</em></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Conversations become files, notes and MCP endpoints</h3>
+            <p>Export a single thread to Markdown with questions, answers and code blocks intact. The CLI covers batches and scripts. MCP lets Claude or ChatGPT query your history directly, with one endpoint per client that you can disable in Data Pipeline.</p>
+            <ul class="feature-list">
+              <li><code>archive</code> exposes sync / search / export-obsidian / backup / stats / compact</li>
+              <li>MCP endpoints look like <code>/mcp/codex</code> and are read-only today</li>
+              <li>Obsidian staging is handled by kb-etl, not duplicated here</li>
+            </ul>
+          </div>
+          <div class="term" aria-hidden="true">
+            <div class="term-bar"><span>~/.kb-archive</span><span>zsh</span></div>
+            <pre><code><b>$</b> npm run archive -- search "trigram" --json
+{"query":"trigram","hits":[
+  {"id":"f5ts-recall","source":"codex",
+   "title":"SQLite WAL and FTS5 trigram recall"}]}
+
+<b>$</b> npm run archive -- export-obsidian f5ts-recall \
+    --vault ~/Documents/Obsidian
+staged 1 conversation → conversations/2026-12-03/f5ts-recall.md
+
+<b>$</b> curl -s http://127.0.0.1:47821/mcp/codex
+{"tools":["recall","list_sources","read_conversation"]}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="matrix">
+      <div class="shell">
+        <p class="kicker">Support matrix</p>
+        <h2>How each source gets in</h2>
+        <p class="section-lead tight">Different capture paths, identical result: one conversation, its messages, its origin path and timestamps.</p>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th>Source</th><th>Capture</th><th>Extension</th><th>Grouping</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>WorkBuddy</td><td class="soft">scans <code>~/.workbuddy/projects/*/*.jsonl</code></td><td class="no">no</td><td class="soft">project + thread</td></tr>
+              <tr><td>Cursor</td><td class="soft">scans transcripts under <code>agent-transcripts</code></td><td class="no">no</td><td class="soft">project + thread</td></tr>
+              <tr><td>Codex</td><td class="soft">scans rollouts in <code>sessions/</code> and <code>archived_sessions/</code></td><td class="no">no</td><td class="soft">cwd</td></tr>
+              <tr><td>Claude Code</td><td class="soft">scans jsonl under <code>~/.claude/projects</code></td><td class="no">no</td><td class="soft">project + thread</td></tr>
+              <tr><td>Antigravity / Grok Bot</td><td class="soft">scans local brain logs and transcript blobs</td><td class="no">no</td><td class="soft">thread</td></tr>
+              <tr><td>ChatGPT / Claude / Gemini</td><td class="soft">extension reads the page, posts to the local server</td><td class="yes">yes</td><td class="soft">thread</td></tr>
+              <tr><td>DeepSeek / Doubao / Yuanbao / Kimi / Qwen / Grok</td><td class="soft">same path, per-site adapters</td><td class="yes">yes</td><td class="soft">thread</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">New sources follow <code>docs/ADAPTER-CONTRACT.md</code>: one adapter, no storage changes.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="shell">
+        <p class="kicker">Compare</p>
+        <h2>Official export vs a local archive</h2>
+        <p class="section-lead tight">Official export is a one-time backup. logone is a library you keep querying. They are not exclusive — plenty of people keep the export as a fallback and use logone day to day.</p>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th>Dimension</th><th>Official export</th><th>Local archive</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Output</td><td class="soft">zip of HTML / JSON, full dump every time</td><td class="soft">SQLite library, Markdown on demand</td></tr>
+              <tr><td>Across tools</td><td class="no">one archive per vendor, formats differ</td><td class="yes">one table, source is a column</td></tr>
+              <tr><td>Search</td><td class="soft">Ctrl+F per file</td><td class="yes">FTS5 across everything</td></tr>
+              <tr><td>Incremental</td><td class="no">re-export the whole history</td><td class="yes">only new or changed files</td></tr>
+              <tr><td>Local agent logs</td><td class="no">not included</td><td class="yes">Cursor / Codex / Claude Code and more</td></tr>
+              <tr><td>Automation</td><td class="no">write your own parser</td><td class="yes">CLI + MCP, JSON output</td></tr>
+              <tr><td>Works offline</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+              <tr><td>Needs an account</td><td class="soft">sign-in to export</td><td class="no">no</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">The honest limits: logone has no cloud sync, so moving machines means moving the folder, and there is no real-time multi-device sharing. Vendor products do those better.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="shell">
+        <p class="kicker">FAQ</p>
+        <h2>Frequent questions</h2>
+        <p class="section-lead tight">First sentence is the answer, no build-up.</p>
+        <div class="faq">
+          <details open>
+            <summary>What is logone?</summary>
+            <p>logone is a local-first archive for AI conversations. It collects chats from web assistants and local coding agents into a single SQLite file on your Mac, with full-text search, project grouping, and Markdown export. It is not a chat client, and there is no cloud account.</p>
+          </details>
+          <details>
+            <summary>Do I need an account or an internet connection?</summary>
+            <p>No. logone runs on your machine, listens on 127.0.0.1 only, and needs no sign-in. Search and export work fully offline. You only need a browser open to the site when you capture a web conversation.</p>
+          </details>
+          <details>
+            <summary>Which sources are supported?</summary>
+            <p>Fifteen today. Local agents are WorkBuddy, Cursor, Codex, Claude Code, Grok Bot, and Antigravity. Web assistants are ChatGPT, Claude, Gemini, DeepSeek, Yuanbao, Doubao, Kimi, Qwen, and Grok.</p>
+          </details>
+          <details>
+            <summary>Where is my data stored?</summary>
+            <p>In ~/.kb-archive/&lt;uuid&gt;/library.sqlite, with an attachments folder next to it for images and other files. Copy that folder to back up or to move to another machine.</p>
+          </details>
+          <details>
+            <summary>Are my conversations uploaded anywhere?</summary>
+            <p>No. The server binds to 127.0.0.1:47821 only, with no cloud endpoints and no telemetry. Web conversations are read inside your own page by the browser extension and posted to the local server, never to a third party.</p>
+          </details>
+          <details>
+            <summary>How do web conversations get into the library?</summary>
+            <p>Through the browser extension, loaded from disk in developer mode. Save a thread on the page, then sync from Data Pipeline in the workbench. The extension cannot be used on its own; it is only a capture client.</p>
+          </details>
+          <details>
+            <summary>Does full-text search work for Chinese?</summary>
+            <p>Yes. The index uses SQLite FTS5 with the trigram tokenizer, so Chinese needs no extra word segmentation. The trade-off is size: the index runs about ten times the text it covers, and archive compact condenses it after large imports.</p>
+          </details>
+          <details>
+            <summary>Can I use it from the command line or an MCP client?</summary>
+            <p>Yes. The archive CLI handles sync, search, export, backup, stats, and compaction, and search can emit JSON for scripts. MCP endpoints are per client, shaped like http://127.0.0.1:47821/mcp/codex, and can be switched off individually in Data Pipeline. They are read-only today.</p>
+          </details>
+          <details>
+            <summary>Is it free and open source?</summary>
+            <p>Yes. Free, MIT licensed, source on GitHub. No subscription, no usage caps, no paid tier hiding features.</p>
+          </details>
+          <details>
+            <summary>Which platforms are supported?</summary>
+            <p>macOS, with a desktop shell. The server is plain Node.js and should run elsewhere, but only macOS is packaged and tested. Node.js 24 or newer is required.</p>
+          </details>
+        </div>
+        <p class="table-note">Something missing? Check <a href="support.html">support</a>, or open an issue on <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub</a>.</p>
+      </div>
+    </section>
+
     <section class="section" id="guides">
       <div class="shell">
-        <h2 id="guides-title">Guides</h2>
+        <p class="kicker">Guides</p>
+        <h2>Walk through a real case</h2>
+        <p class="section-lead tight">One task per page, with the actual paths and commands.</p>
         <div class="guide-grid">
           <article class="install-card">
-            <h3><a href="guides/deepseek-backup.html">Back up DeepSeek locally</a></h3>
-            <p>Save the open thread, then sync it into the workbench.</p>
+            <span class="tag">Backup</span>
+            <h3><a href="guides/deepseek-backup.html">Back up DeepSeek chats locally</a></h3>
+            <p>Save the open thread with the extension, sync it in the workbench, confirm the file is on disk.</p>
           </article>
           <article class="install-card">
-            <h3><a href="guides/chatgpt-export-local.html">Export ChatGPT locally</a></h3>
-            <p>Keep it in the same library as other web and local logs.</p>
+            <span class="tag">Export</span>
+            <h3><a href="guides/chatgpt-export-local.html">Export ChatGPT conversations locally</a></h3>
+            <p>Skip the whole-account dump; keep one thread as a searchable, exportable record.</p>
           </article>
         </div>
+        <p class="table-note">Guides for Cursor, Claude Code, WorkBuddy and full-text search are in progress. Data stays local — see <a href="privacy.html">privacy</a>.</p>
       </div>
     </section>
+
     <section class="section" id="start">
       <div class="shell">
-        <h2>Run locally</h2>
-        <p class="section-lead">No app store. Clone the repo and start it. An optional DMG is on the <a href="download.html">download page</a>. Load the extension from disk.</p>
-        <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+        <p class="kicker">Start</p>
+        <h2>Run it locally</h2>
+        <p class="section-lead tight">No app store. Clone the repo and start it; the server only listens on <code>127.0.0.1</code>. Prefer an installer? Use the <a href="download.html">download page</a> — unsigned, so the first launch needs manual approval.</p>
+        <div class="install-band">
+          <ol class="install-steps">
+            <li>Install Node.js 24 or newer and check <code>node -v</code>.</li>
+            <li>Clone the repo, install dependencies, start the server or the desktop shell.</li>
+            <li>Open <code>127.0.0.1:47821</code> and add source folders in Data Pipeline.</li>
+            <li>For web chats, build the extension and load <code>dist/logone-extension</code> at <code>chrome://extensions</code> in developer mode.</li>
+            <li>If you plan to keep it, install the background service and take one backup. The library is a single file.</li>
+          </ol>
+          <div class="term">
+            <div class="term-bar">
+              <span>bash</span>
+              <button class="copy-btn" type="button" data-copy-target="install-code" data-copied="Copied">Copy</button>
+            </div>
+            <pre id="install-code"><code>git clone https://github.com/Jobo16/logone.git
 cd logone
 npm install
-npm start</code></pre>
-        <p class="section-lead"><a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">github.com/Jobo16/logone</a> · <a href="support.html">Support</a></p>
+npm start
+# desktop shell: npm run desktop
+
+npm run build:extension
+# load dist/logone-extension at chrome://extensions
+
+npm run service:install     # long term: start at login, restart on crash
+npm run archive -- backup   # the library is one file; snapshot it</code></pre>
+          </div>
+        </div>
+        <div class="cta-band">
+          <div>
+            <h2>Run it first, decide about keeping it later.</h2>
+            <p>Free, MIT, no account. Your conversations stay on your disk.</p>
+          </div>
+          <div class="hero-actions" style="margin:0">
+            <a class="btn btn-primary btn-lg" href="download.html">Download DMG (needs manual approval)</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer>
+
+  <footer class="footer">
     <div class="footer-inner">
-      <span>logone · local AI chats</span>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
-        <a href="download.html">Download</a>
-        <a href="../" lang="zh-Hans">简体中文</a>
+      <div class="footer-brand">
+        <a class="brand" href="./"><span class="mark">1</span> logone</a>
+        <p>A local-first archive for AI conversations. The data sits on your disk; search never leaves the machine.</p>
       </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <div class="footer-links">
+          <a href="download.html">Download</a>
+          <a href="#start">Run from source</a>
+          <a href="#sources">Supported sources</a>
+          <a href="privacy.html">Privacy</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Docs</h4>
+        <div class="footer-links">
+          <a href="guides/deepseek-backup.html">DeepSeek backup</a>
+          <a href="guides/chatgpt-export-local.html">ChatGPT export</a>
+          <a href="support.html">Support</a>
+          <a href="../" lang="zh-Hans">简体中文</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <div class="footer-links">
+          <a href="https://github.com/Jobo16/logone" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Jobo16/logone/releases" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">Issues</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 logone · MIT</span>
+      <span>v0.5.0 · updated 2026-12-13</span>
     </div>
   </footer>
   <script src="../assets/site.js"></script>

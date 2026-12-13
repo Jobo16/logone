@@ -53,10 +53,19 @@ npm start
       <p>浏览器访问 <a href="http://127.0.0.1:47821"><code>http://127.0.0.1:47821</code></a>，或在桌面应用内打开资料库。本机 Agent 日志（Cursor、Codex 等）可在「数据管道」授权目录后同步，详见 <a href="support.html">技术支持</a>。</p>
     </section>
 
+    <section class="download-step-card" aria-labelledby="step-service">
+      <span class="download-badge">长期用</span>
+      <h2 id="step-service">让它常驻，并存一份快照</h2>
+      <p>跑源码时没有系统登录项，用 LaunchAgent 补上：登录后自动起服务，崩溃会被拉起。库是单文件，<code>cp</code> 在 WAL 模式下可能拷到半个事务，用 <code>backup</code> 出一致性快照。</p>
+      <pre class="install-cmd"><code>npm run build:ui            # service 直接跑 node，不经过 npm start
+npm run service:install
+npm run archive -- backup</code></pre>
+    </section>
+
     <h2>可选：已打好的 Mac 安装包</h2>
-    <p>不想从源码构建时，可以用现成的 DMG。校验见 <a href="/releases/latest.json"><code>releases/latest.json</code></a>。这不是应用商店。若系统拦截，右键「打开」。</p>
+    <p>DMG 没有 Developer ID 签名，也没有公证，下载后首次打开会被 Gatekeeper 拦下。<strong>macOS 15 起「右键 → 打开」这条绕过已被移除</strong>，只能去「系统设置 → 隐私与安全性 → 仍要打开」，或先执行 <code>xattr -dr com.apple.quarantine /Applications/logone.app</code>。嫌麻烦就用上面的源码启动。校验见 <a href="/releases/latest.json"><code>releases/latest.json</code></a>。</p>
     <div class="download-actions">
-      <a id="download-dmg-primary" class="btn btn-primary" href="https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg">下载 Mac 版 v0.5.0</a>
+      <a id="download-dmg-primary" class="btn btn-secondary" href="https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg">下载 Mac 版 v0.5.0</a>
       <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">GitHub 备用</a>
       <a id="download-changelog" class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/tag/v0.5.0" rel="noopener noreferrer">更新说明</a>
     </div>

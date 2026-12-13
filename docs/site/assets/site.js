@@ -45,6 +45,36 @@
     });
   }
 
+  // Copy-to-clipboard for install / command blocks
+  for (const btn of document.querySelectorAll('[data-copy-target]')) {
+    const target = document.getElementById(btn.dataset.copyTarget);
+    if (!target) continue;
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(target.textContent || '');
+        btn.textContent = btn.dataset.copied || 'Copied';
+        setTimeout(() => { btn.textContent = label; }, 1600);
+      } catch {}
+    });
+  }
+
+  // Real star count, only shown when GitHub answers (never invent a number)
+  const starChip = document.querySelector('.star-chip');
+  const starCount = starChip && starChip.querySelector('[data-gh-stars]');
+  if (starChip && starCount) {
+    fetch('https://api.github.com/repos/Jobo16/logone', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data.stargazers_count !== 'number') return;
+        // A "0 stars" badge is worse than none: stay hidden until it means something.
+        if (data.stargazers_count < 20) return;
+        starCount.textContent = data.stargazers_count.toLocaleString();
+        starChip.hidden = false;
+      })
+      .catch(() => {});
+  }
+
   // Interactive Workbench Screenshot Switcher
   const tabs = [...document.querySelectorAll('.showcase-tab')];
   const img = document.getElementById('showcase-img');
