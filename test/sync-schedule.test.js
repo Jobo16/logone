@@ -32,7 +32,8 @@ test('duplicate snapshots merge once, preserve fragments and intentional repeats
 test('scheduler rearms after completion, applies changes immediately, cancels disabled runs and persists validation',async()=>{
  let settings={},clock=1000,id=0,calls=0,finish;const timers=new Map();const store={getSetting:(k,d)=>settings[k]??d,setSetting:(k,v)=>{settings[k]=v;}};
  settings.sources=[{enabled:true}];const scheduler=new SyncScheduler(store,{sync:()=>{calls++;return new Promise(r=>finish=r);}},{now:()=>clock,setTimer:(fn,ms)=>{const key=++id;timers.set(key,{fn,ms});return key;},clearTimer:key=>timers.delete(key)});
- assert.equal(scheduler.status().intervalMinutes,5);assert.equal([...timers.values()][0].ms,300000);
+ assert.equal(scheduler.status().intervalMinutes,5);assert.equal(scheduler.status().enabled,false);assert.equal(timers.size,0);
+ scheduler.configure({enabled:true,intervalMinutes:5});assert.equal([...timers.values()][0].ms,300000);
  scheduler.configure({enabled:true,intervalMinutes:1});assert.equal(timers.size,1);const pending=[...timers.values()][0].fn();assert.equal(calls,1);assert.equal(scheduler.status().nextRun,null);
  scheduler.configure({enabled:false,intervalMinutes:10});finish();await pending;assert.equal(scheduler.status().nextRun,null);assert.equal(settings.syncSchedule.enabled,false);
  for(const input of [{enabled:true,intervalMinutes:0},{enabled:true,intervalMinutes:1.5},{enabled:true,intervalMinutes:1441},{enabled:'yes',intervalMinutes:5},{enabled:true,intervalMinutes:5,extra:true}])assert.throws(()=>scheduler.configure(input));

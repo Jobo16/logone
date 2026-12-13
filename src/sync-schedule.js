@@ -1,4 +1,5 @@
-export const DEFAULT_SCHEDULE={enabled:true,intervalMinutes:5};
+/** Off by default: scanning the user's disk on a timer is opt-in, not a surprise. */
+export const DEFAULT_SCHEDULE={enabled:false,intervalMinutes:5};
 export function scheduleConfig(store){return {...DEFAULT_SCHEDULE,...store.getSetting('syncSchedule',{})};}
 export function validateSchedule(input){if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['enabled','intervalMinutes'].includes(k))||typeof input.enabled!=='boolean'||!Number.isInteger(input.intervalMinutes)||input.intervalMinutes<1||input.intervalMinutes>1440)throw new Error('同步间隔须为 1–1440 的整数分钟，并指定定时开关');return {enabled:input.enabled,intervalMinutes:input.intervalMinutes};}
 export class SyncScheduler{
