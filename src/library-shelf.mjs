@@ -1,6 +1,8 @@
+import {homedir} from 'node:os';
 import {LOCAL_SOURCES} from './adapters.js';
 
 const BROWSER_PREFIX = 'browser-';
+const trimSlash = (p) => p.replace(/\\/g, '/').replace(/\/+$/, '');
 
 export function isBrowserChannel(source) {
   return typeof source === 'string' && source.startsWith(BROWSER_PREFIX);
@@ -28,12 +30,23 @@ function codexMonthKey(file) {
 /**
  * `/Users/<user>/projects/x` → `cwd:projects/x`. Real slashes, not a dash slug:
  * directory names contain hyphens, so slugging would turn `kb-archive` into `kb/archive`.
+ *
+ * Windows logs record `C:\Users\<user>\projects\x`. The `/Users|/home` heuristic
+ * alone would keep the whole absolute path as a shelf name, so strip the drive
+ * first and prefer trimming the real home directory.
  */
-function cwdShelfKey(cwd) {
+function cwdShelfKey(cwd, home = homedir()) {
   if (!cwd || typeof cwd !== 'string') return '';
-  const parts = cwd.replace(/\\/g, '/').replace(/\/+$/, '').split('/').filter(Boolean);
-  const home = parts.length >= 2 && ['Users', 'home'].includes(parts[0]);
-  const relative = home ? parts.slice(2) : parts;
+  const path = trimSlash(cwd);
+  if (!path) return '';
+  const homePath = trimSlash(home);
+  if (homePath && path.toLowerCase() !== homePath.toLowerCase() && path.toLowerCase().startsWith(homePath.toLowerCase() + '/')) {
+    return `cwd:${path.slice(homePath.length + 1)}`;
+  }
+  const parts = path.split('/').filter(Boolean);
+  const segments = /^[A-Za-z]:$/.test(parts[0] || '') ? parts.slice(1) : parts;
+  const underHome = segments.length >= 2 && ['Users', 'home'].includes(segments[0]);
+  const relative = underHome ? segments.slice(2) : segments;
   return relative.length ? `cwd:${relative.join('/')}` : '';
 }
 

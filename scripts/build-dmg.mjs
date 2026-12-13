@@ -3,6 +3,10 @@ import {resolve,join} from 'node:path';
 import {prepareMacApp,run,PRODUCT_NAME} from './mac-bundle.mjs';
 
 const root=resolve(import.meta.dirname,'..');
+if (process.platform !== 'darwin') {
+  console.error('这个脚本只在 macOS 上运行：它需要 Electron.app、codesign 与 hdiutil。');
+  process.exit(1);
+}
 run('npm',['run','build:ui']);
 const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
 const stage=join(root,'dist','mac-'+process.arch);

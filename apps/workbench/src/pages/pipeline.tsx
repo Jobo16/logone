@@ -351,7 +351,9 @@ function SourceList({
                 event.preventDefault()
                 if (draft.pending) return
                 const directory = draft.path.trim()
-                if (!directory.startsWith('/')) { toast('请输入绝对目录路径'); return }
+                // Accept POSIX roots and Windows drive/UNC paths: the workbench is
+                // served on both. The server re-validates with the real platform.
+                if (!/^(?:[A-Za-z]:[\\/]|\\\\[^\\]|\/)/.test(directory)) { toast('请输入绝对目录路径'); return }
                 void (async () => {
                   try {
                     await patchSource(item.id, { path: directory })

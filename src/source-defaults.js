@@ -1,33 +1,47 @@
-import {join} from 'node:path';
-import {homedir} from 'node:os';
+import {existsSync} from 'node:fs';
+import {defaultSourcePath, isForeignPath} from './platform.mjs';
 
-export function defaultSources() {
-  return [
-    {id: 'workbuddy', path: join(homedir(), '.workbuddy'), enabled: true},
-    {id: 'cursor', path: join(homedir(), '.cursor'), enabled: true},
-    {id: 'codex', path: join(homedir(), '.codex'), enabled: false},
-    {id: 'claude-code', path: join(homedir(), '.claude/projects'), enabled: false},
-    {id: 'grok-bot', path: join(homedir(), 'Library/Application Support/Grok Bot'), enabled: false},
-    {id: 'antigravity', path: join(homedir(), '.gemini/antigravity'), enabled: false},
-  ];
+/** Slots shown in settings, in display order. Only the first two scan by default. */
+const SOURCE_ORDER = ['workbuddy', 'cursor', 'codex', 'claude-code', 'grok-bot', 'antigravity'];
+const ENABLED_BY_DEFAULT = new Set(['workbuddy', 'cursor']);
+
+/**
+ * @param {{platform?: string, home?: string, env?: Record<string, string|undefined>, exists?: (path: string) => boolean}} [ctx]
+ * @returns {{id: string, path: string, enabled: boolean}[]}
+ */
+export function defaultSources(ctx = {}) {
+  return SOURCE_ORDER.map((id) => ({
+    id,
+    path: defaultSourcePath(id, ctx),
+    enabled: ENABLED_BY_DEFAULT.has(id),
+  }));
 }
 
-export function ensureDefaultSources(store) {
-  const defaults = defaultSources().map(({id, path, enabled}) => ({id, path, enabled: Boolean(enabled)}));
+/**
+ * @param {{getSetting: Function, setSetting: Function}} store
+ * @param {{platform?: string, home?: string, env?: Record<string, string|undefined>, exists?: (path: string) => boolean}} [ctx]
+ */
+export function ensureDefaultSources(store, ctx = {}) {
+  const exists = ctx.exists || existsSync;
+  const defaults = defaultSources(ctx);
   const current = store.getSetting('sources', []);
   if (!current.length) {
     store.setSetting('sources', defaults);
     return;
   }
-  const known = new Set(current.map((s) => s.id));
-  const merged = [...current];
-  let changed = false;
-  for (const d of defaults) {
-    if (!known.has(d.id)) {
-      // Upgrades: register new source slots without auto-scanning user disks.
-      merged.push({id: d.id, path: d.path, enabled: false});
-      changed = true;
-    }
+  // A library carried over from another OS still stores paths like
+  // `~/Library/Application Support/Grok Bot`. Re-point only those: a path the
+  // user chose here but which is offline (unmounted disk) is left alone.
+  const merged = current.map((source) => {
+    if (!source?.path || exists(source.path) || !isForeignPath(source.path, ctx)) return source;
+    const next = defaults.find((candidate) => candidate.id === source.id);
+    if (!next?.path || next.path === source.path || !exists(next.path)) return source;
+    return {...source, path: next.path, previousPath: source.path};
+  });
+  const known = new Set(merged.map((source) => source.id));
+  for (const fallback of defaults) {
+    // Upgrades: register new source slots without auto-scanning user disks.
+    if (!known.has(fallback.id)) merged.push({id: fallback.id, path: fallback.path, enabled: false});
   }
-  if (changed) store.setSetting('sources', merged);
+  if (JSON.stringify(merged) !== JSON.stringify(current)) store.setSetting('sources', merged);
 }

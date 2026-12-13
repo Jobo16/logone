@@ -65,7 +65,7 @@ function installApplicationMenu(){
       submenu:[
         {role:'about',label:'关于 logone'},
         {type:'separator'},
-        {label:'设置…',accelerator:'Command+,',click:()=>{openRoute('#settings');}},
+        {label:'设置…',accelerator:'CommandOrControl+,',click:()=>{openRoute('#settings');}},
         {type:'separator'},
         {role:'services',label:'服务'},
         {type:'separator'},
@@ -91,11 +91,11 @@ function installApplicationMenu(){
     {
       label:'视图',
       submenu:[
-        {label:'工作台',accelerator:'Command+1',click:()=>{openRoute('#workspace');}},
-        {label:'记忆召回',accelerator:'Command+2',click:()=>{openRoute('#recall');}},
-        {label:'数据管道',accelerator:'Command+3',click:()=>{openRoute('#pipeline');}},
-        {label:'统计',accelerator:'Command+4',click:()=>{openRoute('#stats');}},
-        {label:'设置',accelerator:'Command+5',click:()=>{openRoute('#settings');}},
+        {label:'工作台',accelerator:'CommandOrControl+1',click:()=>{openRoute('#workspace');}},
+        {label:'记忆召回',accelerator:'CommandOrControl+2',click:()=>{openRoute('#recall');}},
+        {label:'数据管道',accelerator:'CommandOrControl+3',click:()=>{openRoute('#pipeline');}},
+        {label:'统计',accelerator:'CommandOrControl+4',click:()=>{openRoute('#stats');}},
+        {label:'设置',accelerator:'CommandOrControl+5',click:()=>{openRoute('#settings');}},
         {type:'separator'},
         {role:'resetZoom',label:'实际大小'},
         {role:'zoomIn',label:'放大'},
@@ -152,7 +152,12 @@ async function showWindow(){
   const appIcon=path.join(__dirname,'../public/assets/app-icon.png');
   const workAreaWidth=screen?.getPrimaryDisplay?.()?.workAreaSize?.width||1440;
   const minWidth=Math.max(320,Math.min(360,Math.floor(workAreaWidth/4)));
-  const win=new BrowserWindow({icon:appIcon,width:1320,height:900,minWidth,minHeight:420,title:'logone',titleBarStyle:'hiddenInset',trafficLightPosition:{x:14,y:18},backgroundColor:'#ffffff',webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}});
+  // `hiddenInset` + traffic lights are macOS-only: on Windows they would remove
+  // the native frame and leave no way to close or minimise the window.
+  const macChrome=process.platform==='darwin'
+    ?{titleBarStyle:'hiddenInset',trafficLightPosition:{x:14,y:18}}
+    :{};
+  const win=new BrowserWindow({icon:appIcon,width:1320,height:900,minWidth,minHeight:420,title:'logone',backgroundColor:'#ffffff',...macChrome,webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}});
   mainWin=win;
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   win.webContents.on('will-navigate',(event,url)=>{if(!backend||!url.startsWith(backend.url+'/'))event.preventDefault();});

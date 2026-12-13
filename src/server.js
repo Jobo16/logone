@@ -18,7 +18,9 @@ import {Service,localDay} from './service.js';
 import {SyncScheduler} from './sync-schedule.js';
 import {APP_DISPLAY_NAME,DEFAULT_PORT,ENV_DATA_DIR} from './constants.js';
 import {defaultSources,ensureDefaultSources} from './source-defaults.js';
+import {isAbsoluteUserPath} from './platform.mjs';
 const base=dirname(fileURLToPath(import.meta.url));
+const standalone=Boolean(process.argv[1])&&resolve(process.argv[1])===fileURLToPath(import.meta.url);
 const uiRoot=resolve(base,'../public/ui');
 const assetRoot=resolve(base,'../public/assets');
 // Radix/shadcn set style attributes and inject a small <style> for popovers.
@@ -218,7 +220,7 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
               const picked=await desktopActions.pickSourceDirectory({defaultPath:current.path||def.path,title:`选择 ${id} 来源目录`});
               if(!picked||picked.canceled)return json(res,200,{canceled:true});
               const pickedPath=typeof picked.path==='string'?picked.path.trim():'';
-              if(!pickedPath.startsWith('/')||pickedPath.includes('\0'))throw new Error('选择的目录路径无效');
+              if(!isAbsoluteUserPath(pickedPath))throw new Error('选择的目录路径无效');
               const bookmark=typeof picked.bookmark==='string'&&picked.bookmark?picked.bookmark:undefined;
               if(bookmark)await desktopActions.activateSourceBookmark?.(bookmark,id);
               const next={...current,id,path:pickedPath};
@@ -230,7 +232,7 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
               return json(res,200,{canceled:false,source:{...publicNext,authorized:Boolean(next.bookmark)}});
             }
             if(!input||typeof input!=='object'||Array.isArray(input)||!Object.keys(input).length||Object.keys(input).some(k=>!['path','enabled','bookmark'].includes(k)))throw new Error('来源配置无效');
-            if(input.path!==undefined&&(typeof input.path!=='string'||!input.path.startsWith('/')||input.path.includes('\0')))throw new Error('请输入绝对目录路径');
+            if(input.path!==undefined&&(typeof input.path!=='string'||!isAbsoluteUserPath(input.path)))throw new Error('请输入绝对目录路径');
             if(input.enabled!==undefined&&typeof input.enabled!=='boolean')throw new Error('开关值无效');
             if(input.bookmark!==undefined&&input.bookmark!==null&&typeof input.bookmark!=='string')throw new Error('目录授权凭据无效');
             const configs=store.getSetting('sources',[]),previous=configs.find(s=>s.id===id)||{...def,enabled:false};
@@ -245,12 +247,16 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
             return json(res,200,{ok:true,source:{...publicNext,authorized:Boolean(next.bookmark)}});
           }
           if(path==='/api/sources'){
-            if(!Array.isArray(input)||input.length>LOCAL_SOURCES.length||input.some(s=>!LOCAL_SOURCES.includes(s.id)||typeof s.path!=='string'||!s.path.startsWith('/')||typeof s.enabled!=='boolean')||new Set(input.map(s=>s.id)).size!==input.length)throw new Error('来源设置无效');
+            if(!Array.isArray(input)||input.length>LOCAL_SOURCES.length||input.some(s=>!LOCAL_SOURCES.includes(s.id)||typeof s.path!=='string'||!isAbsoluteUserPath(s.path)||typeof s.enabled!=='boolean')||new Set(input.map(s=>s.id)).size!==input.length)throw new Error('来源设置无效');
             if(service.syncState.running)throw new Error('同步进行中，请完成后再修改来源');
             store.setSetting('sources',input);return json(res,200,{ok:true});
           }
           if(path==='/api/sync'){void service.sync();return json(res,202,{ok:true});}
           if(path==='/api/recall'){const r=await service.invoke(input);delivery=r.deliveryId;res.once('finish',()=>store.finish(delivery,'committed'));return json(res,200,r);}
+          // Windows has no SIGTERM, so a supervisor cannot stop the server by
+          // signal. Standalone only: tests and the desktop shell manage their
+          // own lifecycle and must not be able to kill themselves over HTTP.
+          if(path==='/api/shutdown'&&standalone){res.once('finish',()=>{void close().then(()=>process.exit(0),()=>process.exit(1));});return json(res,200,{ok:true});}
 
         }return json(res,404,{error:'接口不存在'});
       }
@@ -261,9 +267,14 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
   });
   await new Promise((ok,bad)=>{server.once('error',bad);server.listen(port,'127.0.0.1',ok);});
   scheduler=new SyncScheduler(store,service);
-  return {server,store,service,url:`http://127.0.0.1:${server.address().port}`,close:async()=>{scheduler.close();await new Promise(r=>server.close(r));await service.syncTask;store.close();}};
+  let closed=null;
+  const close=async()=>{
+    closed ||= (async()=>{scheduler?.close();await new Promise(r=>server.close(r));await service.syncTask;store.close();})();
+    return closed;
+  };
+  return {server,store,service,url:`http://127.0.0.1:${server.address().port}`,close};
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+if(standalone){
   const app=await start();console.log(`${APP_DISPLAY_NAME} → ${app.url}\narchive CLI: npm run archive -- help`);
   for(const sig of ['SIGINT','SIGTERM'])process.once(sig,()=>{void app.close().then(()=>process.exit(0));});
 }
