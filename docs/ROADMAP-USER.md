@@ -1,15 +1,15 @@
 # 降低使用门槛 — 产品路线图
 
-目标：普通用户**不用终端、不用开发者模式、尽量不依赖 GitHub**，完成「资料库 + 网页 AI 归档」闭环。
+目标：在自己的电脑上启动资料库。不提交 Chrome / Edge 商店，也不上 Mac App Store。
 
-## 用户理想路径（目标态）
+## 用法
 
-1. 从 [logone.win/download.html](https://logone.win/download.html) **下载 Mac 版**（**主源**：`logone.win/releases`，国内可访问）
-2. 在 **Chrome / Edge 商店** 安装 logone 扩展（一键安装）
-3. 打开 ChatGPT / DeepSeek 等 → 保存对话 → 扩展里 **一键连接并同步**
-4. 可选：在桌面「数据管道」授权 `~/.cursor` 等本机 Agent 目录
+1. Node.js 24+：`npm install` 后 `npm start` 或 `npm run desktop`（`http://127.0.0.1:47821`）
+2. 网页 AI：`npm run build:extension`，在 `chrome://extensions` 加载 `dist/logone-extension`，再「一键连接并同步」
+3. 可选：数据管道里授权 `~/.cursor` 等本机目录
+4. 可选：不想从源码构建时，用下载页上的 DMG（不是商店）
 
-扩展**不能**单独替代桌面/本地服务；下载页与商店文案均明确「两步安装」。
+扩展不能单独代替本机服务。
 
 ## 分发与更新源
 
@@ -27,24 +27,19 @@
 |------|------|------|------|
 | **A** | GitHub Release 构建 **DMG** | **已首发** | [v0.5.0](https://github.com/Jobo16/logone/releases/tag/v0.5.0) |
 | **A1** | **logone.win/releases** 域名镜像 + `latest.json` | **已接入** | Release CI / `npm run mirror:releases` |
-| **A** | 下载页 + support「下载优先」 | **已上线** | https://logone.win/download.html |
+| **A** | 下载页改为本机启动说明 | **进行中** | https://logone.win/download.html |
 | **A** | CI、LOCAL、适配器契约 | **已完成** | — |
-| **B** | **Chrome Web Store** 扩展 | 未开始 | 开发者注册约 $5 |
-| **B** | **Edge Add-ons** | 未开始 | 可与 Chrome 并行 |
-| **B** | 下载页填入商店链接 | 未开始 | 审核通过后更新 HTML |
-| **C** | 桌面首次启动向导 | backlog | 链到商店 + 配对图示 |
-| **C** | Developer ID **签名 + 公证** | 未开始 | Apple Developer + Secrets |
-| **C** | 桌面 **自动更新**（读 `latest.json`） | backlog | 校验 sha256 后拉 DMG |
-| **D** | Mac App Store | 后置 | 沙盒与目录授权成本高 |
+| **B** | Chrome / Edge / Mac 商店上架 | **不做** | 本地加载扩展、本机启动即可 |
+| **C** | 桌面自动更新、公证 | 不做为当前目标 | 需要时再单独决定 |
 
 ## 需要产品负责人配合
+
+商店账号和公证不再是路线上的事项。
 
 | 何时 | 事项 |
 |------|------|
 | **发版** | 仓库 Secret **`LOGONE_DEPLOY_KEY`** 与营销站相同，供 Release 同步首尔 `releases/` |
 | **首发镜像** | 若 CI 未跑 mirror，本机执行 `npm run mirror:releases -- v0.5.0` |
-| **阶段 B** | Chrome / Edge 开发者账号；商店链接回填 `download.html` |
-| **阶段 C** | Apple 开发者 + 公证；可选 Seoul 服务器 **Caddy** 片段更新（[deploy/logone.caddy](../deploy/logone.caddy)） |
 
 ## 相关文档
 
@@ -52,5 +47,5 @@
 - 本机开发：[LOCAL.md](./LOCAL.md)
 - 分发总览：[DEPLOY.md](./DEPLOY.md)
 - 发版操作：[RELEASE.md](./RELEASE.md)
-- 扩展商店：[STORE-LISTING.md](./STORE-LISTING.md)
+- 扩展本地加载：仓库 `docs/LOCAL.md`
 - 产品定位与里程碑摘要：[PRODUCT.md](./PRODUCT.md)

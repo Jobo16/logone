@@ -25,31 +25,25 @@
       </div>
     </nav>
 
-    <h1>Download &amp; Install</h1>
-    <p class="doc-meta">Recommended: <strong>install the Mac desktop app first</strong> (local library + <code>127.0.0.1:47821</code>), then <strong>add the browser extension</strong> for web AI capture. The extension alone does not provide the full workbench.</p>
+    <h1>Run locally</h1>
+    <p class="doc-meta">Start logone on your own machine. There is no app-store listing. The extension needs the local server; it does not replace the workbench.</p>
 
     <section class="download-step-card" aria-labelledby="step-mac">
-      <span class="download-badge">Step 1 · Required</span>
-      <h2 id="step-mac">macOS desktop app</h2>
-      <p>Open the DMG, drag logone to Applications, and launch from the menu bar tray (default port <code>47821</code>).</p>
-      <p>Current release: <strong id="download-version">v0.5.0</strong> · Manifest <a href="/releases/latest.json"><code>latest.json</code></a> (SHA-256).</p>
-      <div class="download-actions">
-        <a id="download-dmg-primary" class="btn btn-primary" href="https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg">Download Mac v0.5.0 (logone.win)</a>
-        <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">GitHub mirror</a>
-        <a id="download-changelog" class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>
-      </div>
-      <p><small>Primary hosting on <strong>logone.win</strong> (no GitHub required). Ad-hoc signed DMG — right-click → Open if blocked. GitHub is the overseas fallback.</small></p>
+      <span class="download-badge">Everyday</span>
+      <h2 id="step-mac">Start from source</h2>
+      <p>Node.js 24+. The library listens on <code>127.0.0.1:47821</code>. Version <strong id="download-version">v0.5.0</strong>.</p>
+      <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+cd logone
+npm install
+npm start</code></pre>
     </section>
 
     <section class="download-step-card" aria-labelledby="step-ext">
-      <span class="download-badge">Step 2 · Web AI</span>
-      <h2 id="step-ext">Chrome / Edge extension</h2>
-      <p>Save conversations on supported sites, then click <strong>Connect &amp; Sync</strong> in the extension.</p>
-      <ul>
-        <li><strong>Chrome Web Store</strong>: listing in progress.</li>
-        <li><strong>Microsoft Edge Add-ons</strong>: listing in progress.</li>
-      </ul>
-      <p>Store links will appear here after approval. Developers: <code>npm run build:extension</code> and load <code>dist/logone-extension</code> under Developer Mode.</p>
+      <span class="download-badge">Web AI</span>
+      <h2 id="step-ext">Load the extension from disk</h2>
+      <p>Save a chat, then click Connect &amp; Sync. There is no store listing.</p>
+      <pre class="install-cmd"><code>npm run build:extension</code></pre>
+      <p>Open <code>chrome://extensions</code>, turn on Developer Mode, and load <code>dist/logone-extension</code>.</p>
     </section>
 
     <section class="download-step-card" aria-labelledby="step-next">
@@ -58,11 +52,13 @@
       <p>Visit <a href="http://127.0.0.1:47821"><code>http://127.0.0.1:47821</code></a> or use the desktop window. See <a href="support.html">Support</a> for Data Pipeline folder access.</p>
     </section>
 
-    <h2>From source</h2>
-    <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
-cd logone
-npm install
-npm run desktop</code></pre>
+    <h2>Optional Mac installer</h2>
+    <p>A DMG is available if you do not want to build from source. Checksums are in <a href="/releases/latest.json"><code>latest.json</code></a>. This is not an app store. Right-click → Open if macOS blocks it.</p>
+    <div class="download-actions">
+      <a id="download-dmg-primary" class="btn btn-primary" href="https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg">Download Mac v0.5.0</a>
+      <a class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/latest" rel="noopener noreferrer">GitHub mirror</a>
+      <a id="download-changelog" class="btn btn-secondary" href="https://github.com/Jobo16/logone/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>
+    </div>
   </main>
 
   <footer class="footer">

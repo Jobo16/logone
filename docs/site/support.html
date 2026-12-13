@@ -28,12 +28,12 @@
     <h1>技术支持</h1>
     <p class="doc-meta">logone v0.5.0 · 遇到问题或功能反馈，请在 <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> 提交，请注明系统版本与运行模式（桌面端 / 网页模式 / 扩展）。</p>
 
-    <p class="doc-meta">新用户请先看 <a href="download.html">下载与安装</a>（Mac DMG + 浏览器扩展两步）。</p>
+    <p class="doc-meta">新用户请先看 <a href="download.html">本机启动</a>。</p>
 
     <h2>快速上手</h2>
     <ol>
-      <li><strong>安装桌面版</strong>：从 <a href="download.html">下载页</a> 获取最新 DMG 并打开 logone，确认 <code>http://127.0.0.1:47821</code> 可访问（或保持菜单栏托盘运行）。</li>
-      <li><strong>连接浏览器扩展</strong>：从商店安装 logone 扩展（筹备中），或开发者模式下加载 <code>dist/logone-extension</code>；在 AI 网页保存对话后，于扩展「采集与桌面同步」点击「一键连接 logone 并同步」。</li>
+      <li><strong>启动本机服务</strong>：<code>npm start</code> 或 <code>npm run desktop</code>，确认 <code>http://127.0.0.1:47821</code> 可访问。不想构建时可用 <a href="download.html">下载页</a> 的 DMG。</li>
+      <li><strong>加载浏览器扩展</strong>：<code>npm run build:extension</code>，在 <code>chrome://extensions</code> 开启开发者模式并加载 <code>dist/logone-extension</code>。保存对话后点「一键连接 logone 并同步」。</li>
       <li><strong>授权本机来源（可选）</strong>：「数据管道」中为 Codex、Claude Code、Grok Bot、Antigravity 等选择只读目录并「立即同步」。</li>
       <li><strong>配置 MCP（可选）</strong>：「数据管道 → 本机 MCP 服务端点」复制客户端配置并「测试握手」。</li>
     </ol>
