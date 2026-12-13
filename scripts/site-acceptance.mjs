@@ -244,4 +244,15 @@ for (const page of ['download.html', 'en/download.html']) {
 }
 console.log('ok download page hooks (version + links come from the manifest)');
 
+// 8 · 资源缓存：Cloudflare 把 /assets/* 缓存 24h 且无法从这里清，所以 css/js
+//     必须带 ?v=（部署时替换成提交号）。少了就会「改了看不到，第二天才生效」。
+for (const page of pages) {
+  const html = await readPage(page);
+  for (const asset of ['assets/site.css', 'assets/site.js']) {
+    const ref = new RegExp(`${asset.replace('.', '\\.')}\\?v=[A-Za-z0-9._-]+`);
+    if (!ref.test(html)) throw new Error(`${page}: ${asset} 缺少 ?v= 版本参数`);
+  }
+}
+console.log('ok cache-busted asset URLs');
+
 console.log('\nSite acceptance passed');
