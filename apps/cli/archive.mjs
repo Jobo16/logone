@@ -25,6 +25,8 @@ Commands:
                       [--action review|note] [--target vault/rel.md] [--apply-kb-etl] [--dry-run]
   stats             Conversation and message counts
   compact           Merge FTS segments + VACUUM (run after large re-syncs)
+  backup            VACUUM INTO a snapshot under <data-dir>/backups/ (default)
+                    [--out DIR] write elsewhere
   data-dir          Print library data directory
 
 Env:
@@ -45,6 +47,7 @@ function parseArgs(argv) {
     else if (a === '--target') out.flags.target = argv[++i];
     else if (a === '--apply-kb-etl') out.flags.applyKbEtl = true;
     else if (a === '--dry-run') out.flags.dryRun = true;
+    else if (a === '--out') out.flags.out = argv[++i];
     else if (a.startsWith('--')) throw new Error(`Unknown flag: ${a}`);
     else out.positional.push(a);
   }
@@ -85,6 +88,12 @@ async function main() {
       store.compact();
       const after = statSync(join(store.root, 'library.sqlite')).size;
       console.log(flags.json ? JSON.stringify({before, after}) : `compact · ${(before / 1048576).toFixed(1)}MB → ${(after / 1048576).toFixed(1)}MB`);
+      return 0;
+    }
+    if (cmd === 'backup') {
+      const dir = flags.out ? resolve(flags.out) : join(store.root, 'backups');
+      const result = store.backup({dir});
+      console.log(flags.json ? JSON.stringify(result) : `backup · ${(result.bytes / 1048576).toFixed(1)}MB → ${result.path}`);
       return 0;
     }
     if (cmd === 'stats') {

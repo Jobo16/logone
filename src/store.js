@@ -7,6 +7,7 @@ import {enrichConversationMeta, hallForSource, projectKeyFromPath, projectLabel,
 import {BROWSER_SOURCES} from './browser-bridge.js';
 import {messageKey} from './sync-snapshots.js';
 import {DB_FILE} from './constants.js';
+import {backupDatabase} from './backup.mjs';
 import {existsSync,renameSync} from 'node:fs';
 const SHELF_VERSION=4;
 function openDatabase(root){
@@ -45,6 +46,10 @@ export class Store {
   compact(){
     try{this.db.exec("INSERT INTO search(search) VALUES('optimize')");}catch{/* FTS not built yet */}
     this.db.exec('VACUUM');
+  }
+  /** Consistent snapshot without stopping the server (`VACUUM INTO`, not `cp`). */
+  backup({dir=join(this.root,'backups'),now=new Date()}={}){
+    return backupDatabase(this.db,{dir,now});
   }
   /** Return free pages after a bulk rewrite (shelf backfill, sync) instead of leaving them in the file. */
   reclaimFree(min=32){
