@@ -47,7 +47,9 @@
 └───────────────┘              └─────────────┘
 ```
 
-浏览器访问与 App 内嵌是 **同一前端 + 同一 API**；开发时用 `npm start` 快刷，日常使用 `npm run desktop` 或 DMG。
+浏览器访问与 App 内嵌是 **同一前端 + 同一 API**；开发时用 `npm start` 快刷，日常使用 `npm run desktop`。
+
+长期不关的形态是 **LaunchAgent**（`npm run service:install`）：直接跑 `node src/server.js`，登录自启、崩溃拉起，界面按需打开。跑源码时 Electron 的登录项不可用（`startupSupported = app.isPackaged && !process.mas`），这层必须由 plist 补。
 
 ## 路线图（摘要）
 
@@ -57,7 +59,7 @@
 | **M1** | 大部分完成 | `kb-shell` 书架气质、Folio 阅读区、⌘K、扩展配对 |
 | **M1.5** | 进行中 | 资料架（馆/源/项目）、面包屑、Minimap 提问轨、`export-obsidian`、Cursor 适配 |
 | **M1.5c** | 计划 | Inbox（待策展）、与 kb-etl 台账状态列 |
-| **分发** | 本机为主 | `npm start` / `npm run desktop`；扩展本地加载。不上应用商店。可选 DMG 见 [ROADMAP-USER.md](./ROADMAP-USER.md) |
+| **分发** | 本机为主 | 源码运行（`npm start` / `npm run desktop`）+ LaunchAgent 常驻；扩展本地加载。不上商店、不做签名公证（ADR-015）。DMG 仅手动发给个别人 |
 | **M2** | 计划 | 可选内置 BYOK 助手（仍走 FTS）、标签/智能集、Obsidian 双向链接展示 |
 | **M2.1** | 计划 | 桌面自动更新（`latest.json` + sha256） |
 | **Windows** | 计划 | 核心复用；安装包与路径默认值另做 |

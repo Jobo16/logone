@@ -14,6 +14,9 @@ npm run desktop
 npm run archive -- sync
 npm run archive -- search "query" --json
 npm run archive -- compact        # merge FTS segments + VACUUM after big syncs
+npm run archive -- backup         # VACUUM INTO <data-dir>/backups/ (works while serving)
+npm run service:install           # macOS LaunchAgent: keep `node src/server.js` alive across logins
+npm run service:status            # JSON: installed / loaded / pid / answering
 npm run archive -- export-obsidian <id> --vault ~/Documents/Obsidian
 ```
 

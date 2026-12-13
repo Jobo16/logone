@@ -137,7 +137,9 @@
 
 ---
 
-## ADR-010：新来源默认不自动开启扫描
+## ADR-010b：新来源默认不自动开启扫描
+
+> 编号与 ADR-010（时间与展示）冲突，历史遗留。保持 010b 不改号，避免打断已有引用。
 
 **状态**：已采纳（2026-12-04）  
 
@@ -173,6 +175,35 @@
 3. 存储维护：一次性 `PRAGMA auto_vacuum=INCREMENTAL` + `VACUUM`（`autoVacuumVersion` 标记）；同步结束与构造结束时在 `freelist_count>32` 时 `PRAGMA incremental_vacuum`；新增 `archive compact`（FTS5 `optimize` + `VACUUM`）供大批量导入后手动整理。  
 
 **后果**：真实库 **57MB → 14MB**（`integrity_check ok`，125 会话 / FTS 行数一致），Codex 32 会话收敛为 8 个项目架。`shelfProjectVersion` 现为 4：升版会清空并重建一次 `shelf_project`（秒级）。大批量重同步后建议跑 `npm run archive -- compact`。
+
+---
+
+## ADR-014：定时同步默认关闭，Agent 入口走 CLI skill
+
+**状态**：已采纳（2026-12-13）  
+
+**背景**：`DEFAULT_SCHEDULE` 原本是 `enabled:true, intervalMinutes:5` —— 装完就开始每 5 分钟扫用户磁盘，属于「未经请求的持续 IO」。同时对外只暴露了 MCP 的 `recall` / `list_conversations` 两个工具，Agent 想按项目统计、批量导出、看骨架都做不到。  
+
+**决策**：  
+1. `DEFAULT_SCHEDULE.enabled` 改为 **false**。开关保留（设置 → 定时同步），间隔仍默认 5 分钟；用户显式打开后才排期。手动同步（`archive sync` / 界面「立即同步」）始终可用。  
+2. Agent 侧主路径定为 **`archive` CLI + `skills/logone-archive`**，`--json` 输出视为稳定契约。MCP 保留给不会调 shell 的客户端，不扩工具集。  
+
+**后果**：已有用户若从未保存过调度设置，升级后自动同步停止，需手动开启——这是有意为之。skill 只是说明书，不复制 CLI 逻辑；CLI 参数变更必须同步 `skills/logone-archive/SKILL.md`。  
+
+---
+
+## ADR-015：自用形态定为「LaunchAgent 常驻 + 源码运行」，发行线暂停
+
+**状态**：已采纳（2026-12-13）  
+
+**背景**：产品定位是「小范围 + 自己用」，不做商店、不做签名公证。同时 `src/desktop.cjs` 的开机自启是 `app.isPackaged` 门控 —— 跑源码时恒为 false，等于自用最需要的「开机就在」完全没有。另一侧，库是单文件而没有任何备份手段，`cp` 在 WAL 模式下不可靠。  
+
+**决策**：  
+1. 新增 `scripts/service.mjs`（`npm run service:install|uninstall|restart|status`）：写 `~/Library/LaunchAgents/win.logone.agent.plist` 指向 `node src/server.js`，`KeepAlive.SuccessfulExit=false`（崩溃拉起、正常退出不重启），日志落 `~/Library/Logs/logone/`。宿主 node 由 `resolveNode()` 选第一个 v24+，避免绑定 IDE 自带的旧运行时。安装前校验 `public/ui` 已构建、端口未被手动实例占用。  
+2. 新增 `archive backup`（`src/backup.mjs`，`VACUUM INTO`），默认落 `<data-dir>/backups/`，可 `--out`。  
+3. 发行线暂停：不做 Developer ID 公证、不上 Chrome/Edge 商店、不写安装器。DMG 仅在手工发给个别人时产出，配合 `xattr -dr com.apple.quarantine`。  
+
+**后果**：Homebrew 分发这条替代路线同步作废 —— 5.1 已禁用 `--no-quarantine`，官方 tap 自 2026-09 起清退通不过 Gatekeeper 的 cask。`scripts/build-mas.mjs` 留着无意义（MAS 沙盒跑不了扫盘采集）。  
 
 ---
 

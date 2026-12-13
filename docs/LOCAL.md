@@ -28,7 +28,7 @@ npm run desktop             # 推荐：托盘 + 菜单，默认同端口 47821
 npm start                   # 浏览器打开 http://127.0.0.1:47821
 ```
 
-也可双击 **`Start logone.command`**（无 Electron 依赖时会走 `npm start`）。
+也可双击 **`Start logone.command`**（无 Electron 依赖时会走 `npm start`）。想让它在登录后自己活着，见下方「常驻服务」。
 
 ### 2 · 加载浏览器扩展（开发者模式）
 
@@ -58,7 +58,35 @@ Chrome / Edge → `chrome://extensions` → **开发者模式** → **加载已�
 npm run archive -- sync
 npm run archive -- search "关键词" --json
 npm run archive -- compact   # 大批量导入/重同步后整理 FTS 索引与文件体积
+npm run archive -- backup    # 一致性快照，服务运行中也可执行
 ```
+
+## 常驻服务（LaunchAgent，自用推荐）
+
+跑源码时没有登录项：`src/desktop.cjs` 的 `startupSupported` 是 `app.isPackaged && !process.mas`，未打包时为 false。macOS 上用 LaunchAgent 补这一层，不需要签名的 `.app`。
+
+```bash
+npm run build:ui            # 必须先有 public/ui，否则服务只会返回 503
+npm run service:install     # 写入 ~/Library/LaunchAgents/win.logone.agent.plist 并 bootstrap
+npm run service:status      # JSON：installed / loaded / pid / answering
+npm run service:uninstall   # 停掉并删除 plist，库与日志保留
+```
+
+- 登录后自动启动；`KeepAlive.SuccessfulExit=false`，崩溃拉起、正常退出不重启。
+- node 由 `resolveNode()` 从 `--node` → `LOGONE_NODE` → `process.execPath` → `PATH` 里挑第一个 **v24+**；可用 `npm run service:install -- --node /opt/homebrew/opt/node@24/bin/node` 指定。
+- 端口被手动启动的服务占用时安装会直接报错，避免 KeepAlive 反复抢占。
+- 日志：`~/Library/Logs/logone/server.log` 与 `server.err.log`。
+
+## 备份
+
+库是单文件，`cp` 在 WAL 模式下可能拷到半个事务。用：
+
+```bash
+npm run archive -- backup                    # → <data-dir>/backups/library-YYYYMMDD-HHMMSS.sqlite
+npm run archive -- backup --out ~/Backups    # 或指定目录
+```
+
+底层是 `VACUUM INTO`，服务运行中也可以执行。换机器迁移时拷整个 `~/.kb-archive`（含 `user-id` 与目录 UUID），只拷 sqlite 会丢附件。
 
 ## 日常验收（改代码后）
 

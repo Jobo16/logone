@@ -36,6 +36,9 @@ npm run archive -- search "关键词" --json
 npm run archive -- show 1
 npm run archive -- export 1 -o /tmp/session.md
 npm run archive -- export-obsidian 1 --vault ~/Documents/Obsidian
+npm run archive -- backup            # VACUUM INTO 快照，服务运行中也可执行
+npm run archive -- compact           # 大批量导入后整理 FTS 与文件体积
+npm run service:install              # macOS LaunchAgent：登录自启、崩溃拉起
 npm run test:local        # 本机场景：扩展包 + 同步测试 + UI 冒烟
 npm run test:ui-redesign
 # npm run test:site       # 仅改营销站时需要
@@ -45,8 +48,9 @@ KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
 
 改过后端或 API 时请 **重启** `npm start` / 桌面进程，再硬刷新浏览器（⌘⇧R）。
 
-**下载（用户）**：[logone.win/download](https://logone.win/download.html)（主源 `logone.win/releases`）· [GitHub 备用](https://github.com/Jobo16/logone/releases)  
-本机开发与验收 [docs/LOCAL.md](docs/LOCAL.md)；发版 [docs/RELEASE.md](docs/RELEASE.md)；路线图 [docs/ROADMAP-USER.md](docs/ROADMAP-USER.md)。
+**分发**：本机 + 小范围自用 —— **不做应用商店、不做签名公证**（[ADR-015](docs/DECISIONS.md)）。DMG 是可选产物，未签名，首次打开需手动放行，见 [下载页](https://logone.win/download.html)。
+
+本机开发与验收 [docs/LOCAL.md](docs/LOCAL.md)；Agent 侧入口 [skills/logone-archive](skills/logone-archive/SKILL.md)（`archive` CLI + `--json`）。发版流程留档 [docs/RELEASE.md](docs/RELEASE.md)，发行线暂停。
 
 ## 浏览器扩展
 
@@ -58,7 +62,7 @@ KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
 |------|------|
 | **M0** | WorkBuddy · MemoCat 继承来源 · `archive` CLI · rebranding |
 | **M1 / M1.5** | 资料架 · 阅读区与提问提纲 · Cursor · `export-obsidian` |
-| **现在** | 本机启动（`npm start` / `npm run desktop`）· 扩展本地加载 · 不上商店 |
+| **现在** | 本机启动（`npm start` / `npm run desktop`）· LaunchAgent 常驻 · `archive backup` · 扩展本地加载 · 不上商店 |
 | **之后** | 标签 / 智能集。助手和商店不上当前路线 |
 
 详见 [docs/PRODUCT.md](docs/PRODUCT.md)。
