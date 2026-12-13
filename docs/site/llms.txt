@@ -1,6 +1,6 @@
 # logone
 
-> Local-first AI conversation library for macOS. Archive ChatGPT, DeepSeek, Claude, and local agent logs (WorkBuddy, Cursor) into SQLite. Browser extension syncs only to 127.0.0.1:47821.
+> Local-first AI conversation library for macOS and Windows. Archive ChatGPT, DeepSeek, Claude, and local agent logs (WorkBuddy, Cursor) into SQLite. Browser extension syncs only to 127.0.0.1:47821.
 
 ## Product
 

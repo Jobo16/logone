@@ -3,6 +3,7 @@
 | 文档 | 内容 |
 |------|------|
 | **[LOCAL.md](./LOCAL.md)** | **本机场景优先**：服务、扩展、同步、验收 |
+| [WINDOWS.md](./WINDOWS.md) | Windows 上手、常驻、路径差异、搬库 |
 | [BRAND.md](./BRAND.md) | 品牌名、Logo、色彩、域名 |
 | [PRODUCT.md](./PRODUCT.md) | 产品定位、边界、用户心智、路线图 |
 | [DECISIONS.md](./DECISIONS.md) | 架构与产品决策记录（ADR） |

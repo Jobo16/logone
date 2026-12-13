@@ -207,6 +207,31 @@
 
 ---
 
+## ADR-017：Windows 走「同一份源码 + 浏览器」，平台差异收到一个模块
+
+**状态**：已采纳（2026-12-13）
+
+**背景**：产品此前对外只说 macOS（Electron 壳 + LaunchAgent + `~/Library/Application Support` 硬编码）。要在 Windows 上跑，先要分清哪些是真障碍：
+
+- `node:sqlite` 在 Windows 有官方预编译二进制，不需要 node-gyp / VS Build Tools。**不是障碍。**
+- 服务端是 `127.0.0.1` HTTP + 纯前端工作台，浏览器直接能开。**不是障碍。**
+- MV3 扩展在 Chrome/Edge 加载方式一致。**不是障碍。**
+- 真障碍只有四处：`~/Library/Application Support/Grok Bot`（桌面应用走 AppData）、`launchctl`（Windows 无此物）、`input.path.startsWith('/')` 三处绝对路径校验（拒绝 `C:\…`）、以及 `desktop.cjs` 的 `hiddenInset` / `trafficLightPosition`（Windows 上等于无边框且没有关闭按钮）。
+
+**决策**：
+1. 新增 `src/platform.mjs` 作为唯一平台分支点：`appDataDir` / `localAppDataDir` / `sourcePathCandidates` / `isAbsoluteUserPath` / `isForeignPath` / `rebaseHome`。业务代码不再判断 `process.platform`。拼接用目标平台的 `path.win32.join`，这样 macOS 上也能断言 Windows 路径。
+2. 来源默认目录按平台给候选，取第一个存在的。点目录（`.cursor`、`.codex`、`.claude\projects`）在 Windows 上是同名的 `%USERPROFILE%` 子目录，只有 Grok Bot 换到 `%APPDATA%`。
+3. 常驻：macOS 保持 LaunchAgent；Windows 用「`.cmd` 看门狗 + 计划任务 `ONLOGON`」，看门狗按退出码决定重启（对齐 `KeepAlive.SuccessfulExit=false`）；计划任务被策略拦住时退回启动文件夹 `.vbs`（无崩溃拉起）。
+4. 新增 `POST /api/shutdown`（仅 `node src/server.js` 直跑时启用）：Windows 没有 SIGTERM，停止必须让进程自己 `exit 0`，否则看门狗会当成崩溃拉起。
+5. Windows 不做安装包、不做 Electron 打包。`npm run desktop` 在 Windows 属实验路径，主推浏览器。
+6. CI 从 `ubuntu` 单点改为 `ubuntu / windows / macos` 矩阵。Linux-only 的 CI 看不到盘符、分隔符、行尾这类回归。
+
+**后果**：搬库到 Windows 后 `sourcePath` 仍指向 `/Users/…`，「打开原文」失效——正文与检索不受影响，来源目录会被自动改写到当前平台（原路径留在 `previousPath`）。`isForeignPath` 只在「路径不存在 + 确实是别的系统的写法 + 当前平台默认目录存在」三条同时成立时才改写，避免覆盖用户自己选的目录。Windows 线在真机跑通前标记为 beta。
+
+**未做**：Linux 常驻（`service:install` 直接报错）、Windows 安装包、跨机同步。
+
+---
+
 ## 待决 / 开放问题
 
 - 统一「单例」数据目录 UX（设置页展示与 CLI 默认路径提示）。

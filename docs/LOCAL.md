@@ -1,13 +1,13 @@
 # 本机场景（优先）
 
-目标：在 Mac 上完成本机「服务 → 工作台 → 扩展 → 同步 → 检索」。扩展从磁盘加载，不上应用商店。
+目标：在本机完成「服务 → 工作台 → 扩展 → 同步 → 检索」。扩展从磁盘加载，不上应用商店。本文以 macOS 为主；Windows 的差异见 [WINDOWS.md](WINDOWS.md)。
 
 ## 前提
 
 | 项 | 说明 |
 |----|------|
 | Node.js | **24+**（需 `node:sqlite`） |
-| 系统 | macOS 首期 |
+| 系统 | macOS（含桌面壳）/ Windows 10+（浏览器访问） |
 | 端口 | 默认 **47821**，仅 `127.0.0.1` |
 | 数据 | `~/.kb-archive/…/library.sqlite`，可用 `KB_ARCHIVE_DATA_DIR` 覆盖 |
 
@@ -61,18 +61,19 @@ npm run archive -- compact   # 大批量导入/重同步后整理 FTS 索引与�
 npm run archive -- backup    # 一致性快照，服务运行中也可执行
 ```
 
-## 常驻服务（LaunchAgent，自用推荐）
+## 常驻服务（自用推荐）
 
-跑源码时没有登录项：`src/desktop.cjs` 的 `startupSupported` 是 `app.isPackaged && !process.mas`，未打包时为 false。macOS 上用 LaunchAgent 补这一层，不需要签名的 `.app`。
+跑源码时没有登录项：`src/desktop.cjs` 的 `startupSupported` 是 `app.isPackaged && !process.mas`，未打包时为 false。macOS 用 LaunchAgent、Windows 用计划任务补这一层，都不需要签名产物。
 
 ```bash
 npm run build:ui            # 必须先有 public/ui，否则服务只会返回 503
-npm run service:install     # 写入 ~/Library/LaunchAgents/win.logone.agent.plist 并 bootstrap
+npm run service:install     # macOS：写 ~/Library/LaunchAgents/win.logone.agent.plist 并 bootstrap
+                            # Windows：注册计划任务 logone-agent，指向看门狗 .cmd
 npm run service:status      # JSON：installed / loaded / pid / answering
-npm run service:uninstall   # 停掉并删除 plist，库与日志保留
+npm run service:uninstall   # 停掉并删除，库与日志保留
 ```
 
-- 登录后自动启动；`KeepAlive.SuccessfulExit=false`，崩溃拉起、正常退出不重启。
+- 登录后自动启动；崩溃拉起、正常退出不重启（macOS `KeepAlive.SuccessfulExit=false`，Windows 由 `.cmd` 看门狗按退出码判断）。
 - node 由 `resolveNode()` 从 `--node` → `LOGONE_NODE` → `process.execPath` → `PATH` 里挑第一个 **v24+**；可用 `npm run service:install -- --node /opt/homebrew/opt/node@24/bin/node` 指定。
 - 端口被手动启动的服务占用时安装会直接报错，避免 KeepAlive 反复抢占。
 - 日志：`~/Library/Logs/logone/server.log` 与 `server.err.log`。

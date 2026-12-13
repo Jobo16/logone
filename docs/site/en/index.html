@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local-first AI chat archive for macOS · logone</title>
-  <meta name="description" content="logone keeps ChatGPT, DeepSeek, Claude and local agent logs in one SQLite file on your Mac. Full-text search, Markdown export, no account.">
+  <title>Local-first AI chat archive · ChatGPT &amp; Claude | logone</title>
+  <meta name="description" content="logone keeps ChatGPT, DeepSeek, Claude and local agent logs in one SQLite file on your own machine. Full-text search, Markdown export, no account.">
   <link rel="canonical" href="https://logone.win/en/">
   <link rel="alternate" hreflang="en" href="https://logone.win/en/">
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/">
@@ -42,7 +42,7 @@
         "@type": "SoftwareApplication",
         "name": "logone",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "macOS",
+        "operatingSystem": ["macOS", "Windows"],
         "description": "Local-first AI conversation archive: web chats and local agent logs in one SQLite file, with full-text search and Markdown export.",
         "url": "https://logone.win/en/",
         "softwareVersion": "0.5.0",
@@ -56,7 +56,7 @@
           {
             "@type": "Question",
             "name": "What is logone?",
-            "acceptedAnswer": { "@type": "Answer", "text": "logone is a local-first archive for AI conversations. It collects chats from web assistants and local coding agents into a single SQLite file on your Mac, with full-text search, project grouping, and Markdown export. It is not a chat client, and there is no cloud account." }
+            "acceptedAnswer": { "@type": "Answer", "text": "logone is a local-first archive for AI conversations. It collects chats from web assistants and local coding agents into a single SQLite file on your own machine, with full-text search, project grouping, and Markdown export. It is not a chat client, and there is no cloud account." }
           },
           {
             "@type": "Question",
@@ -101,7 +101,7 @@
           {
             "@type": "Question",
             "name": "Which platforms are supported?",
-            "acceptedAnswer": { "@type": "Answer", "text": "macOS, with a desktop shell. The server is plain Node.js and should run elsewhere, but only macOS is packaged and tested. Node.js 24 or newer is required." }
+            "acceptedAnswer": { "@type": "Answer", "text": "macOS and Windows are both tested. macOS gets a desktop shell; on Windows the server runs in the browser and starts with start-logone.cmd. The server should work on Linux but is untested. Node.js 24 or newer is required." }
           }
         ]
       }
@@ -133,7 +133,7 @@
     <section class="hero">
       <div class="shell">
         <p class="eyebrow">
-          <span>macOS</span><span class="sep"></span>
+          <span>macOS · Windows</span><span class="sep"></span>
           <span>Free · MIT</span><span class="sep"></span>
           <span>Nothing leaves the machine</span>
         </p>
@@ -275,7 +275,7 @@
           </div>
           <div class="metric">
             <dt>License / platform</dt>
-            <dd>MIT · free<small>macOS shell, Node.js 24+</small></dd>
+            <dd>MIT · free<small>macOS shell · Windows browser, Node.js 24+</small></dd>
           </div>
         </dl>
       </div>
@@ -423,7 +423,7 @@ staged 1 conversation → conversations/2026-12-03/f5ts-recall.md
         <div class="faq">
           <details open>
             <summary>What is logone?</summary>
-            <p>logone is a local-first archive for AI conversations. It collects chats from web assistants and local coding agents into a single SQLite file on your Mac, with full-text search, project grouping, and Markdown export. It is not a chat client, and there is no cloud account.</p>
+            <p>logone is a local-first archive for AI conversations. It collects chats from web assistants and local coding agents into a single SQLite file on your own machine, with full-text search, project grouping, and Markdown export. It is not a chat client, and there is no cloud account.</p>
           </details>
           <details>
             <summary>Do I need an account or an internet connection?</summary>
@@ -459,7 +459,7 @@ staged 1 conversation → conversations/2026-12-03/f5ts-recall.md
           </details>
           <details>
             <summary>Which platforms are supported?</summary>
-            <p>macOS, with a desktop shell. The server is plain Node.js and should run elsewhere, but only macOS is packaged and tested. Node.js 24 or newer is required.</p>
+            <p>macOS and Windows are both tested. macOS gets a desktop shell; on Windows the server runs in the browser and starts with start-logone.cmd. The server should work on Linux but is untested. Node.js 24 or newer is required.</p>
           </details>
         </div>
         <p class="table-note">Something missing? Check <a href="support.html">support</a>, or open an issue on <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub</a>.</p>

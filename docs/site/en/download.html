@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download logone · macOS Desktop &amp; Browser Extension</title>
-  <meta name="description" content="Run logone on your own machine: source install, extension loaded from disk, optional unsigned DMG.">
+  <title>Install logone · macOS and Windows</title>
+  <meta name="description" content="Run logone on macOS or Windows: source install, browser extension loaded from disk, login keepalive, consistent backups. Localhost only.">
   <link rel="canonical" href="https://logone.win/en/download.html">
   <link rel="alternate" hreflang="en" href="https://logone.win/en/download.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/download.html">
@@ -33,10 +33,16 @@
       <span class="download-badge">Everyday</span>
       <h2 id="step-mac">Start from source</h2>
       <p>Node.js 24+. The library listens on <code>127.0.0.1:47821</code>. Version <strong id="download-version">v0.5.0</strong>.</p>
+      <p><strong>macOS</strong> — Electron desktop shell, or the browser:</p>
       <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
 cd logone
 npm install
-npm start</code></pre>
+npm start
+# desktop window: npm run desktop</code></pre>
+      <p><strong>Windows 10/11</strong> — one command installs, builds the workbench, serves, and opens the browser:</p>
+      <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+cd logone
+start-logone.cmd</code></pre>
     </section>
 
     <section class="download-step-card" aria-labelledby="step-ext">
@@ -56,7 +62,7 @@ npm start</code></pre>
     <section class="download-step-card" aria-labelledby="step-service">
       <span class="download-badge">Long term</span>
       <h2 id="step-service">Keep it running, and snapshot it</h2>
-      <p>Running from source has no login item; a LaunchAgent fixes that: the server starts at login and is restarted after a crash. The library is a single file — <code>cp</code> can catch half a transaction under WAL, so use <code>backup</code> for a consistent snapshot.</p>
+      <p>Running from source has no login item; a LaunchAgent on macOS or a scheduled task on Windows fixes that: the server starts at login and is restarted after a crash. The library is a single file — <code>cp</code> can catch half a transaction under WAL, so use <code>backup</code> for a consistent snapshot.</p>
       <pre class="install-cmd"><code>npm run build:ui            # the agent runs node directly, not npm start
 npm run service:install
 npm run archive -- backup</code></pre>

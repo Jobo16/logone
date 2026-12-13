@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>安装与启动 · 在 Mac 上跑 logone</title>
-  <meta name="description" content="在 Mac 上安装 logone：源码启动或桌面窗口、扩展从磁盘加载、可选的开机常驻与备份。只监听 127.0.0.1，不上应用商店。">
+  <title>安装与启动 · macOS 与 Windows 跑 logone</title>
+  <meta name="description" content="在 macOS 或 Windows 上安装 logone：源码启动或桌面窗口、扩展从磁盘加载、开机常驻与一致性备份。只监听 127.0.0.1，不上应用商店。">
   <link rel="canonical" href="https://logone.win/download.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://logone.win/download.html">
   <link rel="alternate" hreflang="x-default" href="https://logone.win/download.html">
@@ -33,11 +33,16 @@
       <span class="download-badge">日常</span>
       <h2 id="step-mac">从源码启动</h2>
       <p>需要 Node.js 24+。启动后本机服务在 <code>127.0.0.1:47821</code>。当前资料库版本：<strong id="download-version">v0.5.0</strong>。</p>
+      <p><strong>macOS</strong>　有 Electron 桌面壳，也可以用浏览器：</p>
       <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
 cd logone
 npm install
 npm start
 # 桌面窗口：npm run desktop</code></pre>
+      <p><strong>Windows 10/11</strong>　一条命令装依赖、构建工作台、起服务并打开浏览器：</p>
+      <pre class="install-cmd"><code>git clone https://github.com/Jobo16/logone.git
+cd logone
+start-logone.cmd</code></pre>
     </section>
 
     <section class="download-step-card" aria-labelledby="step-ext">
@@ -57,7 +62,7 @@ npm start
     <section class="download-step-card" aria-labelledby="step-service">
       <span class="download-badge">长期用</span>
       <h2 id="step-service">让它常驻，并存一份快照</h2>
-      <p>跑源码时没有系统登录项，用 LaunchAgent 补上：登录后自动起服务，崩溃会被拉起。库是单文件，<code>cp</code> 在 WAL 模式下可能拷到半个事务，用 <code>backup</code> 出一致性快照。</p>
+      <p>跑源码时没有系统登录项，macOS 用 LaunchAgent、Windows 用计划任务补上：登录后自动起服务，崩溃会被拉起。库是单文件，<code>cp</code> 在 WAL 模式下可能拷到半个事务，用 <code>backup</code> 出一致性快照。</p>
       <pre class="install-cmd"><code>npm run build:ui            # service 直接跑 node，不经过 npm start
 npm run service:install
 npm run archive -- backup</code></pre>

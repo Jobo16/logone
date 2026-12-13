@@ -10,23 +10,26 @@ Human docs: [docs/README.md](docs/README.md) · [docs/DECISIONS.md](docs/DECISIO
 
 ```bash
 npm start          # builds apps/workbench, then http://127.0.0.1:47821
+start-logone.cmd   # Windows: install + build + serve + open browser
 npm run desktop
 npm run archive -- sync
 npm run archive -- search "query" --json
 npm run archive -- compact        # merge FTS segments + VACUUM after big syncs
 npm run archive -- backup         # VACUUM INTO <data-dir>/backups/ (works while serving)
-npm run service:install           # macOS LaunchAgent: keep `node src/server.js` alive across logins
+npm run service:install           # keepalive: macOS LaunchAgent / Windows scheduled task
 npm run service:status            # JSON: installed / loaded / pid / answering
 npm run archive -- export-obsidian <id> --vault ~/Documents/Obsidian
 ```
 
 Data: `~/.kb-archive/<uuid>/library.sqlite` · `npm run archive -- data-dir`  
-Port: `KB_ARCHIVE_PORT` (default 47821)
+Port: `KB_ARCHIVE_PORT` (default 47821)  
+Platforms: macOS (desktop shell) + Windows (browser). OS-specific paths live in `src/platform.mjs` — never branch on `process.platform` elsewhere; Windows support note in `docs/WINDOWS.md`.
 
 ## Code map
 
 | Path | Role |
 |------|------|
+| `src/platform.mjs` | per-OS paths, absolute-path rules, source candidates |
 | `src/adapters.js` | `discover()` + parsers |
 | `src/library-shelf.mjs` | Hall / `projectKey` / labels |
 | `src/store.js` | SQLite, FTS, `libraryTree()`, `shelf_project` |

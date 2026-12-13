@@ -44,7 +44,7 @@
         "name": "logone",
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Productivity",
-        "operatingSystem": "macOS",
+        "operatingSystem": ["macOS", "Windows"],
         "description": "本机 AI 会话资料库：把网页 AI 与本机 Agent 的对话收进一个 SQLite 文件，支持全文检索、按项目归档与 Markdown 导出。",
         "url": "https://logone.win/",
         "softwareVersion": "0.5.0",
@@ -103,7 +103,7 @@
           {
             "@type": "Question",
             "name": "需要什么系统？Windows 和 Linux 能用吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "目前只提供 macOS 桌面壳。服务端代码本身是 Node.js，理论上可以在其他系统运行，但没有官方打包和测试。运行需要 Node.js 24 或更新版本。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "macOS 和 Windows 都经过官方测试。macOS 用桌面壳，Windows 用浏览器访问、start-logone.cmd 一键启动服务；Linux 的服务端理论上能跑但没有测试。运行需要 Node.js 24 或更新版本。" }
           }
         ]
       }
@@ -135,7 +135,7 @@
     <section class="hero">
       <div class="shell">
         <p class="eyebrow">
-          <span>macOS</span><span class="sep"></span>
+          <span>macOS · Windows</span><span class="sep"></span>
           <span>免费 · MIT</span><span class="sep"></span>
           <span>数据不出本机</span>
         </p>
@@ -277,7 +277,7 @@
           </div>
           <div class="metric">
             <dt>许可 / 平台</dt>
-            <dd>MIT · 免费<small>macOS 桌面壳，Node.js 24+</small></dd>
+            <dd>MIT · 免费<small>macOS 桌面壳 · Windows 浏览器版，Node.js 24+</small></dd>
           </div>
         </dl>
       </div>
@@ -461,7 +461,7 @@ staged 1 conversation → 会话/2026-12-03/f5ts-recall.md
           </details>
           <details>
             <summary>需要什么系统？Windows 和 Linux 能用吗？</summary>
-            <p>目前只提供 macOS 桌面壳。服务端代码本身是 Node.js，理论上可以在其他系统运行，但没有官方打包和测试。运行需要 Node.js 24 或更新版本。</p>
+            <p>macOS 和 Windows 都经过官方测试。macOS 用桌面壳，Windows 用浏览器访问、start-logone.cmd 一键启动服务；Linux 的服务端理论上能跑但没有测试。运行需要 Node.js 24 或更新版本。</p>
           </details>
         </div>
         <p class="table-note">没答到的去 <a href="support.html">技术支持</a>，或直接在 <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> 提问。</p>
