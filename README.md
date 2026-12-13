@@ -57,9 +57,9 @@ KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
 | 阶段 | 内容 |
 |------|------|
 | **M0** | WorkBuddy · MemoCat 继承来源 · `archive` CLI · rebranding |
-| **M1 / M1.5** | 资料架（馆/源/项目）· Folio 阅读区 · 提问 Minimap · Cursor · `export-obsidian` |
-| **M1.5c** | 待策展 Inbox · kb-etl 台账状态 |
-| **M2** | 可选 BYOK 助手（FTS）· 标签/智能集 |
+| **M1 / M1.5** | 资料架 · 阅读区与提问提纲 · Cursor · `export-obsidian` |
+| **现在** | 本机启动（`npm start` / `npm run desktop`）· 扩展本地加载 · 不上商店 |
+| **之后** | 标签 / 智能集。助手和商店不上当前路线 |
 
 详见 [docs/PRODUCT.md](docs/PRODUCT.md)。
 

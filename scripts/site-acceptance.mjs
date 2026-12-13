@@ -29,8 +29,9 @@ for (const page of pages) {
 }
 
 const css = await readFile(join(root, 'assets/site.css'), 'utf8');
-if (!css.includes('#157a68')) throw new Error('site.css: logone accent missing');
-console.log('ok site.css accent');
+if (!css.includes('#1a1a1a')) throw new Error('site.css: monochrome accent missing');
+if (css.includes('#157a68')) throw new Error('site.css: old green accent');
+console.log('ok site.css monochrome');
 
 const svg = await readFile(join(root, 'assets/logone.svg'), 'utf8');
 if (!svg.includes('157a68')) throw new Error('logone.svg missing brand color');
