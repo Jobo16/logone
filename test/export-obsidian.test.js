@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {join,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {conversationToMarkdown, exportConversationToObsidian} from '../src/export-obsidian.mjs';
 
@@ -35,7 +35,8 @@ test('exportConversationToObsidian writes staging files', () => {
     records: [{role: 'user', text: 'q'}],
   };
   const {markdownPath, plansPath} = exportConversationToObsidian(conversation, vault, {archiveId: 3});
-  assert.ok(markdownPath.includes('archive/staging/kb-archive/cursor/t1.md'));
+  // Windows joins with `\`; compare on a normalized path, not a POSIX literal.
+  assert.ok(markdownPath.split(sep).join('/').includes('archive/staging/kb-archive/cursor/t1.md'));
   const planLine = readFileSync(plansPath, 'utf8').trim();
   const plan = JSON.parse(planLine);
   assert.equal(plan.action, 'review');

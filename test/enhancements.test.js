@@ -6,7 +6,7 @@ import {mkdir,mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import * as nodePath from 'node:path';
 import {join} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {runInNewContext} from 'node:vm';
 import '../extension/lib/core.js';
 import {start} from '../src/server.js';
@@ -668,7 +668,9 @@ test('Store close guards prevent database-not-open errors after shutdown',async(
 
 test('desktop close/quit sequences do not query closed database on window-all-closed',async()=>{
   const desktopSrc=await readFile(new URL('../src/desktop.cjs',import.meta.url),'utf8');
-  const srcDir=nodePath.dirname(new URL('../src/desktop.cjs',import.meta.url).pathname);
+  // `URL.pathname` keeps the leading slash on Windows (`/D:/a/...`), which
+  // becomes `D:\D:\a\...` once joined. fileURLToPath drops it.
+  const srcDir=nodePath.dirname(fileURLToPath(new URL('../src/desktop.cjs',import.meta.url)));
   const patchedSrc=desktopSrc
     .replace("'./data-directory.js'",JSON.stringify(pathToFileURL(join(srcDir,'data-directory.js')).href))
     .replace("'./constants.js'",JSON.stringify(pathToFileURL(join(srcDir,'constants.js')).href))

@@ -8,6 +8,11 @@ import {backupDatabase, backupStamp} from '../src/backup.mjs';
 
 const temp = () => mkdtempSync(join(tmpdir(), 'logone-backup-'));
 
+// Windows refuses to unlink a file that still has an open handle, and SQLite
+// closes lazily, so a leaked `DatabaseSync` shows up as EPERM here rather than
+// at the leak. maxRetries absorbs the short window the OS needs to release one.
+const cleanup = (root) => rmSync(root, {recursive: true, force: true, maxRetries: 10, retryDelay: 50});
+
 function seeded(root) {
   const db = new DatabaseSync(join(root, 'library.sqlite'));
   db.exec("CREATE TABLE conversations(id INTEGER PRIMARY KEY, title TEXT NOT NULL); INSERT INTO conversations(title) VALUES ('alpha'),('beta');");
@@ -28,7 +33,7 @@ test('backup writes a consistent, openable copy with a timestamped name', () => 
     assert.equal(copy.prepare('PRAGMA integrity_check').get().integrity_check, 'ok');
     copy.close();
   } finally {
-    rmSync(root, {recursive: true, force: true});
+    cleanup(root);
   }
 });
 
@@ -44,17 +49,19 @@ test('two backups in the same second do not overwrite each other', () => {
     assert.match(second.path, /-2\.sqlite$/);
     db.close();
   } finally {
-    rmSync(root, {recursive: true, force: true});
+    cleanup(root);
   }
 });
 
 test('stamp is sortable and backup refuses an empty directory', () => {
   assert.equal(backupStamp(new Date(2026, 0, 2, 3, 4, 5)), '20260102-030405');
   const root = temp();
+  const db = seeded(root);
   try {
-    assert.throws(() => backupDatabase(seeded(root), {dir: ''}), /备份目录/);
+    assert.throws(() => backupDatabase(db, {dir: ''}), /备份目录/);
   } finally {
-    rmSync(root, {recursive: true, force: true});
+    db.close();
+    cleanup(root);
   }
 });
 
@@ -68,6 +75,6 @@ test('backup leaves the source database writable', () => {
     db.close();
     assert.ok(readFileSync(join(root, 'library.sqlite')).length > 0);
   } finally {
-    rmSync(root, {recursive: true, force: true});
+    cleanup(root);
   }
 });

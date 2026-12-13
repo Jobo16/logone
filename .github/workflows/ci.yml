@@ -19,8 +19,10 @@ jobs:
       fail-fast: false
       # The product runs from source on macOS and Windows. A Linux-only job
       # cannot see path-separator, drive-letter or line-ending regressions.
+      # `macos-14` resolves to a runner configuration this repo cannot use
+      # ("macos-14-arm64-us-default is not supported"); `macos-latest` does.
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-14]
+        os: [ubuntu-24.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
