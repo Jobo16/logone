@@ -78,10 +78,15 @@ jobs:
           KEY=~/.ssh/logone_deploy
           RSH="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
           DEST="logone-deploy@119.28.238.248:/srv/sites/logone/releases/"
-          rsync -az --chmod=D755,F644 -e "$RSH" \
+          # No --chmod here: this job runs on macOS, whose stock rsync is
+          # openrsync and rejects the D755,F644 form ("invalid argument").
+          # Artifacts are plain files, the default umask is fine.
+          rsync -az -e "$RSH" \
             docs/site/releases/latest.json \
             dist/logone-*.dmg \
             "dist/logone-${VERSION}-extension.zip" \
             dist/SHA256SUMS.txt \
             "$DEST"
-          curl --fail --silent --show-error https://logone.win/releases/latest.json | grep -q "\"version\":\"${VERSION}\""
+          # latest.json is pretty-printed: `"version": "0.5.1"`, with a space.
+          curl --fail --silent --show-error https://logone.win/releases/latest.json \
+            | grep -Eq "\"version\":[[:space:]]*\"${VERSION}\""
