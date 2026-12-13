@@ -111,8 +111,8 @@ async function refreshState(){
   $('auto-save').checked=autoSave;
   $('platform-global-paused').hidden=autoSave;
   $('extension-id').value=state.extensionId||'';
-  $('about-version').textContent=state.version||'0.5.0';
-  $('sidebar-version').textContent=`logone · ${state.version||'0.5.0'}`;
+  $('about-version').textContent=state.version||'0.5.1';
+  $('sidebar-version').textContent=`logone · ${state.version||'0.5.1'}`;
   syncPlatformFilter(state.platformCounts||{});
 
   for(const input of document.querySelectorAll('[data-platform]')){

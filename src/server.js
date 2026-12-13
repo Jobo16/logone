@@ -16,7 +16,7 @@ import {clientConfig,saveClient,clientViews,scopedArgs,samePolicy} from './inter
 import {LOCAL_SOURCES} from './adapters.js';
 import {Service,localDay} from './service.js';
 import {SyncScheduler} from './sync-schedule.js';
-import {APP_DISPLAY_NAME,DEFAULT_PORT,ENV_DATA_DIR} from './constants.js';
+import {APP_DISPLAY_NAME,APP_VERSION,DEFAULT_PORT,ENV_DATA_DIR} from './constants.js';
 import {defaultSources,ensureDefaultSources} from './source-defaults.js';
 import {isAbsoluteUserPath} from './platform.mjs';
 const base=dirname(fileURLToPath(import.meta.url));
@@ -155,7 +155,7 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
         const requests=store.getSetting('interopRequests',{});store.setSetting('interopRequests',{...requests,[caller]:new Date().toISOString()});
         let result;
         try {
-          if(rpc.method==='initialize')result={protocolVersion:'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'logone',version:'0.5.0'}};
+          if(rpc.method==='initialize')result={protocolVersion:'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'logone',version:APP_VERSION}};
           else if(rpc.method==='ping')result={};
           else if(rpc.method==='tools/list')result={tools:[{name:'recall',description:'从本机已导入 AI 会话召回历史片段。同一对话后续传回 process_id。',inputSchema:schema},{name:'list_conversations',description:'按主机时区列出指定日期范围的会话（最多31天）。',inputSchema:{...schema,properties:{from:{type:'string'},to:{type:'string'},sources:schema.properties.sources},required:['from','to']}}]};
           else if(rpc.method==='tools/call'){
@@ -196,7 +196,7 @@ export async function start({port=Number(process.env.PORT||DEFAULT_PORT),dataDir
           }
           if(path==='/api/sync-schedule')return json(res,200,scheduler.status());
           if(path==='/api/source-status')return json(res,200,{items:await sourceStatus(),running:service.syncState.running,canPickDirectory:!!desktopActions?.pickSourceDirectory});
-          if(path==='/api/preferences')return json(res,200,{version:'0.5.0',dataDir:resolve(dataDir),canOpenDataDir:!!desktopActions?.openDataDirectory,startupSupported:!!desktopActions?.startupSupported,startupEnabled:desktopActions?.startupSupported?desktopActions.getStartup():false,backgroundSupported:!!desktopActions?.backgroundSupported,backgroundEnabled:desktopActions?.backgroundSupported?!!desktopActions.getBackground():false});
+          if(path==='/api/preferences')return json(res,200,{version:APP_VERSION,dataDir:resolve(dataDir),canOpenDataDir:!!desktopActions?.openDataDirectory,startupSupported:!!desktopActions?.startupSupported,startupEnabled:desktopActions?.startupSupported?desktopActions.getStartup():false,backgroundSupported:!!desktopActions?.backgroundSupported,backgroundEnabled:desktopActions?.backgroundSupported?!!desktopActions.getBackground():false});
           if(path==='/api/state')return json(res,200,{stats:store.stats(),activeSources:store.sources(),sources:store.getSetting('sources',[]).map(({bookmark,...s})=>({...s,authorized:Boolean(bookmark)})),sync:service.syncState,schedule:scheduler.status(),defaults:sourceDefaults,mcp:`http://${host}/mcp/codex`});
           if(path==='/api/library-tree')return json(res,200,store.libraryTree());
           if(path==='/api/conversations')return json(res,200,store.list({q:url.searchParams.get('q')||'',source:url.searchParams.get('source')||'',hall:url.searchParams.get('hall')||'',project:url.searchParams.get('project')||'',offset:Number(url.searchParams.get('offset'))||0}));

@@ -1,3 +1,8 @@
+import {readFileSync} from 'node:fs';
+
+/** Single source: package.json. Hardcoding it here drifted once already. */
+export const APP_VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+
 /** kb-archive engineering name; user-facing brand is logone (see docs/BRAND.md). */
 export const APP_NAME = 'kb-archive';
 export const APP_DISPLAY_NAME = 'logone';

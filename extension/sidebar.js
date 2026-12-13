@@ -226,7 +226,7 @@ async function refreshState(){
   state=await call('state');
   $('stat-total').textContent=String(state.stats.conversations||0);
   $('stat-today').textContent=String(state.stats.todayNew||0);
-  $('about-version').textContent=state.version||'0.5.0';
+  $('about-version').textContent=state.version||'0.5.1';
   syncPlatformFilter(state.platformCounts||{});
 
   $('auto-save-toggle').checked=Boolean(state.settings.autoSave);
