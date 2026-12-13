@@ -1,6 +1,6 @@
 {
   "name": "logone",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "logone — local-first AI conversation library for macOS and Windows (browser extension + SQLite workbench).",
   "private": false,
   "type": "module",

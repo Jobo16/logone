@@ -1,5 +1,12 @@
 name: Release
 
+# A published version is immutable. logone.win sits behind Cloudflare, which
+# caches /releases/* by path for up to 4 hours (Caddy sends max-age=14400
+# through it). Re-tagging a version — even to fix the pipeline — therefore
+# leaves the edge serving the previous bytes while latest.json advertises the
+# new hash, and nobody can verify a download. If a build is wrong, bump the
+# version.
+
 on:
   push:
     tags:
