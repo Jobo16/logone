@@ -35,31 +35,26 @@
 ## 运行形态
 
 ```text
-┌─────────────────┐     ┌──────────────────────────────┐
-│ logone.win      │────▶│ 127.0.0.1:47821             │
-│ (Electron)      │     │ Node server + public/ UI      │
-└─────────────────┘     │ SQLite ~/.kb-archive/...      │
-        ▲               └──────────────┬───────────────┘
-        │ 同一套 UI                     │
-┌───────┴───────┐              ┌──────▼──────┐
-│ 浏览器开发预览 │              │ archive CLI │
-│ npm start     │              │ 扩展 MV3    │
-└───────────────┘              └─────────────┘
+logone.win          营销站（怎么在本机启动）
+127.0.0.1:47821     工作台。npm start 与 Electron 是同一套 UI 和 API
+~/.kb-archive       SQLite
+archive CLI         同一库
+扩展                本地加载，同步到 47821
 ```
 
-浏览器访问与 App 内嵌是 **同一前端 + 同一 API**；开发时用 `npm start` 快刷，日常使用 `npm run desktop` 或 DMG。
+开发时用 `npm start`。日常可以用 `npm run desktop`，或下载页上的可选 DMG。
 
 ## 路线图（摘要）
 
 | 阶段 | 状态 | 内容 |
 |------|------|------|
 | **M0** | 已完成 | MemoCat fork、WorkBuddy 适配、`archive` CLI、品牌与端口 47821 |
-| **M1** | 大部分完成 | `kb-shell` 书架气质、Folio 阅读区、⌘K、扩展配对 |
-| **M1.5** | 进行中 | 资料架（馆/源/项目）、面包屑、Minimap 提问轨、`export-obsidian`、Cursor 适配 |
+| **M1** | 已完成 | 工作台阅读、⌘K、扩展配对 |
+| **M1.5** | 已完成 | 资料架（馆/源/项目）、面包屑、右侧提问提纲、`export-obsidian`、Cursor |
 | **M1.5c** | 计划 | Inbox（待策展）、与 kb-etl 台账状态列 |
 | **分发** | 本机为主 | `npm start` / `npm run desktop`；扩展本地加载。不上应用商店。可选 DMG 见 [ROADMAP-USER.md](./ROADMAP-USER.md) |
-| **M2** | 计划 | 可选内置 BYOK 助手（仍走 FTS）、标签/智能集、Obsidian 双向链接展示 |
-| **M2.1** | 计划 | 桌面自动更新（`latest.json` + sha256） |
+| **M2** | 未排期 | 标签 / 智能集。不把聊天助手放进当前路线 |
+| **自动更新 / 公证** | 不做为当前目标 | 需要时再单独决定 |
 | **Windows** | 计划 | 核心复用；安装包与路径默认值另做 |
 
 用户分发阶段与更新源：[ROADMAP-USER.md](./ROADMAP-USER.md)、[UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md)。  

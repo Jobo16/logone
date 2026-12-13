@@ -36,5 +36,5 @@ claude-seo 自动化 `page_checks` 需先：`cd ~/.cursor/skills/claude-seo && .
 ## 还缺什么（可选）
 
 - [x] 公开仓库 https://github.com/Jobo16/logone
-- [ ] 换掉 `assets/workbench-*.png` 为当前 Folio UI 截图
+- [x] 首页不再使用旧工作台截图；`assets/workbench-*.png` 仍是旧界面，只留给未改的外链
 - [ ] 第三篇指南（Cursor / Claude Code 本机日志）

@@ -24,13 +24,9 @@ GitHub Actions → 首尔静态站，见 **[DEPLOY-SITE.md](./DEPLOY-SITE.md)**�
 
 ---
 
-## 浏览器扩展 · 商店上架（后置）
+## 浏览器扩展
 
-暂不阻塞本机使用。准备好后再做：
-
-1. `npm run build:cws` → `dist/chrome-web-store/`
-2. 文案 [STORE-LISTING.md](./STORE-LISTING.md)
-3. 隐私页 https://logone.win/privacy.html 须可访问
+不上 Chrome / Edge 商店。`npm run build:extension` 后在 `chrome://extensions` 加载 `dist/logone-extension`。[STORE-LISTING.md](./STORE-LISTING.md) 只是搁置的草稿。`npm run build:cws` 不是当前流程。
 
 ---
 

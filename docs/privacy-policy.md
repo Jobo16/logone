@@ -1,6 +1,6 @@
 # logone 隐私政策 / Privacy Policy
 
-**在线版本（商店审核用）**  
+**在线版本**  
 - 中文：https://logone.win/privacy.html  
 - English：https://logone.win/en/privacy.html  
 

@@ -31,7 +31,7 @@ docs/                  产品与架构文档
 
 | 命令 | 作用 |
 |------|------|
-| `npm start` | `server.js` → `http://127.0.0.1:47821` |
+| `npm start` | 先 `build:ui`，再 `server.js` → `http://127.0.0.1:47821` |
 | `npm run desktop` | Electron 加载同一 URL `/?desktop=1` |
 | `npm run archive` | 同库 CLI |
 
@@ -82,9 +82,11 @@ docs/                  产品与架构文档
 
 ## UI 架构
 
-- 全局导航：`header.app-header`（资料库 / 召回 / 管道 / 统计 / 设置）
-- 工作台：`library-grid` = **browse-pane**（资料架 + 列表）| **detail** | **outline-pane**
-- 样式：`apps/workbench/src/index.css` 的中性色 token（`docs/DESIGN.md`）
+工作台源码在 `apps/workbench/`，`npm start` 先构建到 `public/ui`，再由 `server.js` 提供。桌面壳加载同一地址。
+
+- 左侧导航：资料库、记忆召回、数据管道、统计、设置
+- 资料库：资料架、会话列表、阅读区（`.detail` 必须纵向排列）、右侧提问提纲
+- 颜色与字体：`docs/DESIGN.md`（黑白灰、系统字体）。旧的墨绿方案和 `public/kb-shell.css` 已不用
 
 见 [UI-REFERENCES.md](./UI-REFERENCES.md)。
 

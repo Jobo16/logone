@@ -1,7 +1,8 @@
 # logone UI 重新设计方案
 
-> 依据 **[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)**（已安装至 `~/.cursor/skills/ui-ux-pro-max`）生成设计系统，并与 [BRAND.md](./BRAND.md)、现仓 `public/kb-shell.css` 对齐。  
-> 持久化产物：`design-system/logone/MASTER.md`；工作台页覆盖：`design-system/logone/pages/workspace.md`。
+> **已作废。** 当前界面见 [DESIGN.md](./DESIGN.md)：React + Tailwind 4 + shadcn/ui，黑白灰，系统字体。不要按本文或 `design-system/logone/` 实现。下面保留作历史记录。
+
+> 依据 **[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** 生成，并与当时的 `public/kb-shell.css` 对齐。
 
 ---
 

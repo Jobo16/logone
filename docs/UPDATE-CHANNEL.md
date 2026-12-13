@@ -9,7 +9,7 @@
 | 下载页（中文） | https://logone.win/download.html |
 | 最新版本清单（JSON） | https://logone.win/releases/latest.json |
 | Mac DMG（示例 v0.5.0） | https://logone.win/releases/logone-0.5.0-macOS-arm64.dmg |
-| 扩展 ZIP（商店提审 / 镜像） | https://logone.win/releases/logone-0.5.0-extension.zip |
+| 扩展 ZIP（本机解压后加载） | https://logone.win/releases/logone-0.5.0-extension.zip |
 | 备用（海外 / 开发者） | https://github.com/Jobo16/logone/releases |
 
 `latest.json` 含 **sha256**，客户端或脚本可先校验再安装。

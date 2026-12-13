@@ -23,11 +23,9 @@ Chrome / Edge Manifest V3 扩展：在网页 AI 站点采集对话，存入扩�
 
 ```bash
 npm run build:extension
-# Chrome Web Store 素材（需本机 Edge + 运行中的服务）：
-npm run build:cws
 ```
 
-商店文案模板见 [docs/STORE-LISTING.md](../docs/STORE-LISTING.md)。
+加载 `dist/logone-extension`。不上应用商店。`npm run build:cws` 和 [docs/STORE-LISTING.md](../docs/STORE-LISTING.md) 已搁置。
 
 ## 许可
 

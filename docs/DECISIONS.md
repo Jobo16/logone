@@ -108,14 +108,16 @@
 
 ## ADR-009：阅读区布局（Folio）
 
-**状态**：已采纳（2026-12 修订）  
+**状态**：已被 [ADR-013](#adr-013工作台改为-react-黑白灰) 取代（2026-12）  
 
 **问题**：顶栏按钮与固定第三栏挤占阅读宽度；`.detail` 曾误用横向 `flex`。  
 
-**决策**：
-- 阅读区 **无顶栏**：用户消息右对齐气泡，助手为流式正文（`chat-thread`）。
-- **提问跳转**：`conversation-minimap.js` 悬浮轨（≥2 条用户消息时出现），覆盖在 `#conversation-detail` 右侧；废弃 `#outline-pane` 第三栏（`kb-shell.css` 隐藏）。
-- 复制 / 导出 / 来源路径收进详情区右上角 **⋯** 菜单。
+**当时的决策**（旧界面，仅作记录）：
+- 阅读区无顶栏，用户消息用气泡。
+- 提问跳转用悬浮轨 `conversation-minimap.js`。
+- 复制 / 导出收进 ⋯ 菜单。
+
+`.detail` 必须纵向排列这一点仍然有效。
 
 ---
 
@@ -161,10 +163,29 @@
 
 ---
 
+## ADR-013：工作台改为 React，黑白灰
+
+**状态**：已采纳（2026-12-13）  
+
+**决策**：工作台是 `apps/workbench` 的 React + Tailwind 4 + shadcn/ui。`npm start` 与桌面壳都先构建到 `public/ui`。颜色只使用 [DESIGN.md](./DESIGN.md) 的中性色。阅读区仍是资料库：资料架、列表、纵向阅读、右侧提问提纲。⌘K 聚焦列表搜索。
+
+**后果**：旧的 `public/app.js`、`kb-shell.css` 和墨绿方案不再使用。
+
+---
+
+## ADR-014：不上应用商店
+
+**状态**：已采纳（2026-12-13）  
+
+**决策**：不提交 Chrome Web Store、Edge 加载项或 Mac App Store。用法是本机 `npm start` / `npm run desktop`，扩展用 `npm run build:extension` 后在 `chrome://extensions` 加载。可选 DMG 只是安装包，不是商店。
+
+**后果**：商店文案、公证和自动更新不在当前路线。见 [ROADMAP-USER.md](./ROADMAP-USER.md)。
+
+---
+
 ## 待决 / 开放问题
 
 - 统一「单例」数据目录 UX（设置页展示与 CLI 默认路径提示）。
 - kb-etl `scan` 对 Cursor 的自动计划（当前偏 WorkBuddy + 手工 export）。
 - M1.5c **Inbox** 与 ledger 字段回写 UI。
-- React 壳替换 `public/app.js` 的时机。
 - 渐进 TypeScript 范围与构建链（见 [TECH-DEBT.md](./TECH-DEBT.md)）。

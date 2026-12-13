@@ -58,8 +58,8 @@ DMG 在 CI 上使用 **ad-hoc 签名**（`codesign -`）。用户首次打开若
 | `MACOS_CERTIFICATE_P12` | Developer ID Application 证书（base64） |
 | `MACOS_CERTIFICATE_PASSWORD` | 导出 .p12 时的密码 |
 
-本地 notarize 流程可参考 Apple 文档「Notarize macOS software before distribution」。接入 CI 后更新本文件与 [ROADMAP-USER.md](./ROADMAP-USER.md) 阶段 C。
+公证和自动更新不在当前路线上。上面的证书项只在以后真的要签名时才用。
 
 ## 扩展 ZIP
 
-Release 附带的 `logone-extension.zip` 供 **Chrome 商店上传**或高级用户侧载；普通用户应使用商店安装（见 [STORE-LISTING.md](./STORE-LISTING.md)）。
+Release 附带的 `logone-extension.zip` 用来在本机解压后加载，不是商店安装包。用法见 [LOCAL.md](./LOCAL.md)。

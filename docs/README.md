@@ -10,15 +10,16 @@
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | 技术架构、数据模型、API、目录 |
 | [DATA-PIPELINE.md](./DATA-PIPELINE.md) | 数据管道：本机来源、扩展、升格 Obsidian |
 | [ADAPTER-CONTRACT.md](./ADAPTER-CONTRACT.md) | 本机 `adapters.js` 新增来源检查清单 |
-| [UI-REFERENCES.md](./UI-REFERENCES.md) | UI 参考、信息架构、验收清单 |
-| [UI-REDESIGN.md](./UI-REDESIGN.md) | logone 重设计（UI UX Pro Max + 分阶段清单） |
+| [DESIGN.md](./DESIGN.md) | **当前**工作台视觉：黑白灰 token |
+| [UI-REFERENCES.md](./UI-REFERENCES.md) | 当前工作台布局（资料架 / 列表 / 阅读 / 提纲） |
+| [UI-REDESIGN.md](./UI-REDESIGN.md) | 旧方案，已被 DESIGN.md 取代，不要按它实现 |
 | [HOMEPAGE.md](./HOMEPAGE.md) | 营销首页 vs 应用工作台（别混淆） |
-| [ROADMAP-USER.md](./ROADMAP-USER.md) | **降门槛路线图**（DMG、国内镜像、扩展商店） |
+| [ROADMAP-USER.md](./ROADMAP-USER.md) | 用法：本机启动；不上应用商店 |
 | [UPDATE-CHANNEL.md](./UPDATE-CHANNEL.md) | **logone.win/releases** 更新源与 `latest.json` |
 | [RELEASE.md](./RELEASE.md) | GitHub Release / DMG / 镜像同步 |
-| [DEPLOY.md](./DEPLOY.md) | 分发总览（本机 / 营销站 / 商店） |
+| [DEPLOY.md](./DEPLOY.md) | 分发：本机运行、营销站、可选 DMG |
 | [DEPLOY-SITE.md](./DEPLOY-SITE.md) | logone.win 静态站 |
-| [STORE-LISTING.md](./STORE-LISTING.md) | Chrome Web Store（后置） |
+| [STORE-LISTING.md](./STORE-LISTING.md) | 商店文案草稿，**已搁置** |
 
 相关仓库：
 

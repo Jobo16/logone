@@ -17,7 +17,7 @@
 |--------|------|------|
 | P0 | `logone.win` | 主站 / 下载页 |
 | P1 | `logone.so` | 备用短域 |
-| P2 | `getlogone.com` | 商店跳转 |
+| P2 | `getlogone.com` | 未使用。不上应用商店 |
 
 主站 **https://logone.win**（GitHub Pages）；源码 **https://github.com/Jobo16/logone**。
 
@@ -28,26 +28,19 @@
 - 单色版：方块 `#157a68`，竖线 `#ffffff`
 - 扩展 / 托盘：由 SVG 导出 16–256 PNG（`extension/icons/`、`public/assets/app-icon*.png`）
 
-## 色彩（UI token）
+## 色彩（当前界面）
 
-| Token | 浅色 | 说明 |
-|-------|------|------|
-| 强调色 `--accent` | `#157a68` | 主按钮、链接、来源高亮 |
-| 强调深色 `--accent-ink` | `#0f5c4f` | hover / 选中 |
-| 正文 `--ink` | `#1d1d1f` | 保持 Apple 中性黑 |
-| 背景 `--bg` | `#f4f5f4` | 微绿灰纸感 |
+工作台和营销站以 **[DESIGN.md](./DESIGN.md)** 为准：只有黑、白、灰。浅色主按钮近黑 `oklch(0.205 0 0)`，深色主按钮近白 `oklch(0.922 0 0)`。不要再用墨绿 `#157a68` 做界面强调色。
 
-深色模式：强调 `#3cb8a0`，背景沿用现有深色壳。
+`public/assets/logone.svg` 里的方块仍是 `#157a68`。那是旧图标文件，界面字标用纯黑或纯白的「1」，不把绿色铺进页面。
 
-## 设计系统（UI UX Pro Max）
+## 旧设计稿
 
-- 技能：`~/.cursor/skills/ui-ux-pro-max`（`uipro init --ai cursor --global` 已装）
-- 项目内：`design-system/logone/MASTER.md`，工作台覆盖 `pages/workspace.md`
-- 方案全文：[UI-REDESIGN.md](./UI-REDESIGN.md)
+[UI-REDESIGN.md](./UI-REDESIGN.md) 和 `design-system/logone/` 是被取代的方案，不要按它们实现。
 
 ## 排版与语气
 
-- UI 字体：默认系统无衬线；可选 **Plus Jakarta Sans** 仅用于侧栏字标/空状态（见 UI-REDESIGN）。
+- UI 字体：系统无衬线。不加载 Plus Jakarta Sans。
 - 文案：短句、强调「本机」「资料库」「同步到 logone」；避免「KB」「Archive」「MemoCat」对外出现。
 - 扩展按钮固定句式：**一键连接 logone 并同步**
 
@@ -65,10 +58,7 @@ npm run build:extension
 
 ## 改品牌时的检查清单
 
-- [x] `public/index.html` 标题与侧栏字标
+- [x] 工作台标题与侧栏字标（`apps/workbench`）
 - [x] `extension/manifest.json` + 扩展 HTML 文案
-- [x] `kb-shell.css` 墨绿强调色
-- [ ] `npm run test:ui`（含 `logone` 字符串）
-- [ ] `npm run build:extension` 后重载扩展
-- [ ] 商店草稿 `docs/STORE-LISTING.md`
-- [x] `docs/site/*` 着陆页（logone；SEO：`robots.txt` / `sitemap.xml`）
+- [x] 工作台与营销站改为黑白灰（`docs/DESIGN.md`）
+- [x] `docs/site/*` 着陆页讲本机启动，不上商店

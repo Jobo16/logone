@@ -18,9 +18,9 @@
 | **MemoCat 协议名** | `x-memo-extension`、`MemoCore`、`MemoCatBrowser` IndexedDB | 对外 HTTP 头可长期兼容；新代码别名 `logone` 层，大改放 major |
 | **工程名 `kb-archive`** | 目录、`APP_NAME`、`.kb-archive` 数据根 | 数据路径暂不改（破坏安装）；新公开 API 用 `logone` |
 | **无全仓 TypeScript** | 新适配器易写错字段 | **进行中**：`adapters.typedef.js` + `check:adapters`；下一步 CLI |
-| **工作台无 bundler** | `public/*.js` 全局脚本，难拆模块 | 引入 esbuild 仅打包 UI 时再议 |
+| **工作台与后端双包** | UI 在 `apps/workbench`，`npm start` 先构建 | 保持 Vite 构建；不要再加一套无打包脚本 |
 | **Electron `desktop.cjs` CJS** | 与 ESM `src/` 双轨 | 迁 `electron` 启动薄壳或官方 ESM 示例 |
-| **CWS 脚本内 Memo 文案** | `build-cws-assets.mjs` 截图话术 | 上架前批量替换，不挡本机 |
+| **CWS 脚本** | `build-cws-assets.mjs` 仍按商店素材生成 | 不上架。脚本可留着，不要把它当下一步 |
 
 ## P2 — 产品化时再动
 
@@ -44,5 +44,4 @@
 1. **本机闭环**：`test:local` + 真实扩展配对（[LOCAL.md](./LOCAL.md)）  
 2. **契约**：新适配器只走 `src/adapters.js` + 单测；浏览器只走 `extension/lib/core.js`  
 3. **类型**：`// @ts-check` 或 JSDoc typedef on `Store` / sync payloads  
-4. **商店**：`build:cws` + [STORE-LISTING.md](./STORE-LISTING.md)  
-5. **TS 迁移**：见未来 ADR「允许 JS + 渐进 TS」
+4. **TS 迁移**：见未来 ADR「允许 JS + 渐进 TS」。商店上架不在这条顺序里。
