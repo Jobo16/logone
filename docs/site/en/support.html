@@ -27,12 +27,12 @@
     <h1>Support &amp; FAQ</h1>
     <p class="doc-meta">logone v0.5.0 · For bug reports or questions, please open an issue on <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> and include your macOS version and run mode (Desktop / Web / Extension).</p>
 
-    <p class="doc-meta">New users: start at <a href="download.html">Download &amp; Install</a> (Mac DMG + extension).</p>
+    <p class="doc-meta">New users: start at <a href="download.html">Run locally</a>.</p>
 
     <h2>Quick Start</h2>
     <ol>
-      <li><strong>Install the desktop app</strong>: Get the latest DMG from the <a href="download.html">download page</a> and confirm <code>http://127.0.0.1:47821</code> works.</li>
-      <li><strong>Pair the browser extension</strong>: Install from the Chrome/Edge store (coming soon) or load <code>dist/logone-extension</code> in Developer Mode; save a chat, then click "Connect &amp; Sync".</li>
+      <li><strong>Start the local server</strong>: <code>npm start</code> or <code>npm run desktop</code>, and confirm <code>http://127.0.0.1:47821</code> works. A DMG is on the <a href="download.html">download page</a> if you do not want to build.</li>
+      <li><strong>Load the extension</strong>: <code>npm run build:extension</code>, then load <code>dist/logone-extension</code> from <code>chrome://extensions</code> with Developer Mode on. Save a chat, then click Connect &amp; Sync.</li>
       <li><strong>Authorize local folders (optional)</strong>: Data Pipeline → choose read-only folders and run "Sync Now".</li>
       <li><strong>Configure MCP (optional)</strong>: Copy client config under Local MCP Endpoints and run "Test Handshake".</li>
     </ol>

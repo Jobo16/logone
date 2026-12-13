@@ -1,4 +1,8 @@
-# Chrome Web Store — logone 扩展（草稿）
+# Chrome Web Store — 不再推进
+
+logone 不上架 Chrome / Edge 商店。扩展用 `npm run build:extension` 后在 `chrome://extensions` 本地加载。下面的草稿只留作记录，不作为当前工作。
+
+# Chrome Web Store — logone 扩展（草稿，已搁置）
 
 > 仓库：https://github.com/Jobo16/logone · 扩展包：`dist/logone-extension.zip`（`npm run build:extension`）。
 

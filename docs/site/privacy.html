@@ -33,7 +33,7 @@
 
     <h2>1. 数据读取与本地存储</h2>
     <ul>
-      <li><strong>用户主动授权的本机目录（桌面端）</strong>：桌面应用不会静默扫描未授权的系统目录。在 Mac App Store 沙盒环境下，仅当您通过原生文件选择器主动授予目录访问权限后，应用才以只读方式读取该目录中的 AI 工具本地日志（如 Codex、Claude Code、Grok Bot、Antigravity），并通过 macOS Security-Scoped Bookmark 在本机持久化保留该目录的只读授权。</li>
+      <li><strong>用户主动授权的本机目录（桌面端）</strong>：桌面应用不会静默扫描未授权的系统目录。只有你在文件选择器里点选目录之后，应用才以只读方式读取其中的 AI 工具日志（如 Codex、Claude Code、Grok Bot、Antigravity）。</li>
       <li><strong>网页对话采集（浏览器扩展）</strong>：扩展仅在 <code>manifest.json</code> 明确列出的 AI 对话网页域名运行页面脚本，并在您点击保存或主动开启对应站点自动保存时，提取当前页面已加载的对话文本与标题，保存于浏览器本机 <code>IndexedDB</code> 与 <code>chrome.storage.local</code>。</li>
       <li><strong>本机资料库存储</strong>：桌面端将导入并结构化后的对话正文、本地图片缓存、同步状态与召回取用记录保存在本机数据库（<code>library.sqlite</code>）中。所有文件均留存在您的设备本地存储空间。</li>
     </ul>
@@ -46,7 +46,7 @@
 
     <h2>3. 第三方追踪与广告</h2>
     <ul>
-      <li>logone <strong>不包含</strong>任何第三方统计分析 SDK、崩溃上报 SDK、广告 SDK 或追踪域名（Mac App Store 隐私清单声明 <code>NSPrivacyTracking = false</code>，已收集数据类型为空）。</li>
+      <li>logone <strong>不包含</strong>任何第三方统计分析 SDK、崩溃上报 SDK、广告 SDK 或追踪域名。</li>
       <li>扩展禁用远程脚本执行（CSP 严格限定 <code>script-src 'self'</code>），不会向任何外部模型训练服务、广告平台或数据经纪商传输您的数据。</li>
     </ul>
 
@@ -58,7 +58,7 @@
     </ul>
 
     <h2>5. 联系方式</h2>
-    <p>如对本隐私政策或商店审核事项有任何疑问，请在项目仓库 <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> 提交反馈，或参考 <a href="support.html">技术支持页面</a>。</p>
+    <p>如对本隐私政策有疑问，请在项目仓库 <a href="https://github.com/Jobo16/logone/issues" rel="noopener noreferrer">GitHub Issues</a> 提交反馈，或参考 <a href="support.html">技术支持页面</a>。</p>
   </main>
 
   <footer class="footer">

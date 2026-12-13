@@ -25,4 +25,5 @@ jobs:
       - run: npm run test:adapters
       - run: npm run check:adapters
       - run: npm test
+      - run: npm run build:ui
       - run: npm run test:local

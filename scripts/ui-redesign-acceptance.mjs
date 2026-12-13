@@ -1,37 +1,40 @@
 #!/usr/bin/env node
-/** Validates logone UI redesign assets (Phase A–C). */
+/** Validates the monochrome React workbench (docs/DESIGN.md). */
 import {readFile} from 'node:fs/promises';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {start} from '../src/server.js';
+import {ensureWorkbench} from './ensure-ui.mjs';
 
 const root = new URL('..', import.meta.url);
 const read = (rel) => readFile(new URL(rel, root), 'utf8');
+ensureWorkbench(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 
 const app = await start({port: 0});
 const base = app.url;
 
 try {
   const html = await fetch(base + '/').then((r) => r.text());
-  const shell = await read('public/kb-shell.css');
-  const appJs = await read('public/app.js');
-  const bridge = await read('public/browser-bridge.js');
+  const css = await read('apps/workbench/src/index.css');
+  const pipeline = await read('apps/workbench/src/pages/pipeline.tsx');
+  const workspace = await read('apps/workbench/src/pages/workspace.tsx');
+  const design = await read('docs/DESIGN.md');
 
   const checks = [
-    [html.includes('logone-tokens.css'), 'logone-tokens.css linked'],
-    [html.includes('Plus+Jakarta+Sans'), 'brand webfont'],
-    [html.includes('settings-inset-list'), 'settings inset list'],
-    [html.includes('选一卷开始读'), 'empty state copy'],
-    [shell.includes('.source-mark'), 'source mark styles'],
-    [shell.includes('.evidence-card'), 'evidence card accent border'],
-    [shell.includes('prefers-reduced-motion'), 'minimap reduced motion'],
-    [shell.includes('--font-brand'), 'brand font token in shell'],
-    [appJs.includes('function sourceMark'), 'sourceMark() in app.js'],
-    [appJs.includes('evidence-card'), 'evidence-card class'],
-    [bridge.includes('browser-bridge-steps'), 'extension 3-step list'],
+    [html.includes('logone'), 'served title'],
+    [html.includes('/static/'), 'built asset'],
+    [css.includes('--primary: oklch(0.205 0 0)'), 'light primary near-black'],
+    [css.includes('--primary: oklch(0.922 0 0)'), 'dark primary near-white'],
+    [css.includes('--sidebar-primary: oklch(0.922 0 0)'), 'dark sidebar primary stays gray'],
+    [!css.includes('#157a68'), 'no legacy brand green'],
+    [!css.includes('#0D9488') && !css.includes('#EA580C'), 'no MASTER teal or orange'],
+    [css.includes('flex-direction: column'), 'reader stacks vertically'],
+    [pipeline.includes('browser-bridge-steps'), 'extension steps'],
+    [workspace.includes('id="library-shelf"'), 'shelf'],
+    [workspace.includes('id="conversation-detail"'), 'reader'],
+    [workspace.includes('question-outline'), 'question outline'],
+    [design.includes('oklch(0.205 0 0)'), 'design doc tokens'],
   ];
-
-  const tokens = await fetch(base + '/logone-tokens.css').then((r) => r.ok);
-  if (!tokens) throw new Error('logone-tokens.css not served');
-  console.log('ok logone-tokens.css served');
 
   for (const [ok, label] of checks) {
     if (!ok) throw new Error(`check failed: ${label}`);

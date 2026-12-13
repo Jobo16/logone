@@ -5,6 +5,7 @@
 import {execFileSync} from 'node:child_process';
 import {access} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {ensureWorkbench} from './ensure-ui.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const run = (label, args) => {
@@ -18,6 +19,7 @@ if (major < 24) {
   process.exit(1);
 }
 
+ensureWorkbench(root);
 run('build:extension', [joinScript('build-extension.mjs')]);
 run('test:extension', ['--test', 'test/browser-extension.test.js']);
 run('test:ui', [joinScript('ui-acceptance.mjs')]);

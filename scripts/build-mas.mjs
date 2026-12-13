@@ -4,6 +4,7 @@ import {resolve,join} from 'node:path';
 import {BUNDLE_ID,prepareMacApp,run} from './mac-bundle.mjs';
 
 const root=resolve(import.meta.dirname,'..');
+run('npm',['run','build:ui']);
 const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
 const stage=join(root,'dist','mas-'+process.arch);
 const sourceApp=process.env.ELECTRON_MAS_APP||join(root,'node_modules/electron/dist/Electron.app');

@@ -1,6 +1,6 @@
 # 本机场景（优先）
 
-目标：**不依赖商店**，在 Mac 上完成「服务 → 工作台 → 扩展 → 同步 → 检索」闭环。公网营销站与 Chrome 上架见 [DEPLOY.md](./DEPLOY.md) / [STORE-LISTING.md](./STORE-LISTING.md)（可后置）。
+目标：在 Mac 上完成本机「服务 → 工作台 → 扩展 → 同步 → 检索」。扩展从磁盘加载，不上应用商店。
 
 ## 前提
 
@@ -80,5 +80,5 @@ KB_ARCHIVE_ACCEPTANCE_URL=http://127.0.0.1:47821 npm run test:visual
 
 ## 刻意不做（本阶段）
 
-- Chrome / Edge **商店提交**（见 [STORE-LISTING.md](./STORE-LISTING.md)）
-- DMG / MAS 签名发布（`npm run build:dmg` 需本机证书）
+- 应用商店上架（Chrome、Edge、Mac App Store）
+- 为上架做的签名和公证
