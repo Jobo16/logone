@@ -7,6 +7,8 @@ dist/
 .env
 .env.*
 .cache/
+# Design tool canvases (miora) are scratch, not source
+*.miora
 *.pem
 .cursor/
 .cloudflare/

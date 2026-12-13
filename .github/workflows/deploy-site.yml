@@ -43,6 +43,9 @@ jobs:
 
       - name: Rsync to Seoul server
         run: |
+          # The release job owns releases/latest.json. A site deploy must never
+          # publish a version bump whose binaries are not mirrored yet — that is
+          # how 0.5.1 briefly served a manifest pointing at 404 downloads.
           rsync -az --delete --chmod=D755,F644 \
             --exclude='CNAME' \
             --exclude='.nojekyll' \
@@ -51,6 +54,7 @@ jobs:
             --filter 'P releases/*.dmg' \
             --filter 'P releases/*.zip' \
             --filter 'P releases/SHA256SUMS.txt' \
+            --filter 'P releases/latest.json' \
             -e 'ssh -i ~/.ssh/logone_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' \
             docs/site/ logone-deploy@119.28.238.248:/srv/sites/logone/
 
