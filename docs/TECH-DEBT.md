@@ -27,7 +27,7 @@
 
 | 债 | 说明 |
 |----|------|
-| `MemoCat.icns` / `memocat.svg` | 换 logone 导出 ICNS，mas/dmg 版权已改 |
+| `memocat.svg` | 仅作上游参考保留；logone 自有图标见 `docs/BRAND.md`（`logone.icns` 已由 `npm run build:icons` 生成） |
 | DOM id `memocat-capture` | 改 id 需同步扩展 E2E 与 CWS 截图脚本 |
 | `packages/export-obsidian` 说明陈旧 | 与 `src/export-obsidian.mjs` 对齐文档即可 |
 | 全量 `npm run build:cws` | 依赖本机 Edge + GUI，不进 CI |

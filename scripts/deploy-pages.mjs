@@ -23,6 +23,8 @@ const requiredFiles=[
   'assets/icon.png',
   'assets/logone.svg',
   'assets/favicon.png',
+  'assets/og.png',
+  'assets/og-en.png',
   'robots.txt',
   'sitemap.xml',
   'llms.txt',

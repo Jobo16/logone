@@ -6,6 +6,7 @@ dist/
 .DS_Store
 .env
 .env.*
+.cache/
 *.pem
 .cursor/
 .cloudflare/

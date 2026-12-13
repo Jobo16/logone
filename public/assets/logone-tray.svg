@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="logone">
+  <title>logone</title>
+  <!-- macOS 菜单栏模板图：只用 alpha，颜色由系统决定。图形放大到满格，18pt 下才不糊 -->
+  <mask id="tray-lines">
+    <rect width="32" height="32" fill="#fff"/>
+    <rect x="10.2" y="10.8" width="12" height="2.4" rx="1.2" fill="#000"/>
+    <rect x="10.2" y="15.2" width="11" height="2.4" rx="1.2" fill="#000"/>
+    <rect x="10.2" y="19.6" width="7.2" height="2.4" rx="1.2" fill="#000"/>
+  </mask>
+  <g transform="translate(16 16) scale(1.5) translate(-16 -16)">
+    <path d="M11.6 6.8H20.4A4.8 4.8 0 0 1 25.2 11.6V18.4L18.4 25.2H11.6A4.8 4.8 0 0 1 6.8 20.4V11.6A4.8 4.8 0 0 1 11.6 6.8Z" fill="#000000" mask="url(#tray-lines)"/>
+  </g>
+</svg>
