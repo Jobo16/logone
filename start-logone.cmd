@@ -38,7 +38,9 @@ if exist "node_modules\electron\path.txt" (
 )
 
 echo 启动本地服务...
-start "logone" /min cmd /c "npm start"
+rem Serve directly: public\ui is already built above, and `npm start` would
+rem rebuild it through prestart on every launch.
+start "logone" /min cmd /c "node src\server.js"
 set /a TRIES=0
 :wait
 ping -n 2 127.0.0.1 >nul
