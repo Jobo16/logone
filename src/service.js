@@ -41,6 +41,7 @@ export class Service {
         }
       }catch(e){this.syncState.issues.push({source:config.id,error:e.message});}finally{const runs=this.store.getSetting('sourceRuns',{});runs[config.id]={lastRun:new Date().toISOString(),issues:this.syncState.issues.filter(i=>i.source===config.id)};this.store.setSetting('sourceRuns',runs);}}
     }finally{this.syncState.running=false;this.syncState.lastRun=new Date().toISOString();}
+    this.store.reclaimFree();
     return this.syncState;
   }
   sourceCurrent(config){const latest=this.store.getSetting('sources',[]).find(s=>s.id===config.id);return !!latest?.enabled&&latest.path===config.path;}

@@ -161,6 +161,21 @@
 
 ---
 
+## ADR-013：Codex 项目架按 cwd 归组，库文件改增量回收
+
+**状态**：已采纳（2026-12-06）  
+
+**背景**：`projectKeyFromPath` 对 Codex 取 rollout 文件名（`rollout-<时间>-<uuid>`），每条会话一个键 —— 32 条会话在资料架里摊成 32 个「项目」，导航不可用。同时 FTS5 trigram 在正文变更时整行重写，`shelf_project` 回填每次启动都重写 body，空闲页只增不减（实测 57MB 库中 23MB 为 freelist）。  
+
+**决策**：  
+1. 项目架键优先 **`meta.cwd`**（解析器从日志行取 `cwd`，覆盖 codex / workbuddy / cursor），键形 `cwd:<相对 home 的路径>`，label 保留真实斜杠 —— dash slug 会把 `kb-archive` 误读成 `kb/archive`。WorkBuddy 日期命名的会话目录仍归 `wb-month:YYYY-MM`；Codex 无 cwd 时退回 `codex-month:YYYY-MM`。  
+2. `shelf_project` 回填只在 `shelfProjectVersion` 升版时执行，不再每次打开库重写（旧逻辑每次启动重写全部 body，等于每次启动都打碎 trigram 索引）。  
+3. 存储维护：一次性 `PRAGMA auto_vacuum=INCREMENTAL` + `VACUUM`（`autoVacuumVersion` 标记）；同步结束与构造结束时在 `freelist_count>32` 时 `PRAGMA incremental_vacuum`；新增 `archive compact`（FTS5 `optimize` + `VACUUM`）供大批量导入后手动整理。  
+
+**后果**：真实库 **57MB → 14MB**（`integrity_check ok`，125 会话 / FTS 行数一致），Codex 32 会话收敛为 8 个项目架。`shelfProjectVersion` 现为 4：升版会清空并重建一次 `shelf_project`（秒级）。大批量重同步后建议跑 `npm run archive -- compact`。
+
+---
+
 ## 待决 / 开放问题
 
 - 统一「单例」数据目录 UX（设置页展示与 CLI 默认路径提示）。

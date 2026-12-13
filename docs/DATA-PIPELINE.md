@@ -51,6 +51,7 @@
 - **WorkBuddy**：`Users-jobo-WorkBuddy-YYYY-MM-DD-…` → **`wb-month:YYYY-MM`**
 - **WorkBuddy**：`projects/...` 形态的真实项目目录 → 目录名键
 - **Cursor**：`projects/<slug>/` 下 transcript
+- **Codex**：优先用 `session_meta.payload.cwd`（存为 `meta.cwd`）→ **`cwd:projects/<相对路径>`**（保留真实斜杠，避免 `kb-archive` 被 slug 成 `kb/archive`）；无 cwd 时按 rollout 文件名时间落 **`codex-month:YYYY-MM`**。rollout 文件名逐会话唯一，**不得**直接当项目键（见 ADR-013）。
 
 ## 浏览器来源（扩展）
 

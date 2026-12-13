@@ -3,8 +3,8 @@
  * logone CLI — search/list/show/export without MCP.
  * Uses the same SQLite store as the desktop app.
  */
-import {resolve} from 'node:path';
-import {writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {writeFileSync,statSync} from 'node:fs';
 import {userDataDirectory} from '../../src/data-directory.js';
 import {Store} from '../../src/store.js';
 import {Service} from '../../src/service.js';
@@ -24,6 +24,7 @@ Commands:
   export-obsidian <id> --vault PATH  Stage markdown + plan under vault/archive/staging/kb-archive/
                       [--action review|note] [--target vault/rel.md] [--apply-kb-etl] [--dry-run]
   stats             Conversation and message counts
+  compact           Merge FTS segments + VACUUM (run after large re-syncs)
   data-dir          Print library data directory
 
 Env:
@@ -77,6 +78,13 @@ async function main() {
       const state = await service.sync();
       const out = flags.json ? JSON.stringify(state, null, 2) : `sync ok · changed ${state.changed} · issues ${state.issues.length}`;
       console.log(out);
+      return 0;
+    }
+    if (cmd === 'compact') {
+      const before = statSync(join(store.root, 'library.sqlite')).size;
+      store.compact();
+      const after = statSync(join(store.root, 'library.sqlite')).size;
+      console.log(flags.json ? JSON.stringify({before, after}) : `compact · ${(before / 1048576).toFixed(1)}MB → ${(after / 1048576).toFixed(1)}MB`);
       return 0;
     }
     if (cmd === 'stats') {

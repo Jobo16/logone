@@ -18,6 +18,7 @@
  * @property {string} createdAt ISO 8601
  * @property {string} lastActiveAt ISO 8601
  * @property {string} [sourcePath]
+ * @property {string} [cwd] working directory recorded in the session log (shelf key source)
  * @property {string} [projectKey] set by `library-shelf.mjs` on `Store.save`
  */
 

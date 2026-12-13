@@ -151,7 +151,7 @@ function sourceParser(source,path,title) {
         const project=path.split('/projects/')[1]?.split('/')[0];
         if(project&&(resolvedTitle==='未命名会话'||!title))resolvedTitle=project.replace(/^Users-[^-]+-/,'').replace(/-/g,'/');
       }
-      return {meta:{channelId:source,threadId:id,title:resolvedTitle,createdAt:createdAt||output[0].ts,lastActiveAt:output.at(-1).ts,sourcePath:path},records:output};
+      return {meta:{channelId:source,threadId:id,title:resolvedTitle,createdAt:createdAt||output[0].ts,lastActiveAt:output.at(-1).ts,sourcePath:path,...(cwd?{cwd}:{})},records:output};
     }
   };
 }

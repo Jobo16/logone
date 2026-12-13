@@ -8,6 +8,7 @@ import {BROWSER_SOURCES} from './browser-bridge.js';
 import {messageKey} from './sync-snapshots.js';
 import {DB_FILE} from './constants.js';
 import {existsSync,renameSync} from 'node:fs';
+const SHELF_VERSION=4;
 function openDatabase(root){
   const dbPath=join(root,DB_FILE);
   const legacy=join(root,'memo.sqlite');
@@ -32,11 +33,39 @@ export class Store {
     try{this.db.exec('ALTER TABLE conversations ADD COLUMN shelf_project TEXT NOT NULL DEFAULT \'\'');}catch{/* column exists */}
     try{this.db.exec('CREATE INDEX IF NOT EXISTS idx_conv_shelf ON conversations(source, shelf_project)');}catch{}
     const shelfVersion=this.getSetting('shelfProjectVersion',0);
-    if(shelfVersion<2){
+    if(shelfVersion<SHELF_VERSION){
       this.db.exec("UPDATE conversations SET shelf_project = ''");
-      this.setSetting('shelfProjectVersion',2);
+      this.setSetting('shelfProjectVersion',SHELF_VERSION);
+      this.backfillShelfProjects();
     }
-    this.backfillShelfProjects();
+    this.reclaimSpace();
+    this.reclaimFree();
+  }
+  /** Merge FTS5 segments and rebuild the file. Trigram indexes fragment badly after re-syncs. */
+  compact(){
+    try{this.db.exec("INSERT INTO search(search) VALUES('optimize')");}catch{/* FTS not built yet */}
+    this.db.exec('VACUUM');
+  }
+  /** Return free pages after a bulk rewrite (shelf backfill, sync) instead of leaving them in the file. */
+  reclaimFree(min=32){
+    try{if(this.db.prepare('PRAGMA freelist_count').get().freelist_count>min)this.db.exec('PRAGMA incremental_vacuum');}catch{}
+  }
+  /**
+   * One-shot storage maintenance: adopt incremental auto-vacuum and return the
+   * pages left behind by re-syncs. Without this the file only ever grows — the
+   * trigram index rewrites rows on every body change.
+   */
+  reclaimSpace(){
+    if(this.getSetting('autoVacuumVersion',0)>=1)return;
+    try{
+      const mode=this.db.prepare('PRAGMA auto_vacuum').get().auto_vacuum;
+      if(mode!==2){
+        this.db.exec('PRAGMA auto_vacuum=INCREMENTAL');
+        if(this.db.prepare('PRAGMA page_count').get().page_count>1)this.db.exec('VACUUM');
+      }
+      this.setSetting('autoVacuumVersion',1);
+      this.db.exec('PRAGMA incremental_vacuum');
+    }catch{/* busy or read-only: retry on next open */}
   }
   backfillShelfProjects(){
     if(this.closed)return;

@@ -13,6 +13,7 @@ npm start          # http://127.0.0.1:47821 (same UI as desktop)
 npm run desktop
 npm run archive -- sync
 npm run archive -- search "query" --json
+npm run archive -- compact        # merge FTS segments + VACUUM after big syncs
 npm run archive -- export-obsidian <id> --vault ~/Documents/Obsidian
 ```
 

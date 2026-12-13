@@ -19,6 +19,7 @@
 | **工程名 `kb-archive`** | 目录、`APP_NAME`、`.kb-archive` 数据根 | 数据路径暂不改（破坏安装）；新公开 API 用 `logone` |
 | **无全仓 TypeScript** | 新适配器易写错字段 | **进行中**：`adapters.typedef.js` + `check:adapters`；下一步 CLI |
 | **工作台无 bundler** | `public/*.js` 全局脚本，难拆模块 | 引入 esbuild 仅打包 UI 时再议 |
+| **FTS trigram 索引碎片** | 每次 body 重写整行重建，不整理则库只涨不缩（实测 57MB→14MB） | 已加 `archive compact`；后续可在同步后按碎片率自动触发 |
 | **Electron `desktop.cjs` CJS** | 与 ESM `src/` 双轨 | 迁 `electron` 启动薄壳或官方 ESM 示例 |
 | **CWS 脚本内 Memo 文案** | `build-cws-assets.mjs` 截图话术 | 上架前批量替换，不挡本机 |
 

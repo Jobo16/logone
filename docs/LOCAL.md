@@ -57,6 +57,7 @@ Chrome / Edge → `chrome://extensions` → **开发者模式** → **加载已�
 ```bash
 npm run archive -- sync
 npm run archive -- search "关键词" --json
+npm run archive -- compact   # 大批量导入/重同步后整理 FTS 索引与文件体积
 ```
 
 ## 日常验收（改代码后）
