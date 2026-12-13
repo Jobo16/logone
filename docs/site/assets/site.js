@@ -127,4 +127,38 @@
       } catch {}
     });
   }
+
+  // Download links follow releases/latest.json instead of the markup.
+  //
+  // The pages are deployed by the site workflow, the binaries by the release
+  // workflow, so a version bump lands on the site before its files exist —
+  // twice now that meant a download button pointing at a 404 for a couple of
+  // minutes. The manifest is the only thing that is guaranteed to describe
+  // artifacts that are actually mirrored; when it lags, this points at the
+  // previous release, which still downloads fine.
+  const versionEl = document.getElementById('download-version');
+  const dmgEl = document.getElementById('download-dmg-primary');
+  const extEl = document.getElementById('download-ext-mirror');
+  const notesEl = document.getElementById('download-changelog');
+
+  if (versionEl || dmgEl) {
+    const isEn = document.documentElement.lang.startsWith('en');
+    const manifest = isEn ? '../releases/latest.json' : 'releases/latest.json';
+    fetch(manifest, {cache: 'no-cache'})
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.version) return;
+        const version = String(data.version);
+        if (versionEl) versionEl.textContent = `v${version}`;
+        const dmg = data.assets?.macos_arm64_dmg;
+        if (dmgEl && dmg?.url) {
+          dmgEl.href = dmg.url;
+          dmgEl.textContent = isEn ? `Download Mac v${version}` : `下载 Mac 版 v${version}`;
+        }
+        const ext = data.assets?.browser_extension_zip;
+        if (extEl && ext?.url) extEl.href = ext.url;
+        if (notesEl && data.changelogUrl) notesEl.href = data.changelogUrl;
+      })
+      .catch(() => {});
+  }
 })();

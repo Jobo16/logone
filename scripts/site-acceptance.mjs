@@ -229,4 +229,19 @@ if (siteSvg !== sourceSvg) throw new Error('assets/logone.svg 与 public/assets/
 if (siteFavicon !== sourceFavicon) throw new Error('assets/logone-favicon.svg 与 public/assets 里的源文件不一致');
 console.log('ok brand marks (inline SVG, svg favicon, 1200×630 og, icon synced)');
 
+// 7 · 下载页的版本与链接由 site.js 从 releases/latest.json 改写（站点先于二进制
+//     部署，写死在 HTML 里就会出现「按钮指向还没上传的文件」）。锚点改名必须让
+//     这里失败，否则页面会安静地退回写死版本。
+for (const page of ['download.html', 'en/download.html']) {
+  const html = await readPage(page);
+  for (const id of ['download-version', 'download-dmg-primary', 'download-changelog']) {
+    if (!html.includes(`id="${id}"`)) throw new Error(`${page}: missing #${id} used by site.js`);
+  }
+  // The zh page links the prebuilt extension zip; the en page tells you to build it.
+  if (/releases\/logone-[^"]*-extension\.zip/.test(html) && !html.includes('id="download-ext-mirror"')) {
+    throw new Error(`${page}: extension zip link must carry #download-ext-mirror`);
+  }
+}
+console.log('ok download page hooks (version + links come from the manifest)');
+
 console.log('\nSite acceptance passed');
