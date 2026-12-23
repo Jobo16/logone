@@ -1,6 +1,6 @@
 # 营销站部署（logone.win）
 
-静态站源码：`docs/site/`。生产环境在首尔服务器 **Caddy** + **Cloudflare Tunnel `seoul-web`**。
+静态站源码：`docs/site/`。生产环境在首尔服务器由 **Caddy** 直连公网 HTTPS。
 
 | 项 | 值 |
 |----|-----|
@@ -30,8 +30,8 @@ bash scripts/deploy-site.sh   # 需本机 SSH 已能连 logone-deploy（或用 t
 
 ## Cloudflare DNS（logone.win 区域）
 
-- `logone.win`、`www` → CNAME `28fb6743-b231-4952-a28c-aaad244d3711.cfargotunnel.com`（已代理）
-- Tunnel ingress 已包含上述 hostname → `http://127.0.0.1:8080`
+- `logone.win`、`www.logone.win` → 灰云 A 记录 `119.28.238.248`
+- 不开启橙云，不走 Tunnel
 
 ## 旧方式
 

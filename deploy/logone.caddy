@@ -1,6 +1,5 @@
 # BEGIN logone
-http://logone.win:8080, http://www.logone.win:8080 {
-	bind 127.0.0.1
+logone.win, www.logone.win {
 	root * /srv/sites/logone
 	encode zstd gzip
 	@html path / /index.html /en/ /en/index.html
